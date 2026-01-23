@@ -6,10 +6,20 @@
         "inventory": "Inventory",
         "hse": "HSE",
         "quality": "Quality",
-        "settings": "Settings"
+        "settings": "Settings",
+        "main_screen": "Main Screen",
+        "employee_affairs": "Employee Affairs",
+        "measurements_contracts": "Measurements & Contracts",
+        "emergency_failures": "Emergency Failures",
+        "daily_program": "Daily Program",
+        "alerts_news": "Alerts & News",
+        "covenants_properties": "Covenants & Properties",
+        "company_vehicles": "Company Vehicles",
+        "company_branches": "Company Branches"
     },
     "header": {
-        "search_placeholder": "Search..."
+        "search_placeholder": "Search...",
+        "title": "Alinjaz ERP"
     },
     "user_menu": {
         "my_account": "My Account",
@@ -18,6 +28,25 @@
         "logout": "Logout"
     },
     "dashboard": {
+        "main_screen_title": "Main Screen",
+        "search_placeholder": "Search by measurement number",
+        "company_info": {
+            "company_name": "Company / Foundation Name",
+            "cr_number": "Commercial Registration",
+            "contractor_number": "Contractor Number"
+        },
+        "program_info": {
+            "program_date": "Program Date",
+            "program_number": "Program Number",
+            "planned_cost": "Planned Cost",
+            "completed_cost": "Completed Cost"
+        },
+        "alerts": {
+            "title": "Alerts",
+            "expired_residence": "Expired Residence",
+            "expired_passport": "Expired Passport",
+            "expired_license": "Expired License"
+        },
         "stats": {
             "total_employees": "Total Employees",
             "low_stock_items": "Low Stock Items",

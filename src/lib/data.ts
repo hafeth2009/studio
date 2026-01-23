@@ -191,56 +191,24 @@ export const nonConformanceReports: NonConformanceReport[] = [
     { id: 'NCR-015', project: 'Riyadh Metro Line 3', date: '2024-05-22', status: 'Open' },
 ];
 
-export const statsCards = [
-  {
-    title: 'Total Employees',
-    value: '1,254',
-    change: 2.5,
-    icon: 'Users',
-  },
-  {
-    title: 'Low Stock Items',
-    value: '12',
-    change: 5.1,
-    icon: 'PackageX',
-  },
-  {
-    title: 'Open Safety Reports',
-    value: '3',
-    change: -10.2,
-    icon: 'HardHat',
-  },
-  {
-    title: 'Pending Quality Checks',
-    value: '8',
-    change: 1.5,
-    icon: 'BadgeCheck',
-  },
+export const expiredResidences = [
+    { name: 'مصعب محمد البشير الحسن', date: '1447-04-06' },
+    { name: 'رام ناث ساه هلا وای', date: '1447-04-07' },
+    { name: 'كاري ساه', date: '1447-04-07' },
+    { name: 'ريجهان ماندال', date: '1447-04-07' },
+    { name: 'براديب سايني ماهفير براساد', date: '1447-04-15' },
+    { name: 'شمشاد احمد ارشاد احمد', date: '1447-04-28' },
+    { name: 'انرود كومار راوت', date: '1447-05-04' },
+    { name: 'اجاي كومار راوت', date: '1447-05-04' },
+    { name: 'خالد طنطاوي', date: '1447-05-16' },
+    { name: 'محمد عبدالحميد ابراهيم محمد', date: '1447-05-22' },
+    { name: 'وثيق احمد محمد ارشد', date: '1447-07-13' },
 ];
-
-export const monthlyOverviewData = [
-  { month: 'Jan', incidents: 5, reports: 30 },
-  { month: 'Feb', incidents: 3, reports: 25 },
-  { month: 'Mar', incidents: 6, reports: 40 },
-  { month: 'Apr', incidents: 2, reports: 22 },
-  { month: 'May', incidents: 4, reports: 35 },
-  { month: 'Jun', incidents: 1, reports: 38 },
+  
+export const expiredPassports = [
+    { name: 'هشام عبدالقادر الطاهر يس', date: '2026-01-16' },
 ];
-
-export const recentActivities = [
-  {
-    key: 'ncr_raised',
-    description: 'New NCR (#NCR-015) was raised for Project X.',
-    timestamp: '2 hours ago',
-  },
-  {
-    key: 'employee_added',
-    description: 'Employee Ahmed Ali was added to the system.',
-    timestamp: '1 day ago',
-  },
-  {
-    key: 'low_stock',
-    description: 'Stock for "Safety Helmets" is below the minimum level.',
-    timestamp: '3 days ago',
-  },
+  
+export const expiredDrivingLicenses = [
+    // Add data if available
 ];

@@ -10,11 +10,12 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { LogOut, Settings, User as UserIcon } from 'lucide-react';
+import { LogOut, Settings, User as UserIcon, Bell } from 'lucide-react';
 import { useUser, useAuth } from '@/firebase';
-import { getAuth, signOut } from 'firebase/auth';
+import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { useLocale } from '@/hooks/use-locale';
+import { Badge } from '../ui/badge';
 
 export function UserNav() {
   const { user } = useUser();
@@ -49,6 +50,12 @@ export function UserNav() {
   };
 
   return (
+    <div className='flex items-center gap-2'>
+        <Button variant="ghost" size="icon" className="relative text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground">
+            <Bell className="h-5 w-5" />
+            <Badge variant="destructive" className="absolute top-1 right-1 h-4 w-4 justify-center rounded-full p-0 text-xs">0</Badge>
+            <span className="sr-only">Notifications</span>
+        </Button>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
@@ -62,7 +69,7 @@ export function UserNav() {
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
             <p className="text-sm font-medium leading-none">
-              {user.displayName || 'User'}
+              {user.displayName || 'عبد العزيز'}
             </p>
             <p className="text-xs leading-none text-muted-foreground">
               {user.email}
@@ -85,5 +92,6 @@ export function UserNav() {
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+    </div>
   );
 }

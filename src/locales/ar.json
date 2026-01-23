@@ -6,10 +6,20 @@
         "inventory": "المخزون",
         "hse": "الصحة والسلامة",
         "quality": "الجودة",
-        "settings": "الإعدادات"
+        "settings": "الإعدادات",
+        "main_screen": "الشاشة الرئيسية",
+        "employee_affairs": "شئون الموظفين",
+        "measurements_contracts": "المقايسات والعقد",
+        "emergency_failures": "اعطال الطوارئ",
+        "daily_program": "البرنامج اليومي",
+        "alerts_news": "تنبيهات وأخبار",
+        "covenants_properties": "العهد والممتلكات",
+        "company_vehicles": "مركبات الشركة",
+        "company_branches": "فروع الشركة"
     },
     "header": {
-        "search_placeholder": "بحث..."
+        "search_placeholder": "بحث...",
+        "title": "Alinjaz ERP"
     },
     "user_menu": {
         "my_account": "حسابي",
@@ -18,6 +28,25 @@
         "logout": "تسجيل الخروج"
     },
     "dashboard": {
+        "main_screen_title": "الشاشة الرئيسية",
+        "search_placeholder": "ابحث برقم المقايسة",
+        "company_info": {
+            "company_name": "اسم الشركة / المؤسسة",
+            "cr_number": "السجل التجاري",
+            "contractor_number": "رقم المقاول"
+        },
+        "program_info": {
+            "program_date": "تاريخ البرنامج",
+            "program_number": "رقم البرنامج",
+            "planned_cost": "التكلفة المخططة",
+            "completed_cost": "التكلفة المنجزة"
+        },
+        "alerts": {
+            "title": "التنبيهات",
+            "expired_residence": "اقامة منتهية",
+            "expired_passport": "جواز سفر منتهي",
+            "expired_license": "رخصة قيادة منتهية"
+        },
         "stats": {
             "total_employees": "إجمالي الموظفين",
             "low_stock_items": "عناصر المخزون المنخفض",

@@ -1,0 +1,55 @@
+{
+    "nav": {
+        "dashboard": "لوحة التحكم",
+        "employees": "الموظفون",
+        "projects": "المشاريع",
+        "inventory": "المخزون",
+        "hse": "الصحة والسلامة",
+        "quality": "الجودة",
+        "settings": "الإعدادات"
+    },
+    "header": {
+        "search_placeholder": "بحث..."
+    },
+    "user_menu": {
+        "my_account": "حسابي",
+        "profile": "الملف الشخصي",
+        "settings": "الإعدادات",
+        "logout": "تسجيل الخروج"
+    },
+    "dashboard": {
+        "stats": {
+            "total_employees": "إجمالي الموظفين",
+            "low_stock_items": "عناصر المخزون المنخفض",
+            "open_safety_reports": "تقارير السلامة المفتوحة",
+            "pending_quality_checks": "فحوصات الجودة المعلقة"
+        },
+        "overview": {
+            "title": "نظرة عامة",
+            "incidents": "حوادث الصحة والسلامة",
+            "reports": "تقارير الجودة"
+        },
+        "recent_activity": {
+            "title": "النشاط الأخير",
+            "ncr_raised": "تم إصدار تقرير عدم مطابقة جديد (#NCR-015) لمشروع X.",
+            "employee_added": "تمت إضافة الموظف أحمد علي إلى النظام.",
+            "low_stock": "مخزون \"خوذات السلامة\" أقل من الحد الأدنى."
+        }
+    },
+    "auth": {
+        "login_button": "تسجيل الدخول",
+        "login_title": "تسجيل الدخول إلى حسابك",
+        "login_description": "أدخل بريدك الإلكتروني أدناه لتسجيل الدخول إلى حسابك",
+        "signup_title": "إنشاء حساب",
+        "signup_description": "أدخل معلوماتك لإنشاء حساب",
+        "email_label": "البريد الإلكتروني",
+        "password_label": "كلمة المرور",
+        "login_cta": "تسجيل الدخول",
+        "signup_cta": "إنشاء حساب",
+        "no_account": "ليس لديك حساب؟",
+        "already_have_account": "هل لديك حساب بالفعل؟",
+        "signup_link": "إنشاء حساب",
+        "login_link": "تسجيل الدخول",
+        "or_continue_with": "أو المتابعة باستخدام"
+    }
+}

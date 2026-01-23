@@ -1,0 +1,55 @@
+{
+    "nav": {
+        "dashboard": "Dashboard",
+        "employees": "Employees",
+        "projects": "Projects",
+        "inventory": "Inventory",
+        "hse": "HSE",
+        "quality": "Quality",
+        "settings": "Settings"
+    },
+    "header": {
+        "search_placeholder": "Search..."
+    },
+    "user_menu": {
+        "my_account": "My Account",
+        "profile": "Profile",
+        "settings": "Settings",
+        "logout": "Logout"
+    },
+    "dashboard": {
+        "stats": {
+            "total_employees": "Total Employees",
+            "low_stock_items": "Low Stock Items",
+            "open_safety_reports": "Open Safety Reports",
+            "pending_quality_checks": "Pending Quality Checks"
+        },
+        "overview": {
+            "title": "Overview",
+            "incidents": "HSE Incidents",
+            "reports": "Quality Reports"
+        },
+        "recent_activity": {
+            "title": "Recent Activity",
+            "ncr_raised": "New NCR (#NCR-015) was raised for Project X.",
+            "employee_added": "Employee Ahmed Ali was added to the system.",
+            "low_stock": "Stock for \"Safety Helmets\" is below the minimum level."
+        }
+    },
+    "auth": {
+        "login_button": "Login",
+        "login_title": "Login to your account",
+        "login_description": "Enter your email below to login to your account",
+        "signup_title": "Create an account",
+        "signup_description": "Enter your information to create an account",
+        "email_label": "Email",
+        "password_label": "Password",
+        "login_cta": "Login",
+        "signup_cta": "Create account",
+        "no_account": "Don't have an account?",
+        "already_have_account": "Already have an account?",
+        "signup_link": "Sign up",
+        "login_link": "Login",
+        "or_continue_with": "Or continue with"
+    }
+}

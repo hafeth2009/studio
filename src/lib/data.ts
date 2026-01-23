@@ -88,14 +88,17 @@ export const monthlyOverviewData = [
 
 export const recentActivities = [
   {
+    key: 'ncr_raised',
     description: 'New NCR (#NCR-015) was raised for Project X.',
     timestamp: '2 hours ago',
   },
   {
+    key: 'employee_added',
     description: 'Employee Ahmed Ali was added to the system.',
     timestamp: '1 day ago',
   },
   {
+    key: 'low_stock',
     description: 'Stock for "Safety Helmets" is below the minimum level.',
     timestamp: '3 days ago',
   },

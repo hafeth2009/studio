@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        headline: ['Poppins', 'sans-serif'],
-        body: ['PT Sans', 'sans-serif'],
+        headline: ['Poppins', 'Cairo', 'sans-serif'],
+        body: ['PT Sans', 'Cairo', 'sans-serif'],
         code: ['Source Code Pro', 'monospace'],
       },
       colors: {

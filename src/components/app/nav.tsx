@@ -12,33 +12,35 @@ import {
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '../ui/sidebar';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { useLocale } from '@/hooks/use-locale';
 
 const navItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/employees', label: 'Employees', icon: Users },
-  { href: '/projects', label: 'Projects', icon: FolderKanban },
-  { href: '/inventory', label: 'Inventory', icon: Warehouse },
-  { href: '/hse', label: 'HSE', icon: HardHat },
-  { href: '/quality', label: 'Quality', icon: BadgeCheck },
-  { href: '/settings', label: 'Settings', icon: Settings },
+  { href: '/', labelKey: 'dashboard', icon: LayoutDashboard },
+  { href: '/employees', labelKey: 'employees', icon: Users },
+  { href: '/projects', labelKey: 'projects', icon: FolderKanban },
+  { href: '/inventory', labelKey: 'inventory', icon: Warehouse },
+  { href: '/hse', labelKey: 'hse', icon: HardHat },
+  { href: '/quality', labelKey: 'quality', icon: BadgeCheck },
+  { href: '/settings', labelKey: 'settings', icon: Settings },
 ];
 
 export function Nav() {
   const pathname = usePathname();
+  const { t } = useLocale();
 
   return (
     <SidebarMenu>
       {navItems.map((item) => (
-        <SidebarMenuItem key={item.label}>
+        <SidebarMenuItem key={item.labelKey}>
           <Link href={item.href} passHref legacyBehavior>
             <SidebarMenuButton
               isActive={
                 item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
               }
-              tooltip={item.label}
+              tooltip={t(`nav.${item.labelKey}`)}
             >
               <item.icon />
-              <span>{item.label}</span>
+              <span>{t(`nav.${item.labelKey}`)}</span>
             </SidebarMenuButton>
           </Link>
         </SidebarMenuItem>

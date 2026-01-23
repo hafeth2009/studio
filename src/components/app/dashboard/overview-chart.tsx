@@ -10,19 +10,20 @@ import {
   ChartLegendContent,
 } from '@/components/ui/chart';
 import { monthlyOverviewData } from '@/lib/data';
-
-const chartConfig = {
-  incidents: {
-    label: 'HSE Incidents',
-    color: 'hsl(var(--chart-1))',
-  },
-  reports: {
-    label: 'Quality Reports',
-    color: 'hsl(var(--chart-2))',
-  },
-} satisfies ChartConfig;
+import { useLocale } from '@/hooks/use-locale';
 
 export function OverviewChart() {
+  const { t } = useLocale();
+  const chartConfig = {
+    incidents: {
+      label: t('dashboard.overview.incidents'),
+      color: 'hsl(var(--chart-1))',
+    },
+    reports: {
+      label: t('dashboard.overview.reports'),
+      color: 'hsl(var(--chart-2))',
+    },
+  } satisfies ChartConfig;
   return (
     <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
       <ResponsiveContainer width="100%" height={350}>

@@ -21,7 +21,9 @@
         "job_titles": "Job Titles",
         "measurements": "Measurements",
         "material_distribution_plan": "Material Distribution Plan",
-        "unified_contract": "Unified Contract"
+        "unified_contract": "Unified Contract",
+        "emergency_failures_main": "Emergency Failures",
+        "emergency_failures_programs": "Emergency Failures Programs"
     },
     "header": {
         "search_placeholder": "Search...",

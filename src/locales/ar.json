@@ -21,7 +21,9 @@
         "job_titles": "المسميات الوظيفية",
         "measurements": "المقايسات",
         "material_distribution_plan": "مخطط توزيع المواد",
-        "unified_contract": "العقد الموحد"
+        "unified_contract": "العقد الموحد",
+        "emergency_failures_main": "أعطال الطوارئ",
+        "emergency_failures_programs": "برامج اعطال الطوارئ"
     },
     "header": {
         "search_placeholder": "بحث...",

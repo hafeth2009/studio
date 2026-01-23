@@ -7,6 +7,7 @@ import {
   CalendarDays,
   Car,
   ChevronDown,
+  GanttChartSquare,
   LayoutDashboard,
   RefreshCw,
   Settings,
@@ -37,22 +38,29 @@ const navItems = [
     icon: Users,
     subItems: [
       { href: '/employees', labelKey: 'employees' },
-      { href: '/attendance', labelKey: 'attendance_absence' },
-      { href: '/departments', labelKey: 'company_departments' },
-      { href: '/teams', labelKey: 'teams' },
-      { href: '/job-titles', labelKey: 'job_titles' },
+      { href: '#', labelKey: 'attendance_absence' },
+      { href: '#', labelKey: 'company_departments' },
+      { href: '#', labelKey: 'teams' },
+      { href: '#', labelKey: 'job_titles' },
     ],
   },
   {
     labelKey: 'measurements_contracts',
-    icon: RefreshCw,
+    icon: GanttChartSquare,
     subItems: [
         { href: '/projects', labelKey: 'measurements' },
         { href: '#', labelKey: 'material_distribution_plan' },
         { href: '#', labelKey: 'unified_contract' },
     ],
   },
-  { href: '#', labelKey: 'emergency_failures', icon: Wrench },
+  {
+    labelKey: 'emergency_failures',
+    icon: RefreshCw,
+    subItems: [
+        { href: '#', labelKey: 'emergency_failures_main' },
+        { href: '#', labelKey: 'emergency_failures_programs' },
+    ],
+  },
   {
     labelKey: 'inventory',
     icon: Warehouse,

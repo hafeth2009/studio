@@ -738,5 +738,51 @@
             },
             "loading": "جاري تحميل بيانات الفريق..."
         }
+    },
+    "job_titles_page": {
+        "title": "المسميات الوظيفية",
+        "add_job_title_button": "إضافة مسمى وظيفي",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذا المسمى الوظيفي؟",
+        "delete_toast": {
+            "success_title": "تم حذف المسمى الوظيفي",
+            "success_description": "تم حذف المسمى الوظيفي بنجاح.",
+            "error_title": "خطأ في الحذف",
+            "error_description": "حدثت مشكلة أثناء حذف المسمى الوظيفي."
+        },
+        "table": {
+            "name": "الاسم",
+            "description": "الوصف",
+            "actions": "الإجراءات"
+        },
+        "loading": "جاري تحميل المسميات الوظيفية...",
+        "no_data": "لم يتم العثور على مسميات وظيفية.",
+        "add_page": {
+            "title": "إضافة مسمى وظيفي جديد",
+            "breadcrumb": "إضافة مسمى وظيفي",
+            "form": {
+                "name": "اسم المسمى الوظيفي",
+                "name_placeholder": "أدخل اسم المسمى الوظيفي",
+                "description": "الوصف (اختياري)",
+                "description_placeholder": "أدخل وصفًا موجزًا",
+                "save_button": "حفظ المسمى الوظيفي",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة المسمى الوظيفي",
+                "success_description": "تمت إضافة المسمى الوظيفي الجديد بنجاح."
+            }
+        },
+        "edit_page": {
+            "title": "تعديل المسمى الوظيفي",
+            "breadcrumb": "تعديل",
+            "form": {
+                "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث المسمى الوظيفي",
+                "success_description": "تم تحديث المسمى الوظيفي بنجاح."
+            },
+            "loading": "جاري تحميل بيانات المسمى الوظيفي..."
+        }
     }
 }

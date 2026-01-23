@@ -627,6 +627,25 @@
       "required": [
         "name"
       ]
+    },
+    "JobTitle": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Job Title",
+      "type": "object",
+      "description": "Represents a job title within the organization.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the job title."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the job title."
+        }
+      },
+      "required": [
+        "name"
+      ]
     }
   },
   "auth": {
@@ -889,6 +908,22 @@
             {
               "name": "teamId",
               "description": "The unique ID of the team."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/jobTitles/{jobTitleId}",
+        "definition": {
+          "entityName": "JobTitle",
+          "schema": {
+            "$ref": "#/backend/entities/JobTitle"
+          },
+          "description": "Stores job title data.",
+          "params": [
+            {
+              "name": "jobTitleId",
+              "description": "The unique ID of the job title."
             }
           ]
         }

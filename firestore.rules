@@ -300,6 +300,20 @@ service cloud.firestore {
       allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
     }
 
+    /**
+     * @description Stores job title data.
+     * @path /jobTitles/{jobTitleId}
+     * @allow (get, list) Any user can read job title data.
+     * @allow (create, update, delete) Any authenticated user can manage job titles. Admins also have full access.
+     * @deny (create) An anonymous user attempts to create a new job title.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /jobTitles/{jobTitleId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
     // -------------------------------------------------------------------------
     // User-Specific and Admin Collections
     // -------------------------------------------------------------------------

@@ -16,6 +16,7 @@ import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { useLocale } from '@/hooks/use-locale';
 import { Badge } from '../ui/badge';
+import Link from 'next/link';
 
 export function UserNav() {
   const { user } = useUser();
@@ -77,13 +78,17 @@ export function UserNav() {
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
-          <UserIcon className="me-2 h-4 w-4" />
-          <span>{t('user_menu.profile')}</span>
+        <DropdownMenuItem asChild>
+          <Link href="/settings">
+            <UserIcon className="me-2 h-4 w-4" />
+            <span>{t('user_menu.profile')}</span>
+          </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem>
-          <Settings className="me-2 h-4 w-4" />
-          <span>{t('user_menu.settings')}</span>
+        <DropdownMenuItem asChild>
+          <Link href="/settings">
+            <Settings className="me-2 h-4 w-4" />
+            <span>{t('user_menu.settings')}</span>
+          </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleLogout}>

@@ -15,7 +15,11 @@
         "alerts_news": "Alerts & News",
         "covenants_properties": "Covenants & Properties",
         "company_vehicles": "Company Vehicles",
-        "company_branches": "Company Branches"
+        "company_branches": "Company Branches",
+        "attendance_absence": "Attendance & Absence",
+        "company_departments": "Company Departments",
+        "teams": "Teams",
+        "job_titles": "Job Titles"
     },
     "header": {
         "search_placeholder": "Search...",

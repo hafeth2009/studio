@@ -8,14 +8,18 @@
         "quality": "الجودة",
         "settings": "الإعدادات",
         "main_screen": "الشاشة الرئيسية",
-        "employee_affairs": "شئون الموظفين",
+        "employee_affairs": "شؤون الموظفين",
         "measurements_contracts": "المقايسات والعقد",
         "emergency_failures": "اعطال الطوارئ",
         "daily_program": "البرنامج اليومي",
         "alerts_news": "تنبيهات وأخبار",
         "covenants_properties": "العهد والممتلكات",
         "company_vehicles": "مركبات الشركة",
-        "company_branches": "فروع الشركة"
+        "company_branches": "فروع الشركة",
+        "attendance_absence": "الحضور و الغياب",
+        "company_departments": "اقسام الشركة",
+        "teams": "الفرق",
+        "job_titles": "المسميات الوظيفية"
     },
     "header": {
         "search_placeholder": "بحث...",

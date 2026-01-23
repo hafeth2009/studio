@@ -500,12 +500,21 @@ SidebarMenu.displayName = "SidebarMenu"
 
 const SidebarMenuItem = React.forwardRef<
   HTMLLIElement,
-  React.ComponentProps<"li">
->(({ className, ...props }, ref) => (
+  React.ComponentProps<"li"> & { isActive?: boolean }
+>(({ className, isActive, ...props }, ref) => (
   <li
     ref={ref}
     data-sidebar="menu-item"
-    className={cn("group/menu-item relative", className)}
+    data-active={isActive}
+    className={cn(
+      "group/menu-item",
+      "relative",
+      // The indicator
+      "before:absolute before:left-0 rtl:before:right-0 rtl:before:left-auto before:top-1/2 before:h-4 before:w-1 before:-translate-y-1/2 before:rounded-r-full rtl:before:rounded-l-full rtl:before:rounded-r-none before:bg-sidebar-primary before:opacity-0 before:transition-opacity",
+      "hover:before:opacity-100",
+      "data-[active=true]:before:opacity-100",
+      className
+    )}
     {...props}
   />
 ))

@@ -413,5 +413,24 @@
                 "save_button": "حفظ التغيرات"
             }
         }
+    },
+    "alerts_page": {
+        "title": "تنبيهات وأخبار",
+        "search_placeholder": "بحث",
+        "search_button": "بحث",
+        "archive_button": "ارشيف التنبيهات",
+        "add_button": "اضافة تنبيه",
+        "table": {
+            "title": "عنوان التنويه",
+            "start_date": "تاريخ البداية",
+            "end_date": "تاريخ النهاية",
+            "added_by": "اضيف بواسطة: {author} [{time} {date}]",
+            "program": "برنامج",
+            "undefined": "غير محدد"
+        },
+        "types": {
+            "alert": "تنبيه",
+            "urgent": "عاجل"
+        }
     }
 }

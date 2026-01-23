@@ -263,3 +263,21 @@ export const vehicles: Vehicle[] = [
     { id: '10', vehicleCode: '28', plateNumber: '3500', brand: 'ايسوزو', description: 'دينا قلاب', model: 2016, endDate: 'لا يوجد' },
     { id: '11', vehicleCode: '29', plateNumber: '7477', brand: 'ايسوزو', description: 'شاحنة ونش', model: 2016, endDate: 'لا يوجد' },
 ];
+
+export type Alert = {
+    id: string;
+    type: string;
+    title: string;
+    author: string;
+    date: string;
+    time: string;
+    startDate: string;
+    endDate: string;
+  };
+  
+  export const alerts: Alert[] = [
+      { id: '1', type: 'تنبيه', title: '2021120600', author: 'عمر عبد الله محمد بابكر', date: '2021-12-06', time: '09:34', startDate: '2021-12-06', endDate: 'غير محدد' },
+      { id: '2', type: 'تنبيه', title: 'برنامج 2021120600', author: 'عثمان الشريف عثمان الباهي', date: '2021-12-06', time: '06:08', startDate: '2021-12-06', endDate: '2021-12-10' },
+      { id: '3', type: 'تنبيه', title: 'عمل اجراء في السفارة الباكستانية', author: 'عمر عبدالله محمد بابكر', date: '2021-12-02', time: '11:35', startDate: '2021-12-05', endDate: '2021-12-05' },
+      { id: '4', type: 'عاجل', title: 'تهور تسبب في عطل بالمعدة', author: 'عبد العزيز حفظ الله حفظ الله محمد', date: '2021-11-17', time: '07:53', startDate: '2021-11-17', endDate: '2021-11-30' }
+  ];

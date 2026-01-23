@@ -413,5 +413,24 @@
                 "save_button": "Save Changes"
             }
         }
+    },
+    "alerts_page": {
+        "title": "Alerts & News",
+        "search_placeholder": "Search",
+        "search_button": "Search",
+        "archive_button": "Archive Alerts",
+        "add_button": "Add Alert",
+        "table": {
+            "title": "Alert Title",
+            "start_date": "Start Date",
+            "end_date": "End Date",
+            "added_by": "Added by: {author} [{time} {date}]",
+            "program": "Program",
+            "undefined": "Not specified"
+        },
+        "types": {
+            "alert": "Alert",
+            "urgent": "Urgent"
+        }
     }
 }

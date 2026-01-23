@@ -594,17 +594,45 @@
         "search_button": "بحث",
         "archive_button": "ارشيف التنبيهات",
         "add_button": "اضافة تنبيه",
+        "no_data": "لا توجد تنبيهات.",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذا التنبيه؟",
+        "delete_toast": {
+            "success_title": "تم حذف التنبيه",
+            "success_description": "تم حذف التنبيه بنجاح.",
+            "error_title": "خطأ في الحذف",
+            "error_description": "حدثت مشكلة أثناء حذف التنبيه."
+        },
         "table": {
             "title": "عنوان التنويه",
             "start_date": "تاريخ البداية",
             "end_date": "تاريخ النهاية",
             "added_by": "اضيف بواسطة: {author} [{time} {date}]",
+            "author_and_date": "بواسطة {author} في {date}",
             "program": "برنامج",
-            "undefined": "غير محدد"
+            "undefined": "غير محدد",
+            "actions": "إجراءات"
         },
         "types": {
             "alert": "تنبيه",
             "urgent": "عاجل"
+        },
+        "add_page": {
+            "title": "إضافة تنبيه جديد",
+            "breadcrumb": "إضافة تنبيه",
+            "form": {
+                "title": "العنوان/المحتوى",
+                "title_placeholder": "أدخل محتوى التنبيه",
+                "type": "النوع",
+                "type_placeholder": "اختر النوع",
+                "start_date": "تاريخ البداية",
+                "end_date": "تاريخ النهاية (اختياري)",
+                "save_button": "حفظ التنبيه",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة التنبيه",
+                "success_description": "تمت إضافة التنبيه الجديد بنجاح."
+            }
         }
     },
     "company_branches_page": {

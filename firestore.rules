@@ -314,6 +314,20 @@ service cloud.firestore {
       allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
     }
 
+    /**
+     * @description Stores alert and news data.
+     * @path /alerts/{alertId}
+     * @allow (get, list) Any user, signed in or not, can read alerts.
+     * @allow (create, update, delete) Any signed-in user can manage alerts. Admins also have full access.
+     * @deny (create) An unauthenticated user attempts to create an alert.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /alerts/{alertId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
     // -------------------------------------------------------------------------
     // User-Specific and Admin Collections
     // -------------------------------------------------------------------------

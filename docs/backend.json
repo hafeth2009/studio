@@ -1,5 +1,56 @@
 {
   "entities": {
+    "Alert": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Alert",
+      "type": "object",
+      "description": "Represents an alert or news item.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Type of the alert (e.g., Alert, Urgent).",
+          "enum": [
+            "Alert",
+            "Urgent"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "description": "The title/content of the alert."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "The ID of the user who created the alert."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "The name of the user who created the alert."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the alert was created."
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The start date for the alert's relevance."
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The end date for the alert's relevance. Can be empty."
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "authorId",
+        "authorName",
+        "createdAt",
+        "startDate"
+      ]
+    },
     "Employee": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Employee",
@@ -116,7 +167,7 @@
         "receiptDate": {
           "type": "string",
           "description": "Date the measurement was received.",
-          "format": "date-time"
+          "format": "date"
         },
         "duration": {
           "type": "number",
@@ -159,8 +210,11 @@
         "measurementNumber",
         "name",
         "city",
+        "district",
         "receiptDate",
+        "duration",
         "type",
+        "category",
         "status"
       ]
     },
@@ -952,6 +1006,22 @@
             {
               "name": "jobTitleId",
               "description": "The unique ID of the job title."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/alerts/{alertId}",
+        "definition": {
+          "entityName": "Alert",
+          "schema": {
+            "$ref": "#/backend/entities/Alert"
+          },
+          "description": "Stores system-wide alerts and news.",
+          "params": [
+            {
+              "name": "alertId",
+              "description": "The unique ID of the alert."
             }
           ]
         }

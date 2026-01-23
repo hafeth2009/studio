@@ -248,6 +248,20 @@
             "status": {
                 "active": "نشط",
                 "expired": "منتهي"
+            },
+            "add_page": {
+                "breadcrumb": "إضافة تصريح عمل",
+                "title": "إضافة تصريح عمل جديد",
+                "permit_number": "رقم التصريح",
+                "permit_number_placeholder": "أدخل رقم التصريح",
+                "issuer": "مصدر التصريح",
+                "receiver": "مستلم التصريح",
+                "select_employee_placeholder": "اختر موظف...",
+                "start_date": "تاريخ فتح التصريح",
+                "end_date": "تاريخ إغلاق التصريح",
+                "upload_image": "تحميل صورة التصريح",
+                "save_button": "حفظ التصريح",
+                "cancel_button": "إلغاء"
             }
         },
         "severity": {

@@ -20,6 +20,7 @@ import { Badge } from '@/components/ui/badge';
 import { PlusCircle, FilePenLine, Trash2 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useLocale } from '@/hooks/use-locale';
+import Link from 'next/link';
 
 export default function HsePage() {
   const { t } = useLocale();
@@ -196,9 +197,11 @@ export default function HsePage() {
                 {t('hse_page.work_permits.description')}
               </CardDescription>
             </div>
-            <Button size="sm">
-              <PlusCircle className="me-2 h-4 w-4" />
-              {t('hse_page.work_permits.add_button')}
+            <Button size="sm" asChild>
+              <Link href="/hse/work-permits/add">
+                <PlusCircle className="me-2 h-4 w-4" />
+                {t('hse_page.work_permits.add_button')}
+              </Link>
             </Button>
           </CardHeader>
           <CardContent>

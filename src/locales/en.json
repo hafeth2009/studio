@@ -248,6 +248,20 @@
             "status": {
                 "active": "Active",
                 "expired": "Expired"
+            },
+            "add_page": {
+                "breadcrumb": "Add Work Permit",
+                "title": "Add New Work Permit",
+                "permit_number": "Permit Number",
+                "permit_number_placeholder": "Enter permit number",
+                "issuer": "Permit Issuer",
+                "receiver": "Permit Receiver",
+                "select_employee_placeholder": "Select an employee...",
+                "start_date": "Start Date",
+                "end_date": "End Date",
+                "upload_image": "Upload Permit Image",
+                "save_button": "Save Permit",
+                "cancel_button": "Cancel"
             }
         },
         "severity": {

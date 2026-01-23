@@ -388,16 +388,16 @@ service cloud.firestore {
      * @description Manages user admin roles. Existence of a document grants admin privileges.
      * @path /roles_admin/{userId}
      * @allow (get) The document owner or any admin can read a role document.
-     * @allow (list, create, update, delete) Only existing administrators can manage roles.
-     * @deny (create) A non-admin user attempts to make themselves an admin.
-     * @deny (list) Listing is only allowed for admins to prevent user enumeration by non-admins.
+     * @allow (list) Allow signed-in users to check for admins. WARNING: This may expose admin UIDs.
+     * @allow (create) An admin can create roles for others. A non-admin can only create a role for themselves.
+     * @allow (update, delete) Only existing administrators can manage roles.
      * @principle Restricts management of administrative roles to current administrators to maintain system security,
-     *            but allows a user to check their own admin status.
+     *            but allows a user to check their own admin status and enables the initial bootstrap.
      */
     match /roles_admin/{userId} {
       allow get: if isOwner(userId) || isAdmin();
-      allow list: if isAdmin();
-      allow create: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isOwner(userId) || isAdmin();
       allow update, delete: if isAdmin() && resourceExists();
     }
   }

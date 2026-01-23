@@ -1,5 +1,6 @@
 'use client';
 
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -14,15 +15,25 @@ import {
 } from '@/components/ui/table';
 import { useLocale } from '@/hooks/use-locale';
 import { branches } from '@/lib/data';
+import { FilePen, PlusCircle, Trash2 } from 'lucide-react';
+import Link from 'next/link';
 
 export default function CompanyBranchesPage() {
   const { t } = useLocale();
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-headline text-2xl font-semibold text-primary">
-        {t('company_branches_page.title')}
-      </h1>
+      <header className="flex items-center justify-between">
+        <h1 className="font-headline text-2xl font-semibold text-primary">
+          {t('company_branches_page.title')}
+        </h1>
+        <Button asChild>
+          <Link href="/company-branches/add">
+            <PlusCircle className="me-2 h-4 w-4" />
+            {t('company_branches_page.add_branch_button')}
+          </Link>
+        </Button>
+      </header>
 
       <Card>
         <CardContent className="p-0">
@@ -31,6 +42,7 @@ export default function CompanyBranchesPage() {
               <TableRow>
                 <TableHead>{t('company_branches_page.table.branch_name')}</TableHead>
                 <TableHead>{t('company_branches_page.table.city')}</TableHead>
+                <TableHead className="w-32 text-center">{t('company_branches_page.table.actions')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -38,6 +50,16 @@ export default function CompanyBranchesPage() {
                 <TableRow key={branch.id}>
                   <TableCell>{branch.name}</TableCell>
                   <TableCell>{branch.city}</TableCell>
+                  <TableCell>
+                    <div className="flex justify-center gap-2">
+                        <Button variant="ghost" size="icon">
+                            <FilePen className="h-4 w-4 text-blue-500" />
+                        </Button>
+                        <Button variant="ghost" size="icon">
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                    </div>
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>

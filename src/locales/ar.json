@@ -435,9 +435,23 @@
     },
     "company_branches_page": {
         "title": "فروع الشركة",
+        "add_branch_button": "اضافة فرع",
         "table": {
             "branch_name": "اسم الفرع",
-            "city": "المدينة"
+            "city": "المدينة",
+            "actions": "الإجراءات"
+        },
+        "add_page": {
+            "title": "اضافة فرع جديد",
+            "breadcrumb": "اضافة فرع",
+            "form": {
+                "branch_name": "اسم الفرع",
+                "branch_name_placeholder": "ادخل اسم الفرع",
+                "city": "المدينة",
+                "city_placeholder": "ادخل اسم المدينة",
+                "save_button": "حفظ التغييرات",
+                "cancel_button": "إلغاء"
+            }
         }
     }
 }

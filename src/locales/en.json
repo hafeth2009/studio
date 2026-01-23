@@ -435,9 +435,23 @@
     },
     "company_branches_page": {
         "title": "Company Branches",
+        "add_branch_button": "Add Branch",
         "table": {
             "branch_name": "Branch Name",
-            "city": "City"
+            "city": "City",
+            "actions": "Actions"
+        },
+        "add_page": {
+            "title": "Add New Branch",
+            "breadcrumb": "Add Branch",
+            "form": {
+                "branch_name": "Branch Name",
+                "branch_name_placeholder": "Enter branch name",
+                "city": "City",
+                "city_placeholder": "Enter city",
+                "save_button": "Save Changes",
+                "cancel_button": "Cancel"
+            }
         }
     }
 }

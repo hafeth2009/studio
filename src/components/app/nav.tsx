@@ -32,17 +32,18 @@ export function Nav() {
     <SidebarMenu>
       {navItems.map((item) => (
         <SidebarMenuItem key={item.labelKey}>
-          <Link href={item.href} passHref legacyBehavior>
-            <SidebarMenuButton
-              isActive={
-                item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
-              }
-              tooltip={t(`nav.${item.labelKey}`)}
-            >
+          <SidebarMenuButton
+            asChild
+            isActive={
+              item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
+            }
+            tooltip={t(`nav.${item.labelKey}`)}
+          >
+            <Link href={item.href}>
               <item.icon />
               <span>{t(`nav.${item.labelKey}`)}</span>
-            </SidebarMenuButton>
-          </Link>
+            </Link>
+          </SidebarMenuButton>
         </SidebarMenuItem>
       ))}
     </SidebarMenu>

@@ -56,6 +56,33 @@
         "title": "Coming Soon",
         "description": "This section is under construction and will be available soon."
     },
+    "employees_page": {
+        "title": "Employees",
+        "description": "Manage your company's employees.",
+        "add_employee_button": "Add Employee",
+        "print_button": "Print",
+        "filters": {
+            "search": "Search...",
+            "status": "Status",
+            "team": "Team",
+            "job_title": "Job Title",
+            "nationality": "Nationality",
+            "sort_by": "Sort by",
+            "sort_order": "Sort order",
+            "all": "All",
+            "active_in_company": "Active in company",
+            "ascending": "Ascending",
+            "descending": "Descending"
+        },
+        "table": {
+            "name": "Name",
+            "department_job_title": "Department / Job Title",
+            "nationality": "Nationality",
+            "email": "Email",
+            "phone_number": "Phone Number",
+            "actions": "Actions"
+        }
+    },
     "projects_page": {
         "title": "Projects",
         "description": "Manage your projects, contracts, and assigned resources.",

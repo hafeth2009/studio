@@ -1,10 +1,17 @@
+'use client';
+
+import {
+  FilePenLine,
+  PlusCircle,
+  Printer,
+  Search,
+  Trash2,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 import {
   Table,
@@ -15,86 +22,199 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { employees } from '@/lib/data';
-import { Badge } from '@/components/ui/badge';
-import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import { EmployeeDetailsDialog } from './components/employee-details-dialog';
+import { useLocale } from '@/hooks/use-locale';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { EmployeeDetailsDialog } from './components/employee-details-dialog';
+import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 export default function EmployeesPage() {
+  const { t } = useLocale();
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <div>
-            <CardTitle className="font-headline">Employees</CardTitle>
-            <CardDescription>
-              Manage your employees and view their details.
-            </CardDescription>
-          </div>
-          <Button size="sm">
+    <div className="flex flex-col gap-6">
+      <div className="flex items-center justify-between">
+        <h1 className="font-headline text-2xl font-semibold">
+          {t('employees_page.title')}
+        </h1>
+        <div className="flex items-center gap-2">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline">
+                <Printer className="mr-2 h-4 w-4" />
+                {t('employees_page.print_button')}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem>Print Current View</DropdownMenuItem>
+              <DropdownMenuItem>Print All</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <Button>
             <PlusCircle className="mr-2 h-4 w-4" />
-            Add Employee
+            {t('employees_page.add_employee_button')}
           </Button>
         </div>
-      </CardHeader>
-      <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead className="hidden md:table-cell">Project</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="hidden md:table-cell">
-                Contract End
-              </TableHead>
-              <TableHead>
-                <span className="sr-only">Actions</span>
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {employees.map((employee) => (
-              <TableRow key={employee.id}>
-                <TableCell className="font-medium">{employee.name}</TableCell>
-                <TableCell className="hidden md:table-cell">
-                  {employee.project}
-                </TableCell>
-                <TableCell>
-                  <Badge
-                    variant={
-                      employee.status === 'Active' ? 'default' : 'secondary'
-                    }
-                    className={
-                      employee.status === 'Active'
-                        ? 'bg-green-100 text-green-800'
-                        : ''
-                    }
-                  >
-                    {employee.status}
-                  </Badge>
-                </TableCell>
-                <TableCell className="hidden md:table-cell">
-                  {employee.contractEndDate}
-                </TableCell>
-                <TableCell>
-                  <EmployeeDetailsDialog employee={employee}>
-                    <Button aria-haspopup="true" size="icon" variant="ghost">
-                      <MoreHorizontal className="h-4 w-4" />
-                      <span className="sr-only">Toggle menu</span>
-                    </Button>
-                  </EmployeeDetailsDialog>
-                </TableCell>
+      </div>
+      <Card>
+        <CardHeader>
+          <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
+            <div className="relative flex-1 md:min-w-64">
+              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground rtl:right-2.5 rtl:left-auto" />
+              <Input
+                placeholder={t('employees_page.filters.search')}
+                className="w-full pl-8 rtl:pr-8"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:flex md:flex-wrap md:gap-2 lg:gap-4">
+              <Select defaultValue="active_in_company">
+                <SelectTrigger>
+                  <SelectValue
+                    placeholder={t('employees_page.filters.status')}
+                  />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="active_in_company">
+                    {t('employees_page.filters.active_in_company')}
+                  </SelectItem>
+                  <SelectItem value="inactive">Inactive</SelectItem>
+                </SelectContent>
+              </Select>
+              <Select>
+                <SelectTrigger>
+                  <SelectValue placeholder={t('employees_page.filters.team')} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">
+                    {t('employees_page.filters.all')}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+              <Select>
+                <SelectTrigger>
+                  <SelectValue
+                    placeholder={t('employees_page.filters.job_title')}
+                  />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">
+                    {t('employees_page.filters.all')}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+              <Select>
+                <SelectTrigger>
+                  <SelectValue
+                    placeholder={t('employees_page.filters.nationality')}
+                  />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">
+                    {t('employees_page.filters.all')}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+              <Select defaultValue="job_title">
+                <SelectTrigger>
+                  <SelectValue
+                    placeholder={t('employees_page.filters.sort_by')}
+                  />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="job_title">
+                    {t('employees_page.filters.job_title')}
+                  </SelectItem>
+                  <SelectItem value="name">
+                    {t('employees_page.table.name')}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+              <Select defaultValue="ascending">
+                <SelectTrigger>
+                  <SelectValue
+                    placeholder={t('employees_page.filters.sort_order')}
+                  />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="ascending">
+                    {t('employees_page.filters.ascending')}
+                  </SelectItem>
+                  <SelectItem value="descending">
+                    {t('employees_page.filters.descending')}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('employees_page.table.name')}</TableHead>
+                <TableHead>
+                  {t('employees_page.table.department_job_title')}
+                </TableHead>
+                <TableHead>
+                  {t('employees_page.table.nationality')}
+                </TableHead>
+                <TableHead>{t('employees_page.table.email')}</TableHead>
+                <TableHead>{t('employees_page.table.phone_number')}</TableHead>
+                <TableHead>
+                  <span className="sr-only">
+                    {t('employees_page.table.actions')}
+                  </span>
+                </TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </CardContent>
-    </Card>
+            </TableHeader>
+            <TableBody>
+              {employees.map((employee) => (
+                <TableRow key={employee.id}>
+                  <TableCell className="font-medium">
+                    <div className="flex flex-col">
+                      <span>{employee.nameAr}</span>
+                      <span className="text-sm text-muted-foreground">
+                        {employee.nameEn}
+                      </span>
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    {employee.department} / {employee.jobTitle}
+                  </TableCell>
+                  <TableCell>{employee.nationality}</TableCell>
+                  <TableCell>{employee.email || 'N/A'}</TableCell>
+                  <TableCell>{employee.phone || 'N/A'}</TableCell>
+                  <TableCell className="text-right">
+                    <div className="flex items-center justify-end gap-2">
+                        <EmployeeDetailsDialog employee={employee}>
+                           <Button size="icon" variant="ghost">
+                            <FilePenLine className="h-4 w-4" />
+                           </Button>
+                        </EmployeeDetailsDialog>
+                        <Button size="icon" variant="ghost" className="text-destructive hover:text-destructive">
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                        <Button size="icon" variant="ghost">
+                          <Printer className="h-4 w-4" />
+                        </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

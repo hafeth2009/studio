@@ -1,53 +1,81 @@
 export type Employee = {
   id: string;
-  name: string;
-  project: string;
+  nameAr: string;
+  nameEn: string;
+  department: string;
+  jobTitle: string;
+  nationality: string;
+  email?: string;
+  phone?: string;
   status: 'Active' | 'Inactive';
-  contractEndDate: string;
-  role: string;
 };
 
 export const employees: Employee[] = [
-  {
-    id: 'EMP001',
-    name: 'Saleh Al-Amri',
-    project: 'Riyadh Metro Line 3',
-    status: 'Active',
-    contractEndDate: '2025-08-15',
-    role: 'HSE Officer',
-  },
-  {
-    id: 'EMP002',
-    name: 'Fatima Al-Zahrani',
-    project: 'Jeddah Tower Construction',
-    status: 'Active',
-    contractEndDate: '2026-01-20',
-    role: 'Project Manager',
-  },
-  {
-    id: 'EMP003',
-    name: 'Abdullah Al-Ghamdi',
-    project: 'NEOM Infrastructure',
-    status: 'Inactive',
-    contractEndDate: '2024-03-10',
-    role: 'Warehouse Manager',
-  },
-  {
-    id: 'EMP004',
-    name: 'Noor Al-Mutairi',
-    project: 'Dammam Port Expansion',
-    status: 'Active',
-    contractEndDate: '2025-11-30',
-    role: 'Quality Officer',
-  },
-  {
-    id: 'EMP005',
-    name: 'Khalid Al-Qahtani',
-    project: 'Riyadh Metro Line 3',
-    status: 'Active',
-    contractEndDate: '2026-06-01',
-    role: 'HR Specialist',
-  },
+    {
+        id: 'EMP001',
+        nameAr: 'علي محمد علي باسودان',
+        nameEn: 'Ali Mohammed Basudan',
+        department: 'اداري',
+        jobTitle: 'مدير القسم',
+        nationality: 'الاردن',
+        status: 'Active',
+    },
+    {
+        id: 'EMP002',
+        nameAr: 'عبدالعزيز محمد إبراهيم الناصر',
+        nameEn: 'Abdulaziz Mohammed Ibrahim Al Nasser',
+        department: 'اداري',
+        jobTitle: 'سكرتير',
+        nationality: 'سعودي',
+        email: 'abdulaziz2004d@gmail.com',
+        phone: '534366676',
+        status: 'Active',
+    },
+    {
+        id: 'EMP003',
+        nameAr: 'مستقيم أحمد قرشي',
+        nameEn: 'Mustaqeem Ahmad Qureshi',
+        department: 'ارضي',
+        jobTitle: 'عامل',
+        nationality: 'الاردن',
+        status: 'Active',
+    },
+    {
+        id: 'EMP004',
+        nameAr: 'توقير احمد ميرزا',
+        nameEn: 'Touqeer Ahmed Mirza',
+        department: 'ارضي',
+        jobTitle: 'عامل',
+        nationality: 'الاردن',
+        status: 'Active',
+    },
+    {
+        id: 'EMP005',
+        nameAr: 'محمد اخلاق داد',
+        nameEn: 'Muhammad Akhlaq Khaliq Dad',
+        department: 'ارضي',
+        jobTitle: 'عامل',
+        nationality: 'الاردن',
+        status: 'Active',
+    },
+    {
+        id: 'EMP006',
+        nameAr: 'عقيل زارين محمد',
+        nameEn: 'Aaqil Zareen Muhammad Zareen',
+        department: 'ارضي',
+        jobTitle: 'عامل',
+        nationality: 'الاردن',
+        status: 'Inactive',
+    },
+    {
+        id: 'EMP007',
+        nameAr: 'شمس الدين جمال احمد',
+        nameEn: 'Shamsuddin Jamil Ahmad',
+        department: 'ارضي',
+        jobTitle: 'عامل',
+        nationality: 'الاردن',
+        status: 'Active',
+    }
 ];
 
 export type Contractor = {

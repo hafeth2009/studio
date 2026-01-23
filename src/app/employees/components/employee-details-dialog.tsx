@@ -54,18 +54,26 @@ export function EmployeeDetailsDialog({ employee, children }: EmployeeDetailsDia
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-[625px]">
         <DialogHeader>
-          <DialogTitle className="font-headline">{employee.name}</DialogTitle>
+          <DialogTitle className="font-headline">{employee.nameEn}</DialogTitle>
           <DialogDescription>
-            Role: {employee.role} | Project: {employee.project}
+            {employee.department} / {employee.jobTitle}
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
-          <p>
-            <strong>Status:</strong> {employee.status}
-          </p>
-          <p>
-            <strong>Contract End Date:</strong> {employee.contractEndDate}
-          </p>
+          <div className="grid grid-cols-2 gap-4">
+            <p>
+              <strong>Status:</strong> {employee.status}
+            </p>
+            <p>
+              <strong>Nationality:</strong> {employee.nationality}
+            </p>
+            <p>
+              <strong>Email:</strong> {employee.email || 'N/A'}
+            </p>
+            <p>
+              <strong>Phone:</strong> {employee.phone || 'N/A'}
+            </p>
+          </div>
           
           <div className="mt-4 space-y-4">
             <Button onClick={handleGenerateSummary} disabled={isLoading}>

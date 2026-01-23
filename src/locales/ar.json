@@ -56,6 +56,33 @@
         "title": "قريبا",
         "description": "هذا القسم قيد الإنشاء وسيكون متاحًا قريبًا."
     },
+    "employees_page": {
+        "title": "الموظفين",
+        "description": "إدارة موظفي شركتك.",
+        "add_employee_button": "اضف موظف",
+        "print_button": "طباعة",
+        "filters": {
+            "search": "بحث...",
+            "status": "الحالة",
+            "team": "الفرق",
+            "job_title": "اسم الوظيفية",
+            "nationality": "الجنسية",
+            "sort_by": "ترتيب حسب",
+            "sort_order": "ترتيب",
+            "all": "الكل",
+            "active_in_company": "موظف في الشركة",
+            "ascending": "تصاعدي",
+            "descending": "تنازلي"
+        },
+        "table": {
+            "name": "الاسم",
+            "department_job_title": "اسم القسم/اسم الوظيفية",
+            "nationality": "الجنسية",
+            "email": "البريد الالكتروني",
+            "phone_number": "رقم الجوال",
+            "actions": "إجراءات"
+        }
+    },
     "projects_page": {
         "title": "المشاريع",
         "description": "إدارة مشاريعك وعقودك والموارد المخصصة لها.",

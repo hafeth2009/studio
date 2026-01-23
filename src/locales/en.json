@@ -27,7 +27,8 @@
         "emergency_failures_main": "Emergency Failures",
         "emergency_failures_programs": "Emergency Failures Programs",
         "admin": "Admin",
-        "stock_movements": "Item Movements"
+        "stock_movements": "Item Movements",
+        "return_to_warehouse": "Return to Warehouse"
     },
     "header": {
         "search_placeholder": "Search...",
@@ -662,5 +663,13 @@
         },
         "print": "Print",
         "search": "Search..."
+    },
+    "return_to_warehouse_page": {
+        "title": "Return to Warehouse",
+        "breadcrumb": "Return to Warehouse",
+        "main": "Home",
+        "by_program": "By Program",
+        "daily_program": "Daily Program",
+        "no_items_available": "No canceled items available"
     }
 }

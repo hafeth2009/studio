@@ -27,7 +27,8 @@
         "emergency_failures_main": "أعطال الطوارئ",
         "emergency_failures_programs": "برامج اعطال الطوارئ",
         "admin": "الإدارة",
-        "stock_movements": "حركة الاصناف"
+        "stock_movements": "حركة الاصناف",
+        "return_to_warehouse": "إعادة للمستودع"
     },
     "header": {
         "search_placeholder": "بحث...",
@@ -662,5 +663,13 @@
         },
         "print": "طباعة",
         "search": "بحث..."
+    },
+    "return_to_warehouse_page": {
+        "title": "اعادة للمستودع",
+        "breadcrumb": "اعادة للمستودع",
+        "main": "الرئيسية",
+        "by_program": "حسب البرنامج",
+        "daily_program": "البرنامج اليومي",
+        "no_items_available": "لايتوفر بنود ملغية"
     }
 }

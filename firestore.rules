@@ -352,6 +352,18 @@ service cloud.firestore {
       allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
     }
 
+    /**
+     * @description Stores the main company profile.
+     * @path /companyProfile/{profileId}
+     * @allow (get, list) Any user can read the company profile.
+     * @allow (write) Only admins can create, update, or delete the profile.
+     * @principle Centralized configuration managed by administrators.
+     */
+    match /companyProfile/{profileId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
     // -------------------------------------------------------------------------
     // User-Specific and Admin Collections
     // -------------------------------------------------------------------------

@@ -135,7 +135,8 @@
         "department",
         "jobTitle",
         "team",
-        "status"
+        "status",
+        "identityNumber"
       ]
     },
     "Project": {
@@ -797,6 +798,31 @@
         "authorId",
         "createdAt"
       ]
+    },
+    "CompanyProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Company Profile",
+      "type": "object",
+      "description": "Stores the main profile information for the contracting company.",
+      "properties": {
+        "companyName": {
+          "type": "string",
+          "description": "The legal name of the company or foundation."
+        },
+        "crNumber": {
+          "type": "string",
+          "description": "The Commercial Registration number."
+        },
+        "contractorNumber": {
+          "type": "string",
+          "description": "The contractor number assigned by the client (e.g., SEC)."
+        }
+      },
+      "required": [
+        "companyName",
+        "crNumber",
+        "contractorNumber"
+      ]
     }
   },
   "auth": {
@@ -1123,6 +1149,22 @@
             {
               "name": "specId",
               "description": "The unique ID of the specification."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/companyProfile/{profileId}",
+        "definition": {
+          "entityName": "CompanyProfile",
+          "schema": {
+            "$ref": "#/backend/entities/CompanyProfile"
+          },
+          "description": "Stores company profile information. It is intended to have a single document with a fixed ID.",
+          "params": [
+            {
+              "name": "profileId",
+              "description": "The unique ID for the company profile document (e.g., 'main')."
             }
           ]
         }

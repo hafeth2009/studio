@@ -8,6 +8,7 @@ import {
   GanttChartSquare,
   Wrench,
   Search,
+  LoaderCircle,
 } from 'lucide-react';
 import {
   Card,
@@ -24,9 +25,21 @@ import {
   expiredDrivingLicenses,
 } from '@/lib/data';
 import { useLocale } from '@/hooks/use-locale';
+import { useAdmin } from '@/hooks/use-admin';
+import { CompanyProfileDialog, type CompanyProfile } from '@/components/app/dashboard/company-profile-dialog';
+import { useDoc, useFirestore, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
 
 export default function DashboardPage() {
   const { t } = useLocale();
+  const { isAdmin } = useAdmin();
+  const firestore = useFirestore();
+
+  const profileDocRef = useMemoFirebase(
+    () => (firestore ? doc(firestore, 'companyProfile', 'main') : null),
+    [firestore]
+  );
+  const { data: profile, isLoading } = useDoc<CompanyProfile>(profileDocRef);
 
   return (
     <div className="flex flex-col gap-4">
@@ -36,9 +49,13 @@ export default function DashboardPage() {
           {t('dashboard.main_screen_title')}
         </h1>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon">
-            <Cog className="size-5" />
-          </Button>
+          {isAdmin && (
+            <CompanyProfileDialog>
+              <Button variant="ghost" size="icon" title={t('dashboard.company_profile.edit_button_tooltip')}>
+                <Cog className="size-5" />
+              </Button>
+            </CompanyProfileDialog>
+          )}
           <Button variant="ghost" size="icon">
             <GanttChartSquare className="size-5" />
           </Button>
@@ -64,33 +81,41 @@ export default function DashboardPage() {
         {/* Company Info */}
         <Card>
           <CardContent className="grid gap-4 p-4 md:grid-cols-3">
-            <div className="flex items-center gap-3">
-              <Building className="size-8 text-muted-foreground" />
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">
-                  {t('dashboard.company_info.company_name')}
-                </p>
-                <p className="font-semibold">-</p>
+            {isLoading ? (
+              <div className="md:col-span-3 flex justify-center items-center p-8">
+                <LoaderCircle className="animate-spin" />
               </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <FileText className="size-8 text-muted-foreground" />
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">
-                  {t('dashboard.company_info.cr_number')}
-                </p>
-                <p className="font-semibold">-</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <FileText className="size-8 text-muted-foreground" />
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">
-                  {t('dashboard.company_info.contractor_number')}
-                </p>
-                <p className="font-semibold">-</p>
-              </div>
-            </div>
+            ) : (
+              <>
+                <div className="flex items-center gap-3">
+                  <Building className="size-8 text-muted-foreground" />
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">
+                      {t('dashboard.company_info.company_name')}
+                    </p>
+                    <p className="font-semibold">{profile?.companyName || '-'}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <FileText className="size-8 text-muted-foreground" />
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">
+                      {t('dashboard.company_info.cr_number')}
+                    </p>
+                    <p className="font-semibold">{profile?.crNumber || '-'}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <FileText className="size-8 text-muted-foreground" />
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">
+                      {t('dashboard.company_info.contractor_number')}
+                    </p>
+                    <p className="font-semibold">{profile?.contractorNumber || '-'}</p>
+                  </div>
+                </div>
+              </>
+            )}
           </CardContent>
         </Card>
 

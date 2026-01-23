@@ -89,6 +89,17 @@
             "ncr_raised": "تم إصدار تقرير عدم مطابقة جديد (#NCR-015) لمشروع X.",
             "employee_added": "تمت إضافة الموظف أحمد علي إلى النظام.",
             "low_stock": "مخزون \"خوذات السلامة\" أقل من الحد الأدنى."
+        },
+        "company_profile": {
+            "edit_button_tooltip": "تعديل ملف الشركة",
+            "dialog_title": "تعديل ملف الشركة",
+            "dialog_description": "قم بتحديث معلومات شركتك هنا. انقر على حفظ عند الانتهاء.",
+            "save_button": "حفظ التغييرات",
+            "cancel_button": "إلغاء",
+            "toast": {
+                "success_title": "تم تحديث الملف الشخصي",
+                "success_description": "تم تحديث ملف شركتك بنجاح."
+            }
         }
     },
     "auth": {

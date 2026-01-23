@@ -89,6 +89,17 @@
             "ncr_raised": "New NCR (#NCR-015) was raised for Project X.",
             "employee_added": "Employee Ahmed Ali was added to the system.",
             "low_stock": "Stock for \"Safety Helmets\" is below the minimum level."
+        },
+        "company_profile": {
+            "edit_button_tooltip": "Edit company profile",
+            "dialog_title": "Edit Company Profile",
+            "dialog_description": "Update your company's information here. Click save when you're done.",
+            "save_button": "Save changes",
+            "cancel_button": "Cancel",
+            "toast": {
+                "success_title": "Profile Updated",
+                "success_description": "Your company profile has been updated successfully."
+            }
         }
     },
     "auth": {

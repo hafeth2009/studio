@@ -40,13 +40,17 @@
     },
     "header": {
         "search_placeholder": "Search...",
-        "title": "Alinjaz ERP"
+        "title": "ERB"
     },
     "user_menu": {
         "my_account": "My Account",
         "profile": "Profile",
         "settings": "Settings",
         "logout": "Logout"
+    },
+    "sidebar": {
+        "collapse": "Collapse",
+        "expand": "Expand"
     },
     "dashboard": {
         "main_screen_title": "Main Screen",

@@ -3,13 +3,23 @@ import { cn } from '@/lib/utils';
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarHeader,
   SidebarInset,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
   SidebarProvider,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import { Nav } from '@/components/app/nav';
 import { AppHeader } from '@/components/app/header';
-import { Briefcase, LoaderCircle } from 'lucide-react';
+import {
+  Briefcase,
+  ChevronsLeft,
+  ChevronsRight,
+  LoaderCircle,
+} from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useLocale } from '@/hooks/use-locale';
 import { useUser } from '@/firebase';
@@ -17,6 +27,33 @@ import { useRouter } from 'next/navigation';
 import React from 'react';
 
 const AUTH_ROUTES = ['/login', '/signup'];
+
+function SidebarToggleButton() {
+  const { toggleSidebar, state } = useSidebar();
+  const { dir, t } = useLocale();
+  const isOpen = state === 'expanded';
+
+  const Icon = isOpen
+    ? dir === 'rtl'
+      ? ChevronsRight
+      : ChevronsLeft
+    : dir === 'rtl'
+      ? ChevronsLeft
+      : ChevronsRight;
+
+  const buttonText = isOpen ? t('sidebar.collapse') : t('sidebar.expand');
+
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <SidebarMenuButton onClick={toggleSidebar} tooltip={buttonText}>
+          <Icon />
+          <span>{buttonText}</span>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  );
+}
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   // This hook will still run and apply lang/dir to the <html> element
@@ -57,14 +94,15 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                   <Briefcase className="size-5" />
                 </div>
-                <h1 className="font-headline text-xl font-semibold">
-                  CUCM SEC
-                </h1>
+                <h1 className="font-headline text-xl font-semibold">ERB</h1>
               </div>
             </SidebarHeader>
             <SidebarContent>
               <Nav />
             </SidebarContent>
+            <SidebarFooter>
+              <SidebarToggleButton />
+            </SidebarFooter>
           </Sidebar>
           <SidebarInset>
             <AppHeader />

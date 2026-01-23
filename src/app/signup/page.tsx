@@ -54,7 +54,7 @@ export default function SignupPage() {
             <div className="flex size-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                 <Briefcase className="size-8" />
             </div>
-            <h1 className="font-headline text-4xl font-semibold">CUCM SEC</h1>
+            <h1 className="font-headline text-4xl font-semibold">ERB</h1>
         </div>
       </div>
       <Card>

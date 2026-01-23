@@ -6,7 +6,7 @@ import { AppProviders } from '@/app/providers';
 import { AppLayout } from '@/components/app/app-layout';
 
 export const metadata: Metadata = {
-  title: 'CUCM SEC',
+  title: 'ERB',
   description: 'Contractors Unified Contract Management System – SEC',
 };
 

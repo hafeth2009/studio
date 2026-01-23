@@ -40,13 +40,17 @@
     },
     "header": {
         "search_placeholder": "بحث...",
-        "title": "Alinjaz ERP"
+        "title": "ERB"
     },
     "user_menu": {
         "my_account": "حسابي",
         "profile": "الملف الشخصي",
         "settings": "الإعدادات",
         "logout": "تسجيل الخروج"
+    },
+    "sidebar": {
+        "collapse": "طي",
+        "expand": "توسيع"
     },
     "dashboard": {
         "main_screen_title": "الشاشة الرئيسية",

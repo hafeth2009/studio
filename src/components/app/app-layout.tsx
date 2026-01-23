@@ -88,7 +88,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     <>
       {showLayout ? (
         <SidebarProvider>
-          <Sidebar side={dir === 'rtl' ? 'right' : 'left'}>
+          <Sidebar side={dir === 'rtl' ? 'right' : 'left'} collapsible="icon">
             <SidebarHeader className="p-4">
               <div className="flex items-center gap-2">
                 <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">

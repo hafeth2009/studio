@@ -83,12 +83,12 @@
   }
 }
 
-html[dir="rtl"] .group-data-\[side=left\]:-right-4 {
+html[dir="rtl"] .group-data-\[side\=left\]\:-right-4 {
   left: -1rem;
   right: auto;
 }
 
-html[dir="rtl"] .group-data-\[side=right\]:left-0 {
+html[dir="rtl"] .group-data-\[side\=right\]\:left-0 {
   right: -1rem;
   left: auto;
 }

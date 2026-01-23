@@ -64,10 +64,10 @@ export const LocaleProvider = ({ children }: { children: React.ReactNode }) => {
     return null;
   }
 
-  return (
-    <LocaleContext.Provider value={{ locale, setLocale, t, dir }}>
-      {children}
-    </LocaleContext.Provider>
+  return React.createElement(
+    LocaleContext.Provider,
+    { value: { locale, setLocale, t, dir } },
+    children
   );
 };
 

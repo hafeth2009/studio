@@ -70,7 +70,7 @@ const navItems = [
   { href: '/alerts', labelKey: 'alerts_news', icon: Bell },
   { href: '/covenants', labelKey: 'covenants_properties', icon: Archive },
   { href: '/company-vehicles', labelKey: 'company_vehicles', icon: Car },
-  { href: '#', labelKey: 'company_branches', icon: Building },
+  { href: '/company-branches', labelKey: 'company_branches', icon: Building },
   {
     labelKey: 'settings',
     icon: Settings,

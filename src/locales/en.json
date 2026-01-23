@@ -168,6 +168,13 @@
                 "address": "Address",
                 "address_placeholder": "Address"
             }
+        },
+        "edit_page": {
+            "title": "Edit Employee",
+            "breadcrumb": "Edit Employee",
+            "form": {
+                "save_button": "Save Changes"
+            }
         }
     },
     "attendance_page": {

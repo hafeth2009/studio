@@ -168,10 +168,17 @@
                 "address": "العنوان",
                 "address_placeholder": "العنوان"
             }
+        },
+        "edit_page": {
+            "title": "تعديل الموظف",
+            "breadcrumb": "تعديل الموظف",
+            "form": {
+                "save_button": "حفظ التغييرات"
+            }
         }
     },
     "attendance_page": {
-        "title": "الحضور والغياب",
+        "title": "الحاضرين والغائبين",
         "add_record": "إضافة سجل",
         "print": "طباعة",
         "filters": {

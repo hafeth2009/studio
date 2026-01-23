@@ -199,11 +199,11 @@ export default function EmployeesPage() {
                   <TableCell>{employee.phone || 'N/A'}</TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-2">
-                        <EmployeeDetailsDialog employee={employee}>
-                           <Button size="icon" variant="ghost">
-                            <FilePen className="h-4 w-4" />
-                           </Button>
-                        </EmployeeDetailsDialog>
+                        <Button asChild size="icon" variant="ghost">
+                           <Link href={`/employees/edit`}>
+                                <FilePen className="h-4 w-4" />
+                           </Link>
+                        </Button>
                         <Button size="icon" variant="ghost" className="text-destructive hover:text-destructive">
                           <Trash2 className="h-4 w-4" />
                         </Button>

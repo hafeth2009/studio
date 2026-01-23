@@ -281,3 +281,13 @@ export type Alert = {
       { id: '3', type: 'تنبيه', title: 'عمل اجراء في السفارة الباكستانية', author: 'عمر عبدالله محمد بابكر', date: '2021-12-02', time: '11:35', startDate: '2021-12-05', endDate: '2021-12-05' },
       { id: '4', type: 'عاجل', title: 'تهور تسبب في عطل بالمعدة', author: 'عبد العزيز حفظ الله حفظ الله محمد', date: '2021-11-17', time: '07:53', startDate: '2021-11-17', endDate: '2021-11-30' }
   ];
+
+export type Branch = {
+    id: string;
+    name: string;
+    city: string;
+};
+
+export const branches: Branch[] = [
+    { id: '1', name: 'شقراء', city: 'شقراء' },
+];

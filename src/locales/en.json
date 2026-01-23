@@ -432,5 +432,12 @@
             "alert": "Alert",
             "urgent": "Urgent"
         }
+    },
+    "company_branches_page": {
+        "title": "Company Branches",
+        "table": {
+            "branch_name": "Branch Name",
+            "city": "City"
+        }
     }
 }

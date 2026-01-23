@@ -432,5 +432,12 @@
             "alert": "تنبيه",
             "urgent": "عاجل"
         }
+    },
+    "company_branches_page": {
+        "title": "فروع الشركة",
+        "table": {
+            "branch_name": "اسم الفرع",
+            "city": "المدينة"
+        }
     }
 }

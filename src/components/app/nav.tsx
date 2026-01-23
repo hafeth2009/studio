@@ -7,23 +7,34 @@ import {
   CalendarDays,
   Car,
   ChevronDown,
-  FileText,
   LayoutDashboard,
+  RefreshCw,
   Settings,
+  Users,
   Warehouse,
   Wrench,
 } from 'lucide-react';
-import { SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton } from '../ui/sidebar';
-import { usePathname } from 'next/navigation';
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+} from '../ui/sidebar';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useLocale } from '@/hooks/use-locale';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '../ui/collapsible';
 
 const navItems = [
   { href: '/', labelKey: 'main_screen', icon: LayoutDashboard },
   {
     labelKey: 'employee_affairs',
-    icon: Settings,
+    icon: Users,
     subItems: [
       { href: '/employees', labelKey: 'employees' },
       { href: '/attendance', labelKey: 'attendance_absence' },
@@ -34,8 +45,12 @@ const navItems = [
   },
   {
     labelKey: 'measurements_contracts',
-    icon: FileText,
-    subItems: [{ href: '/projects', labelKey: 'projects' }],
+    icon: RefreshCw,
+    subItems: [
+        { href: '/projects', labelKey: 'measurements' },
+        { href: '#', labelKey: 'material_distribution_plan' },
+        { href: '#', labelKey: 'unified_contract' },
+    ],
   },
   { href: '#', labelKey: 'emergency_failures', icon: Wrench },
   {
@@ -63,12 +78,20 @@ export function Nav() {
     <SidebarMenu>
       {navItems.map((item) =>
         item.subItems ? (
-          <Collapsible asChild key={item.labelKey} defaultOpen={item.subItems.some(sub => sub.href !== '#' && pathname.startsWith(sub.href))}>
+          <Collapsible
+            asChild
+            key={item.labelKey}
+            defaultOpen={item.subItems.some(
+              (sub) => sub.href !== '#' && pathname.startsWith(sub.href)
+            )}
+          >
             <SidebarMenuItem>
               <CollapsibleTrigger asChild>
                 <SidebarMenuButton
                   className="flex w-full justify-between"
-                  isActive={item.subItems.some((sub) => sub.href !== '#' && pathname.startsWith(sub.href))}
+                  isActive={item.subItems.some(
+                    (sub) => sub.href !== '#' && pathname.startsWith(sub.href)
+                  )}
                 >
                   <div className="flex items-center gap-2">
                     <item.icon />
@@ -81,14 +104,17 @@ export function Nav() {
                 <SidebarMenuSub>
                   {item.subItems.map((subItem) => (
                     <SidebarMenuItem key={subItem.labelKey}>
-                       <SidebarMenuSubButton
+                      <SidebarMenuSubButton
                         asChild
-                        isActive={subItem.href !== '#' && pathname.startsWith(subItem.href)}
-                       >
-                          <Link href={subItem.href}>
-                           {t(`nav.${subItem.labelKey}`)}
-                          </Link>
-                        </SidebarMenuSubButton>
+                        isActive={
+                          subItem.href !== '#' &&
+                          pathname.startsWith(subItem.href)
+                        }
+                      >
+                        <Link href={subItem.href}>
+                          {t(`nav.${subItem.labelKey}`)}
+                        </Link>
+                      </SidebarMenuSubButton>
                     </SidebarMenuItem>
                   ))}
                 </SidebarMenuSub>
@@ -99,7 +125,12 @@ export function Nav() {
           <SidebarMenuItem key={item.labelKey}>
             <SidebarMenuButton
               asChild
-              isActive={item.href !== '#' && (item.href === '/' ? pathname === '/' : pathname.startsWith(item.href!))}
+              isActive={
+                item.href !== '#' &&
+                (item.href === '/'
+                  ? pathname === '/'
+                  : pathname.startsWith(item.href!))
+              }
             >
               <Link href={item.href || '#'}>
                 <item.icon />

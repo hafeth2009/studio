@@ -2,7 +2,6 @@
     "nav": {
         "dashboard": "لوحة التحكم",
         "employees": "الموظفون",
-        "projects": "المشاريع",
         "inventory": "المخزون",
         "hse": "الصحة والسلامة",
         "quality": "الجودة",
@@ -19,7 +18,10 @@
         "attendance_absence": "الحضور و الغياب",
         "company_departments": "اقسام الشركة",
         "teams": "الفرق",
-        "job_titles": "المسميات الوظيفية"
+        "job_titles": "المسميات الوظيفية",
+        "measurements": "المقايسات",
+        "material_distribution_plan": "مخطط توزيع المواد",
+        "unified_contract": "العقد الموحد"
     },
     "header": {
         "search_placeholder": "بحث...",

@@ -2,7 +2,6 @@
     "nav": {
         "dashboard": "Dashboard",
         "employees": "Employees",
-        "projects": "Projects",
         "inventory": "Inventory",
         "hse": "HSE",
         "quality": "Quality",
@@ -19,7 +18,10 @@
         "attendance_absence": "Attendance & Absence",
         "company_departments": "Company Departments",
         "teams": "Teams",
-        "job_titles": "Job Titles"
+        "job_titles": "Job Titles",
+        "measurements": "Measurements",
+        "material_distribution_plan": "Material Distribution Plan",
+        "unified_contract": "Unified Contract"
     },
     "header": {
         "search_placeholder": "Search...",

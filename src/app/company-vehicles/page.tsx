@@ -22,6 +22,7 @@ import {
 import { useLocale } from '@/hooks/use-locale';
 import { vehicles } from '@/lib/data';
 import { FilePen, Image as ImageIcon, Plus, Printer, ChevronDown } from 'lucide-react';
+import Link from 'next/link';
 
 export default function CompanyVehiclesPage() {
   const { t } = useLocale();
@@ -46,9 +47,11 @@ export default function CompanyVehiclesPage() {
                 <DropdownMenuItem>Print All</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button variant="secondary">
-            <Plus className="me-2" />
-            {t('company_vehicles_page.add_vehicle')}
+          <Button variant="secondary" asChild>
+            <Link href="/company-vehicles/add">
+                <Plus className="me-2" />
+                {t('company_vehicles_page.add_vehicle')}
+            </Link>
           </Button>
         </div>
       </header>

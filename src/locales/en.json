@@ -390,6 +390,28 @@
             "model": "Model",
             "end_date": "End Date",
             "actions": "Actions"
+        },
+        "add_page": {
+            "title": "Add Vehicle",
+            "breadcrumb": "Add Vehicle",
+            "form": {
+                "vehicle_code": "Vehicle Code",
+                "plate_number": "Plate Number",
+                "vehicle_status": "Vehicle Status",
+                "brand": "Brand",
+                "model": "Model",
+                "description": "Description",
+                "manufacturing_year": "Manufacturing Year",
+                "end_date": "End Date",
+                "serial_number": "Serial Number",
+                "inspection_cert_number": "Periodic Inspection Certificate Number",
+                "chassis_number": "Chassis Number",
+                "color": "Color",
+                "vehicle_type": "Vehicle Type",
+                "registration": "Registration",
+                "choose_photo": "Choose Photo",
+                "save_button": "Save Changes"
+            }
         }
     }
 }

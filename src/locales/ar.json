@@ -390,6 +390,28 @@
             "model": "الموديل",
             "end_date": "تاريخ النهاية",
             "actions": "إجراءات"
+        },
+        "add_page": {
+            "title": "اضافة سيارة",
+            "breadcrumb": "اضافة سيارة",
+            "form": {
+                "vehicle_code": "كود السيارة",
+                "plate_number": "رقم اللوحة",
+                "vehicle_status": "حالة السيارة",
+                "brand": "الماركة",
+                "model": "الموديل",
+                "description": "الوصف",
+                "manufacturing_year": "سنة التصنيع",
+                "end_date": "تاريخ النهاية",
+                "serial_number": "الرقم التسلسلي",
+                "inspection_cert_number": "رقم شهادة الفحص الدوري",
+                "chassis_number": "رقم الهيكل",
+                "color": "اللون",
+                "vehicle_type": "نوع المركبة",
+                "registration": "التسجيل",
+                "choose_photo": "اختار الصورة",
+                "save_button": "حفظ التغيرات"
+            }
         }
     }
 }

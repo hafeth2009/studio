@@ -728,6 +728,75 @@
       "required": [
         "name"
       ]
+    },
+    "QualityTeamMember": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Quality Team Member",
+      "type": "object",
+      "description": "Represents a member of the quality team.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the team member."
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the team member.",
+          "enum": [
+            "Quality Engineer",
+            "Electrical Works Supervisor",
+            "Civil Works Supervisor"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "role"
+      ]
+    },
+    "WorkSpecification": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Work Specification",
+      "type": "object",
+      "description": "Represents a work specification document for electrical or civil works, according to SEC standards.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the specification document."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the specification."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of work the specification applies to.",
+          "enum": [
+            "Electrical",
+            "Civil"
+          ]
+        },
+        "fileUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "A URL to the full specification document (optional)."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "The ID of the user who created the specification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the specification was created."
+        }
+      },
+      "required": [
+        "title",
+        "type",
+        "authorId",
+        "createdAt"
+      ]
     }
   },
   "auth": {
@@ -1022,6 +1091,38 @@
             {
               "name": "alertId",
               "description": "The unique ID of the alert."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/qualityTeam/{memberId}",
+        "definition": {
+          "entityName": "QualityTeamMember",
+          "schema": {
+            "$ref": "#/backend/entities/QualityTeamMember"
+          },
+          "description": "Stores quality team member data.",
+          "params": [
+            {
+              "name": "memberId",
+              "description": "The unique ID of the team member."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/workSpecifications/{specId}",
+        "definition": {
+          "entityName": "WorkSpecification",
+          "schema": {
+            "$ref": "#/backend/entities/WorkSpecification"
+          },
+          "description": "Stores work specifications for SEC standards.",
+          "params": [
+            {
+              "name": "specId",
+              "description": "The unique ID of the specification."
             }
           ]
         }

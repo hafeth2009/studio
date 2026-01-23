@@ -444,7 +444,9 @@
     "quality_page": {
         "tabs": {
             "reports": "Inspection Reports",
-            "ncr": "NCRs"
+            "ncr": "NCRs",
+            "team": "Quality Team",
+            "specifications": "Work Specifications"
         },
         "table": {
             "actions": "Actions"
@@ -477,6 +479,105 @@
             "status": {
                 "open": "Open",
                 "closed": "Closed"
+            }
+        },
+        "team": {
+            "title": "Quality Team",
+            "description": "Manage your quality assurance team members.",
+            "add_button": "Add Member",
+            "table": {
+                "name": "Name",
+                "role": "Role"
+            },
+            "delete_confirm": "Are you sure you want to remove this team member?",
+            "delete_toast_success_title": "Member Removed",
+            "delete_toast_success_description": "The team member has been successfully removed.",
+            "loading": "Loading team members..."
+        },
+        "specifications": {
+            "title": "Work Specifications",
+            "description": "Manage SEC work specifications for electrical and civil jobs.",
+            "add_button": "Add Specification",
+            "table": {
+                "title": "Title",
+                "type": "Type",
+                "description": "Description",
+                "created_at": "Created At"
+            },
+            "types": {
+                "electrical": "Electrical",
+                "civil": "Civil"
+            },
+            "delete_confirm": "Are you sure you want to delete this specification?",
+            "delete_toast_success_title": "Specification Deleted",
+            "delete_toast_success_description": "The work specification has been successfully deleted.",
+            "loading": "Loading specifications..."
+        },
+        "team_add_page": {
+            "title": "Add Quality Team Member",
+            "breadcrumb": "Add Member",
+            "form": {
+                "name": "Member Name",
+                "name_placeholder": "Enter the member's full name",
+                "role": "Role",
+                "role_placeholder": "Select a role",
+                "roles": {
+                    "quality_engineer": "Quality Engineer",
+                    "electrical_supervisor": "Electrical Works Supervisor",
+                    "civil_supervisor": "Civil Works Supervisor"
+                },
+                "save_button": "Save Member",
+                "cancel_button": "Cancel"
+            },
+            "toast": {
+                "success_title": "Member Added",
+                "success_description": "The new quality team member has been added."
+            }
+        },
+        "team_edit_page": {
+            "title": "Edit Quality Team Member",
+            "breadcrumb": "Edit Member",
+            "loading": "Loading member data...",
+            "form": {
+                "save_button": "Save Changes"
+            },
+            "toast": {
+                "success_title": "Member Updated",
+                "success_description": "The team member's information has been updated."
+            }
+        },
+        "spec_add_page": {
+            "title": "Add Work Specification",
+            "breadcrumb": "Add Specification",
+            "form": {
+                "title": "Specification Title",
+                "title_placeholder": "e.g., Underground Cable Installation",
+                "description": "Description",
+                "description_placeholder": "A brief summary of the specification",
+                "type": "Type",
+                "type_placeholder": "Select type",
+                "types": {
+                    "electrical": "Electrical",
+                    "civil": "Civil"
+                },
+                "save_button": "Save Specification",
+                "cancel_button": "Cancel"
+            },
+            "toast": {
+                "success_title": "Specification Added",
+                "success_description": "The new work specification has been added."
+            }
+        },
+        "spec_edit_page": {
+            "title": "Edit Work Specification",
+            "breadcrumb": "Edit Specification",
+            "loading": "Loading specification data...",
+            "form": {
+                "save_button": "Save Changes"
+            },
+            "toast": {
+                "success_title": "Specification Updated",
+                "success_description": "The work specification has been updated."
             }
         }
     },

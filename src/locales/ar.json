@@ -444,7 +444,9 @@
     "quality_page": {
         "tabs": {
             "reports": "تقارير التفتيش",
-            "ncr": "تقارير عدم المطابقة"
+            "ncr": "تقارير عدم المطابقة",
+            "team": "فريق الجودة",
+            "specifications": "مواصفات العمل"
         },
         "table": {
             "actions": "إجراءات"
@@ -477,6 +479,105 @@
             "status": {
                 "open": "مفتوح",
                 "closed": "مغلق"
+            }
+        },
+        "team": {
+            "title": "فريق الجودة",
+            "description": "إدارة أعضاء فريق ضمان الجودة الخاص بك.",
+            "add_button": "إضافة عضو",
+            "table": {
+                "name": "الاسم",
+                "role": "الدور"
+            },
+            "delete_confirm": "هل أنت متأكد أنك تريد إزالة هذا العضو من الفريق؟",
+            "delete_toast_success_title": "تمت إزالة العضو",
+            "delete_toast_success_description": "تمت إزالة عضو الفريق بنجاح.",
+            "loading": "جاري تحميل أعضاء الفريق..."
+        },
+        "specifications": {
+            "title": "مواصفات العمل",
+            "description": "إدارة مواصفات العمل للشركة السعودية للكهرباء للأعمال الكهربائية والمدنية.",
+            "add_button": "إضافة مواصفة",
+            "table": {
+                "title": "العنوان",
+                "type": "النوع",
+                "description": "الوصف",
+                "created_at": "تاريخ الإنشاء"
+            },
+            "types": {
+                "electrical": "كهربائية",
+                "civil": "مدنية"
+            },
+            "delete_confirm": "هل أنت متأكد أنك تريد حذف هذه المواصفة؟",
+            "delete_toast_success_title": "تم حذف المواصفة",
+            "delete_toast_success_description": "تم حذف مواصفة العمل بنجاح.",
+            "loading": "جاري تحميل المواصفات..."
+        },
+        "team_add_page": {
+            "title": "إضافة عضو لفريق الجودة",
+            "breadcrumb": "إضافة عضو",
+            "form": {
+                "name": "اسم العضو",
+                "name_placeholder": "أدخل الاسم الكامل للعضو",
+                "role": "الدور",
+                "role_placeholder": "اختر دورًا",
+                "roles": {
+                    "quality_engineer": "مهندس جودة",
+                    "electrical_supervisor": "مشرف أعمال كهربائية",
+                    "civil_supervisor": "مشرف أعمال مدنية"
+                },
+                "save_button": "حفظ العضو",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة العضو",
+                "success_description": "تمت إضافة عضو فريق الجودة الجديد."
+            }
+        },
+        "team_edit_page": {
+            "title": "تعديل عضو فريق الجودة",
+            "breadcrumb": "تعديل عضو",
+            "loading": "جاري تحميل بيانات العضو...",
+            "form": {
+                "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث العضو",
+                "success_description": "تم تحديث معلومات عضو الفريق."
+            }
+        },
+        "spec_add_page": {
+            "title": "إضافة مواصفة عمل",
+            "breadcrumb": "إضافة مواصفة",
+            "form": {
+                "title": "عنوان المواصفة",
+                "title_placeholder": "مثال: تركيب الكابلات الأرضية",
+                "description": "الوصف",
+                "description_placeholder": "ملخص موجز للمواصفة",
+                "type": "النوع",
+                "type_placeholder": "اختر النوع",
+                "types": {
+                    "electrical": "كهربائية",
+                    "civil": "مدنية"
+                },
+                "save_button": "حفظ المواصفة",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة المواصفة",
+                "success_description": "تمت إضافة مواصفة العمل الجديدة."
+            }
+        },
+        "spec_edit_page": {
+            "title": "تعديل مواصفة العمل",
+            "breadcrumb": "تعديل المواصفة",
+            "loading": "جاري تحميل بيانات المواصفة...",
+            "form": {
+                "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث المواصفة",
+                "success_description": "تم تحديث مواصفة العمل."
             }
         }
     },

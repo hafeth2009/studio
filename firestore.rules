@@ -328,6 +328,30 @@ service cloud.firestore {
       allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
     }
 
+    /**
+     * @description Stores quality team member data.
+     * @path /qualityTeam/{memberId}
+     * @allow (get, list) Any user can read quality team data.
+     * @allow (create, update, delete) Any signed-in user can manage the quality team. Admins also have full access.
+     */
+    match /qualityTeam/{memberId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores work specification documents.
+     * @path /workSpecifications/{specId}
+     * @allow (get, list) Any user can read work specifications.
+     * @allow (create, update, delete) Any signed-in user can manage specifications. Admins also have full access.
+     */
+    match /workSpecifications/{specId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
     // -------------------------------------------------------------------------
     // User-Specific and Admin Collections
     // -------------------------------------------------------------------------

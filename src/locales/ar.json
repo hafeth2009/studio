@@ -15,7 +15,7 @@
         "covenants_properties": "العهد والممتلكات",
         "company_vehicles": "مركبات الشركة",
         "company_branches": "فروع الشركة",
-        "attendance_absence": "الحضور والغياب",
+        "attendance_absence": "الحضور والانصراف",
         "company_departments": "اقسام الشركة",
         "teams": "الفرق",
         "job_titles": "المسميات الوظيفية",
@@ -167,6 +167,50 @@
                 "street_placeholder": "الشارع",
                 "address": "العنوان",
                 "address_placeholder": "العنوان"
+            }
+        }
+    },
+    "attendance_page": {
+        "title": "الحضور والانصراف",
+        "add_record": "إضافة سجل",
+        "print": "طباعة",
+        "filters": {
+            "employee_name": "اسم الموظف",
+            "date": "التاريخ",
+            "department": "القسم",
+            "status": "الحالة",
+            "all": "الكل"
+        },
+        "table": {
+            "employee": "الموظف",
+            "date": "التاريخ",
+            "check_in": "وقت الحضور",
+            "check_out": "وقت الانصراف",
+            "status": "الحالة",
+            "notes": "ملاحظات",
+            "actions": "إجراءات"
+        },
+        "statuses": {
+            "present": "حاضر",
+            "absent": "غائب",
+            "late": "متأخر",
+            "on_leave": "إجازة"
+        },
+        "add_page": {
+            "title": "إضافة سجل حضور",
+            "breadcrumb": "إضافة سجل",
+            "form": {
+                "employee": "الموظف",
+                "employee_placeholder": "اختر موظف",
+                "date": "التاريخ",
+                "check_in": "وقت الحضور",
+                "check_out": "وقت الانصراف",
+                "status": "الحالة",
+                "status_placeholder": "اختر الحالة",
+                "notes": "ملاحظات",
+                "notes_placeholder": "أدخل أي ملاحظات",
+                "save_button": "حفظ السجل",
+                "cancel_button": "إلغاء"
             }
         }
     },

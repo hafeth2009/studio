@@ -39,7 +39,7 @@ const navItems = [
     icon: Users,
     subItems: [
       { href: '/employees', labelKey: 'employees' },
-      { href: '#', labelKey: 'attendance_absence' },
+      { href: '/attendance', labelKey: 'attendance_absence' },
       { href: '#', labelKey: 'company_departments' },
       { href: '#', labelKey: 'teams' },
       { href: '#', labelKey: 'job_titles' },

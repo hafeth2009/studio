@@ -170,6 +170,50 @@
             }
         }
     },
+    "attendance_page": {
+        "title": "Attendance and Absence",
+        "add_record": "Add Record",
+        "print": "Print",
+        "filters": {
+            "employee_name": "Employee Name",
+            "date": "Date",
+            "department": "Department",
+            "status": "Status",
+            "all": "All"
+        },
+        "table": {
+            "employee": "Employee",
+            "date": "Date",
+            "check_in": "Check-in",
+            "check_out": "Check-out",
+            "status": "Status",
+            "notes": "Notes",
+            "actions": "Actions"
+        },
+        "statuses": {
+            "present": "Present",
+            "absent": "Absent",
+            "late": "Late",
+            "on_leave": "On Leave"
+        },
+        "add_page": {
+            "title": "Add Attendance Record",
+            "breadcrumb": "Add Record",
+            "form": {
+                "employee": "Employee",
+                "employee_placeholder": "Select an employee",
+                "date": "Date",
+                "check_in": "Check-in Time",
+                "check_out": "Check-out Time",
+                "status": "Status",
+                "status_placeholder": "Select status",
+                "notes": "Notes",
+                "notes_placeholder": "Enter any notes",
+                "save_button": "Save Record",
+                "cancel_button": "Cancel"
+            }
+        }
+    },
     "measurements_page": {
         "title": "Measurements",
         "add_button": "Add Measurement",

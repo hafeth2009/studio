@@ -291,3 +291,23 @@ export type Branch = {
 export const branches: Branch[] = [
     { id: '1', name: 'شقراء', city: 'شقراء' },
 ];
+
+export type AttendanceRecord = {
+  id: string;
+  employeeId: string;
+  employeeNameAr: string;
+  employeeNameEn: string;
+  date: string;
+  checkIn: string | null;
+  checkOut: string | null;
+  status: 'Present' | 'Absent' | 'Late' | 'On Leave';
+  notes?: string;
+};
+
+export const attendanceRecords: AttendanceRecord[] = [
+  { id: 'ATT001', employeeId: 'EMP001', employeeNameAr: 'علي محمد علي باسودان', employeeNameEn: 'Ali Mohammed Basudan', date: '2024-07-29', checkIn: '08:00 AM', checkOut: '05:00 PM', status: 'Present' },
+  { id: 'ATT002', employeeId: 'EMP002', employeeNameAr: 'عبدالعزيز محمد إبراهيم الناصر', employeeNameEn: 'Abdulaziz Mohammed Ibrahim Al Nasser', date: '2024-07-29', checkIn: '08:15 AM', checkOut: '05:05 PM', status: 'Late', notes: 'Stuck in traffic' },
+  { id: 'ATT003', employeeId: 'EMP003', employeeNameAr: 'مستقيم أحمد قرشي', employeeNameEn: 'Mustaqeem Ahmad Qureshi', date: '2024-07-29', checkIn: null, checkOut: null, status: 'Absent' },
+  { id: 'ATT004', employeeId: 'EMP004', employeeNameAr: 'توقير احمد ميرزا', employeeNameEn: 'Touqeer Ahmed Mirza', date: '2024-07-29', checkIn: '07:55 AM', checkOut: '04:50 PM', status: 'Present' },
+  { id: 'ATT005', employeeId: 'EMP005', employeeNameAr: 'محمد اخلاق داد', employeeNameEn: 'Muhammad Akhlaq Khaliq Dad', date: '2024-07-29', checkIn: null, checkOut: null, status: 'On Leave', notes: 'Annual Leave' },
+];

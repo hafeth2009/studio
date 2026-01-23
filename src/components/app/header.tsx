@@ -3,7 +3,7 @@
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { UserNav } from './user-nav';
 import { HijriDateDisplay } from './hijri-date';
-import { Flame } from 'lucide-react';
+import { Briefcase } from 'lucide-react';
 import { useLocale } from '@/hooks/use-locale';
 
 export function AppHeader() {
@@ -12,7 +12,7 @@ export function AppHeader() {
     <header className="sticky top-0 z-40 flex h-14 w-full items-center gap-4 bg-primary px-4 text-primary-foreground shadow-md sm:px-6">
       <SidebarTrigger className="sm:hidden" />
       <div className="flex items-center gap-2 font-headline text-lg font-bold">
-        <Flame />
+        <Briefcase />
         <span>{t('header.title')}</span>
       </div>
       <div className="flex flex-1 items-center justify-center">

@@ -49,7 +49,7 @@ export default function SignupPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
-      <div className="flex justify-center mb-6">
+      <div className="mb-6 flex justify-center">
         <div className="flex items-center gap-2">
             <div className="flex size-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                 <Briefcase className="size-8" />
@@ -86,7 +86,7 @@ export default function SignupPage() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading && <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />}
+              {isLoading && <LoaderCircle className="me-2 h-4 w-4 animate-spin" />}
               {t('auth.signup_cta')}
             </Button>
           </form>

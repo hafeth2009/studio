@@ -40,7 +40,7 @@ export default function ProjectsPage() {
             </CardDescription>
           </div>
           <Button size="sm">
-            <PlusCircle className="mr-2 h-4 w-4" />
+            <PlusCircle className="me-2 h-4 w-4" />
             {t('projects_page.add_project_button')}
           </Button>
         </div>

@@ -62,7 +62,7 @@ export function AppHeader() {
         <Input
           type="search"
           placeholder={t('header.search_placeholder')}
-          className="w-full rounded-lg bg-background ps-8 md:w-[200px] lg:w-[320px] rtl:pe-8 rtl:ps-2"
+          className="w-full rounded-lg bg-background ps-8 md:w-[200px] lg:w-[320px] rtl:pe-8"
         />
       </div>
       <ThemeSwitcher />

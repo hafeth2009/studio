@@ -32,9 +32,9 @@ export default function HsePage() {
           <TabsTrigger value="near_misses">{t('hse_page.tabs.near_misses')}</TabsTrigger>
           <TabsTrigger value="work_permits">{t('hse_page.tabs.work_permits')}</TabsTrigger>
         </TabsList>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-2">
             <Button size="sm">
-                <PlusCircle className="mr-2 h-4 w-4" />
+                <PlusCircle className="me-2 h-4 w-4" />
                 {t('hse_page.add_report_button')}
             </Button>
         </div>

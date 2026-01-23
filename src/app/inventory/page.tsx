@@ -39,13 +39,13 @@ export default function InventoryPage() {
           <TabsTrigger value="warehouses">{t('inventory_page.tabs.warehouses')}</TabsTrigger>
           <TabsTrigger value="movements">{t('inventory_page.tabs.movements')}</TabsTrigger>
         </TabsList>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-2">
             <Button size="sm" variant="outline">
-                <PlusCircle className="mr-2 h-4 w-4" />
+                <PlusCircle className="me-2 h-4 w-4" />
                 {t('inventory_page.add_movement_button')}
             </Button>
             <Button size="sm">
-                <PlusCircle className="mr-2 h-4 w-4" />
+                <PlusCircle className="me-2 h-4 w-4" />
                 {t('inventory_page.add_material_button')}
             </Button>
         </div>

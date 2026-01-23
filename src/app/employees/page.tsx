@@ -51,7 +51,7 @@ export default function EmployeesPage() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline">
-                <Printer className="mr-2 h-4 w-4" />
+                <Printer className="me-2 h-4 w-4" />
                 {t('employees_page.print_button')}
               </Button>
             </DropdownMenuTrigger>
@@ -61,7 +61,7 @@ export default function EmployeesPage() {
             </DropdownMenuContent>
           </DropdownMenu>
           <Button>
-            <PlusCircle className="mr-2 h-4 w-4" />
+            <PlusCircle className="me-2 h-4 w-4" />
             {t('employees_page.add_employee_button')}
           </Button>
         </div>
@@ -73,7 +73,7 @@ export default function EmployeesPage() {
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground rtl:right-2.5 rtl:left-auto" />
               <Input
                 placeholder={t('employees_page.filters.search')}
-                className="w-full pl-8 rtl:pr-8"
+                className="w-full ps-8"
               />
             </div>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:flex md:flex-wrap md:gap-2 lg:gap-4">

@@ -20,7 +20,7 @@ const AUTH_ROUTES = ['/login', '/signup'];
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   // This hook will still run and apply lang/dir to the <html> element
-  useLocale();
+  const { dir } = useLocale();
   const pathname = usePathname();
   const router = useRouter();
   const { user, isUserLoading } = useUser();
@@ -51,7 +51,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     <>
       {showLayout ? (
         <SidebarProvider>
-          <Sidebar>
+          <Sidebar side={dir === 'rtl' ? 'right' : 'left'}>
             <SidebarHeader className="p-4">
               <div className="flex items-center gap-2">
                 <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">

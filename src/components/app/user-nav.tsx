@@ -71,16 +71,16 @@ export function UserNav() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
-          <UserIcon className="mr-2 h-4 w-4" />
+          <UserIcon className="me-2 h-4 w-4" />
           <span>{t('user_menu.profile')}</span>
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <Settings className="mr-2 h-4 w-4" />
+          <Settings className="me-2 h-4 w-4" />
           <span>{t('user_menu.settings')}</span>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleLogout}>
-          <LogOut className="mr-2 h-4 w-4" />
+          <LogOut className="me-2 h-4 w-4" />
           <span>{t('user_menu.logout')}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>

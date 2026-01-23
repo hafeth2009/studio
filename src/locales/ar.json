@@ -28,7 +28,8 @@
         "emergency_failures_programs": "برامج اعطال الطوارئ",
         "admin": "الإدارة",
         "stock_movements": "حركة الاصناف",
-        "return_to_warehouse": "إعادة للمستودع"
+        "return_to_warehouse": "إعادة للمستودع",
+        "issue_item": "اخراج صنف"
     },
     "header": {
         "search_placeholder": "بحث...",
@@ -671,5 +672,25 @@
         "by_program": "حسب البرنامج",
         "daily_program": "البرنامج اليومي",
         "no_items_available": "لايتوفر بنود ملغية"
+    },
+    "issue_item_page": {
+        "title": "حركة الاصناف",
+        "breadcrumb": "اخراج صنف",
+        "subtitle": "اخراج صنف",
+        "team_name": "اسم الفرقة",
+        "by_measurement": {
+            "title": "حسب المقايسة",
+            "measurement_number": "رقم المقايسة",
+            "search_placeholder": "ابحث عن مقايسة"
+        },
+        "by_material": {
+            "title": "حسب المادة",
+            "company_code": "كود الشركة",
+            "search_placeholder": "ابحث عن مادة"
+        },
+        "by_program": {
+            "title": "حسب البرنامج",
+            "daily_program": "البرنامج اليومي"
+        }
     }
 }

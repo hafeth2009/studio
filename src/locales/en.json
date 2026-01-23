@@ -28,7 +28,8 @@
         "emergency_failures_programs": "Emergency Failures Programs",
         "admin": "Admin",
         "stock_movements": "Item Movements",
-        "return_to_warehouse": "Return to Warehouse"
+        "return_to_warehouse": "Return to Warehouse",
+        "issue_item": "Issue Item"
     },
     "header": {
         "search_placeholder": "Search...",
@@ -671,5 +672,25 @@
         "by_program": "By Program",
         "daily_program": "Daily Program",
         "no_items_available": "No canceled items available"
+    },
+    "issue_item_page": {
+        "title": "Item Movements",
+        "breadcrumb": "Issue Item",
+        "subtitle": "Issue Item",
+        "team_name": "Team Name",
+        "by_measurement": {
+            "title": "By Measurement",
+            "measurement_number": "Measurement Number",
+            "search_placeholder": "Search for measurement"
+        },
+        "by_material": {
+            "title": "By Material",
+            "company_code": "Company Code",
+            "search_placeholder": "Search for material"
+        },
+        "by_program": {
+            "title": "By Program",
+            "daily_program": "Daily Program"
+        }
     }
 }

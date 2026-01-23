@@ -74,6 +74,7 @@ const navItems = [
       { href: '/inventory', labelKey: 'inventory' },
       { href: '/stock-movements', labelKey: 'stock_movements' },
       { href: '/inventory/return-to-warehouse', labelKey: 'return_to_warehouse' },
+      { href: '/inventory/issue-item', labelKey: 'issue_item' },
     ],
   },
   { href: '#', labelKey: 'daily_program', icon: CalendarDays },

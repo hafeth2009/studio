@@ -120,25 +120,51 @@
             "actions": "Actions"
         }
     },
-    "projects_page": {
-        "title": "Projects",
-        "description": "Manage your projects, contracts, and assigned resources.",
-        "add_project_button": "Add Project",
-        "table": {
-            "name": "Name",
-            "contractor": "Contractor",
+    "measurements_page": {
+        "title": "Measurements",
+        "add_button": "Add Measurement",
+        "print_button": "Print",
+        "filters": {
+            "measurement_number": "Measurement Number",
+            "item": "Item",
+            "categories": "Categories",
+            "receipt_date": "Receipt Date",
+            "measurement_type": "Measurement Type",
+            "city": "City",
+            "district": "District",
+            "separation_status": "Separation Status",
             "status": "Status",
-            "end_date": "End Date",
-            "actions": "Actions",
-            "toggle_menu": "Toggle menu",
-            "view_details": "View Details",
-            "edit": "Edit"
+            "contract": "Contract",
+            "smart_meters": "Smart Meters",
+            "current_release": "Current Release",
+            "measurements_count": "Measurements Count",
+            "all": "All",
+            "under_execution": "Under Execution"
+        },
+        "table": {
+            "select_all": "Select all",
+            "measurement_number": "Measurement No.",
+            "name": "Name",
+            "city": "City",
+            "district": "District",
+            "receipt_date": "Receipt Date",
+            "duration": "Duration",
+            "measurement_type": "Type",
+            "status": "Status",
+            "completion_percentage": "Completion %",
+            "materials_percentage": "Materials %",
+            "items": "Items",
+            "notes": "Notes",
+            "actions": "Actions"
         },
         "status": {
-            "ongoing": "Ongoing",
-            "completed": "Completed",
-            "pending": "Pending"
-        }
+            "under_execution": "Under Execution"
+        },
+        "measurement_types": {
+            "aerial": "Aerial",
+            "ground": "Ground"
+        },
+        "measurement_category": "Cat."
     },
     "inventory_page": {
         "tabs": {

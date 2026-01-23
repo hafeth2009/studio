@@ -89,21 +89,29 @@ export const contractors: Contractor[] = [
     { id: 'CON-003', name: 'Nesma & Partners' },
 ];
 
-export type Project = {
+export type Measurement = {
   id: string;
+  measurementNumber: string;
   name: string;
-  contractor: string;
-  startDate: string;
-  endDate: string;
-  status: 'Ongoing' | 'Completed' | 'Pending';
+  city: string;
+  district: string;
+  receiptDate: string;
+  duration: number;
+  type: 'aerial' | 'ground';
+  category: string;
+  status: string;
+  completionPercentage: number;
+  materialsPercentage: number;
+  itemsCount: number;
 };
 
-export const projects: Project[] = [
-    { id: 'PROJ-001', name: 'Riyadh Metro Line 3', contractor: 'Al-Bawani Co.', startDate: '2022-01-10', endDate: '2025-12-31', status: 'Ongoing' },
-    { id: 'PROJ-002', name: 'Jeddah Tower Construction', contractor: 'Saudi Binladin Group', startDate: '2021-06-15', endDate: '2026-06-30', status: 'Ongoing' },
-    { id: 'PROJ-003', name: 'NEOM Infrastructure', contractor: 'Nesma & Partners', startDate: '2023-03-01', endDate: '2028-01-01', status: 'Ongoing' },
-    { id: 'PROJ-004', name: 'Dammam Port Expansion', contractor: 'Al-Bawani Co.', startDate: '2020-09-01', endDate: '2023-12-20', status: 'Completed' },
+export const measurements: Measurement[] = [
+  { id: '1', measurementNumber: '241143139-444', name: 'الشركة السعودية للكهرباء', city: 'شقراء', district: 'التاهيل', receiptDate: '2024-12-04', duration: 415, type: 'aerial', category: 'ض.ع.', status: 'تحت التنفيذ', completionPercentage: 0, materialsPercentage: 0, itemsCount: 18 },
+  { id: '2', measurementNumber: '231039870-444', name: 'الشركة السعودية للكهرباء', city: 'شقراء', district: 'التاهيل', receiptDate: '2024-12-12', duration: 407, type: 'ground', category: 'ض.ع.', status: 'تحت التنفيذ', completionPercentage: 80, materialsPercentage: 98, itemsCount: 50 },
+  { id: '3', measurementNumber: '241131300-442', name: 'الشركة السعودية للكهرباء', city: 'شقراء', district: 'الحمادة', receiptDate: '2025-01-06', duration: 382, type: 'aerial', category: 'ض.ع.', status: 'تحت التنفيذ', completionPercentage: 0, materialsPercentage: 92, itemsCount: 14 },
+  { id: '4', measurementNumber: '241233891-434', name: 'الشركة السعودية للكهرباء', city: 'شقراء', district: 'التاهيل', receiptDate: '2025-03-17', duration: 312, type: 'aerial', category: 'ض.ع.', status: 'تحت التنفيذ', completionPercentage: 73, materialsPercentage: 45, itemsCount: 4 },
 ];
+
 
 export type Warehouse = {
     id: string;

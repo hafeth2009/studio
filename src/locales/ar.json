@@ -120,25 +120,51 @@
             "actions": "إجراءات"
         }
     },
-    "projects_page": {
-        "title": "المشاريع",
-        "description": "إدارة مشاريعك وعقودك والموارد المخصصة لها.",
-        "add_project_button": "إضافة مشروع",
-        "table": {
-            "name": "الاسم",
-            "contractor": "المقاول",
+    "measurements_page": {
+        "title": "المقايسات",
+        "add_button": "اضافة مقايسة",
+        "print_button": "طباعة",
+        "filters": {
+            "measurement_number": "رقم المقايسة",
+            "item": "البند",
+            "categories": "الاصناف",
+            "receipt_date": "تاريخ استلام المقايسة",
+            "measurement_type": "نوع المقايسة",
+            "city": "المدينة",
+            "district": "الحي",
+            "separation_status": "حالة الفصل",
             "status": "الحالة",
-            "end_date": "تاريخ الانتهاء",
-            "actions": "إجراءات",
-            "toggle_menu": "تبديل القائمة",
-            "view_details": "عرض التفاصيل",
-            "edit": "تعديل"
+            "contract": "العقد",
+            "smart_meters": "عدادات ذكية",
+            "current_release": "اطلاق تيار",
+            "measurements_count": "عدد المقايسات",
+            "all": "الكل",
+            "under_execution": "تحت التنفيذ"
+        },
+        "table": {
+            "select_all": "تحديد الكل",
+            "measurement_number": "رقم المقايسة",
+            "name": "الاسم",
+            "city": "المدينة",
+            "district": "الحي",
+            "receipt_date": "تاريخ استلام المقايسة",
+            "duration": "المدة",
+            "measurement_type": "نوع المقايسة",
+            "status": "الحالة",
+            "completion_percentage": "نسبة الانجاز",
+            "materials_percentage": "نسبة المواد",
+            "items": "البنود",
+            "notes": "الملاحظات",
+            "actions": "إجراءات"
         },
         "status": {
-            "ongoing": "جاري",
-            "completed": "مكتمل",
-            "pending": "معلق"
-        }
+            "under_execution": "تحت التنفيذ"
+        },
+        "measurement_types": {
+            "aerial": "هوائي",
+            "ground": "أرضي"
+        },
+        "measurement_category": "ض.ع."
     },
     "inventory_page": {
         "tabs": {

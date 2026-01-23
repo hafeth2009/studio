@@ -7,6 +7,7 @@ interface ProgressCircleProps {
   className?: string;
   size?: number;
   strokeWidth?: number;
+  variant?: 'completion' | 'materials';
 }
 
 export function ProgressCircle({
@@ -14,6 +15,7 @@ export function ProgressCircle({
   className,
   size = 50,
   strokeWidth = 5,
+  variant = 'completion',
 }: ProgressCircleProps) {
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -21,14 +23,15 @@ export function ProgressCircle({
 
   const getStrokeColor = () => {
     if (percentage === 0) return 'hsl(var(--muted-foreground))';
-    if (percentage < 100) return 'hsl(var(--destructive))';
-    return 'hsl(var(--chart-2))';
+    if (variant === 'completion') {
+        return 'hsl(var(--chart-2))'; // green
+    }
+    return 'hsl(var(--chart-1))'; // blue
   };
   
   const getTextColor = () => {
-    if (percentage < 100 && percentage > 0) return 'hsl(var(--destructive))';
-    if (percentage === 100) return 'hsl(var(--chart-2))';
-    return 'hsl(var(--foreground))'
+    if (percentage === 0) return 'hsl(var(--muted-foreground))';
+    return getStrokeColor();
   }
 
   return (
@@ -56,13 +59,7 @@ export function ProgressCircle({
         />}
       </svg>
       <span className="absolute text-xs font-semibold" style={{ color: getTextColor() }}>
-        {percentage === 0 && percentage < 100 && percentage > 0 ? '' : `${percentage}%` }
-        {percentage < 100 && percentage > 0 && 
-            <div className='text-center'>
-                <p className='text-xs'>A PHP</p>
-                <p className='-mt-1 text-xs'>Error</p>
-            </div>
-        }
+        {`${percentage}%`}
       </span>
     </div>
   );

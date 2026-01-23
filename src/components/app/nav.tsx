@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Users,
   Warehouse,
+  Package,
 } from 'lucide-react';
 import {
   SidebarMenu,
@@ -69,7 +70,10 @@ const navItems = [
   {
     labelKey: 'inventory',
     icon: Warehouse,
-    subItems: [{ href: '/inventory', labelKey: 'inventory' }],
+    subItems: [
+      { href: '/inventory', labelKey: 'inventory' },
+      { href: '/stock-movements', labelKey: 'stock_movements' },
+    ],
   },
   { href: '#', labelKey: 'daily_program', icon: CalendarDays },
   { href: '/alerts', labelKey: 'alerts_news', icon: Bell },

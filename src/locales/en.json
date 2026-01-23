@@ -26,7 +26,8 @@
         "unified_contract": "Unified Contract",
         "emergency_failures_main": "Emergency Failures",
         "emergency_failures_programs": "Emergency Failures Programs",
-        "admin": "Admin"
+        "admin": "Admin",
+        "stock_movements": "Item Movements"
     },
     "header": {
         "search_placeholder": "Search...",
@@ -644,7 +645,22 @@
                 "error_title": "An Error Occurred"
             }
         }
+    },
+    "stock_movements_page": {
+        "title": "Item Movements",
+        "breadcrumb": "Item Movements",
+        "company_returns": "Company Returns",
+        "measurements_count": "Measurements Count",
+        "table": {
+            "serial": "#",
+            "measurement_number": "Measurement No.",
+            "name": "Name",
+            "district": "District",
+            "receipt_date": "Receipt Date",
+            "duration": "Duration",
+            "quantity": "Quantity"
+        },
+        "print": "Print",
+        "search": "Search..."
     }
 }
-
-    

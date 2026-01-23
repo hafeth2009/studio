@@ -26,7 +26,8 @@
         "unified_contract": "العقد الموحد",
         "emergency_failures_main": "أعطال الطوارئ",
         "emergency_failures_programs": "برامج اعطال الطوارئ",
-        "admin": "الإدارة"
+        "admin": "الإدارة",
+        "stock_movements": "حركة الاصناف"
     },
     "header": {
         "search_placeholder": "بحث...",
@@ -644,7 +645,22 @@
                 "error_title": "حدث خطأ"
             }
         }
+    },
+    "stock_movements_page": {
+        "title": "حركة الاصناف",
+        "breadcrumb": "حركة الاصناف",
+        "company_returns": "ارجاعات الشركة",
+        "measurements_count": "عدد المقايسات",
+        "table": {
+            "serial": "#",
+            "measurement_number": "رقم المقايسة",
+            "name": "الاسم",
+            "district": "الحي",
+            "receipt_date": "تاريخ استلام المقايسة",
+            "duration": "المدة",
+            "quantity": "الكمية"
+        },
+        "print": "طباعة",
+        "search": "بحث..."
     }
 }
-
-    

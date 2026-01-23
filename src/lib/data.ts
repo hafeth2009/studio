@@ -280,4 +280,21 @@ export const attendanceRecords: AttendanceRecord[] = [
   { id: 'ATT005', employeeId: 'EMP005', employeeNameAr: 'محمد اخلاق داد', employeeNameEn: 'Muhammad Akhlaq Khaliq Dad', date: '2024-07-29', checkIn: null, checkOut: null, status: 'On Leave', notes: 'Annual Leave' },
 ];
 
-    
+export type StockMovementItem = {
+    id: string;
+    measurementNumber: string;
+    name: string;
+    district: string;
+    receiptDate: string;
+    duration: number;
+    quantity: number;
+};
+
+export const stockMovements: StockMovementItem[] = [
+    { id: '1', measurementNumber: '120202020', name: 'جرد', district: 'النزهة', receiptDate: '2020-11-01', duration: 1906, quantity: 201 },
+    { id: '2', measurementNumber: '171111286-442', name: 'الشركة السعودية للكهرباء مغذي 6 النزهة', district: 'النزهة', receiptDate: '2020-12-22', duration: 1855, quantity: 3 },
+    { id: '3', measurementNumber: '171044959-442', name: 'الشركة السعودية للكهرباء غرب شقراء الدائرة المفردة', district: 'مقابل الجامعة', receiptDate: '2020-12-22', duration: 1855, quantity: 1 },
+    { id: '4', measurementNumber: '201013169-442', name: 'الشركة السعودية للكهرباء طريق القصيم', district: 'الطريق المستوي', receiptDate: '2020-12-23', duration: 1854, quantity: 5 },
+    { id: '5', measurementNumber: '171047118-442', name: 'الشركة السعودية للكهرباء غرب شقراء الدائرة المذدوجة', district: 'مقابل الجامعة', receiptDate: '2020-12-24', duration: 1853, quantity: 2 },
+    { id: '6', measurementNumber: '211015378-442', name: 'الشركة السعودية للكهرباء سوق الغنم', district: 'سوق الغنم', receiptDate: '2021-05-25', duration: 1701, quantity: 4 },
+];

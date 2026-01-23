@@ -13,6 +13,7 @@ import {
   RefreshCw,
   Settings,
   Shield,
+  ShieldCheck,
   Users,
   Warehouse,
 } from 'lucide-react';
@@ -31,6 +32,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '../ui/collapsible';
+import { useAdmin } from '@/hooks/use-admin';
 
 const navItems = [
   { href: '/', labelKey: 'main_screen', icon: LayoutDashboard },
@@ -84,6 +86,7 @@ const navItems = [
 export function Nav() {
   const pathname = usePathname();
   const { t } = useLocale();
+  const { isAdmin, isAdminLoading } = useAdmin();
 
   return (
     <SidebarMenu>
@@ -150,6 +153,19 @@ export function Nav() {
             </SidebarMenuButton>
           </SidebarMenuItem>
         )
+      )}
+      {!isAdminLoading && isAdmin && (
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            asChild
+            isActive={pathname.startsWith('/admin')}
+          >
+            <Link href="/admin">
+              <ShieldCheck />
+              <span>{t('nav.admin')}</span>
+            </Link>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
       )}
     </SidebarMenu>
   );

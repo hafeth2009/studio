@@ -25,7 +25,8 @@
         "material_distribution_plan": "Material Distribution Plan",
         "unified_contract": "Unified Contract",
         "emergency_failures_main": "Emergency Failures",
-        "emergency_failures_programs": "Emergency Failures Programs"
+        "emergency_failures_programs": "Emergency Failures Programs",
+        "admin": "Admin"
     },
     "header": {
         "search_placeholder": "Search...",
@@ -605,6 +606,26 @@
                 "city_placeholder": "Enter city",
                 "save_button": "Save Changes",
                 "cancel_button": "Cancel"
+            }
+        }
+    },
+    "admin_page": {
+        "title": "Admin Panel",
+        "user_management": {
+            "title": "User Management",
+            "description": "Grant or revoke administrator privileges for users.",
+            "table": {
+                "name": "Name",
+                "email": "Email",
+                "admin_status": "Admin Status",
+                "admin": "Admin"
+            },
+            "toast": {
+                "grant_success_title": "Privileges Granted",
+                "grant_success_description": "{name} is now an administrator.",
+                "revoke_success_title": "Privileges Revoked",
+                "revoke_success_description": "Administrator rights for {name} have been revoked.",
+                "error_title": "An Error Occurred"
             }
         }
     }

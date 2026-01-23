@@ -29,8 +29,8 @@
  * - User Privacy: The `/userInterfaceSettings` collection is locked down so a user
  *   can only ever access their own document. Listing the collection is disabled to
  *   prevent enumeration of user IDs.
- * - No User Listing: Top-level collections that store user-identifiable information
- *   (e.g., `/roles_admin`) have list permissions disabled to protect user privacy.
+ * - Admin Listing: Listing the `/roles_admin` collection is only permitted for other
+ *   admins, allowing them to manage user permissions without exposing the admin list publicly.
  *
  * @section Denormalization for Authorization
  * The primary denormalization strategy for authorization is the `/roles_admin` collection.
@@ -309,14 +309,13 @@ service cloud.firestore {
     /**
      * @description Manages user admin roles. Existence of a document grants admin privileges.
      * @path /roles_admin/{userId}
-     * @allow (get, create, update, delete) Only existing administrators.
+     * @allow (get, list, create, update, delete) Only existing administrators.
      * @deny (create) A non-admin user attempts to make themselves an admin.
-     * @deny (list) Any user, including admins, attempts to list all admins to prevent enumeration.
+     * @deny (list) Listing is only allowed for admins to prevent user enumeration by non-admins.
      * @principle Restricts management of administrative roles to current administrators to maintain system security.
      */
     match /roles_admin/{userId} {
-      allow get: if isAdmin();
-      allow list: if false;
+      allow get, list: if isAdmin();
       allow create: if isAdmin();
       allow update, delete: if isAdmin() && resourceExists();
     }

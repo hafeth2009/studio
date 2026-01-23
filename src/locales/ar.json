@@ -25,7 +25,8 @@
         "material_distribution_plan": "خطة توزيع المواد",
         "unified_contract": "العقد الموحد",
         "emergency_failures_main": "أعطال الطوارئ",
-        "emergency_failures_programs": "برامج اعطال الطوارئ"
+        "emergency_failures_programs": "برامج اعطال الطوارئ",
+        "admin": "الإدارة"
     },
     "header": {
         "search_placeholder": "بحث...",
@@ -605,6 +606,26 @@
                 "city_placeholder": "ادخل اسم المدينة",
                 "save_button": "حفظ التغييرات",
                 "cancel_button": "إلغاء"
+            }
+        }
+    },
+    "admin_page": {
+        "title": "لوحة التحكم للمدير",
+        "user_management": {
+            "title": "إدارة المستخدمين",
+            "description": "منح أو إلغاء امتيازات المسؤول للمستخدمين.",
+            "table": {
+                "name": "الاسم",
+                "email": "البريد الإلكتروني",
+                "admin_status": "حالة المسؤول",
+                "admin": "مسؤول"
+            },
+            "toast": {
+                "grant_success_title": "تم منح الامتيازات",
+                "grant_success_description": "{name} هو الآن مسؤول.",
+                "revoke_success_title": "تم إلغاء الامتيازات",
+                "revoke_success_description": "تم إلغاء حقوق المسؤول لـ {name}.",
+                "error_title": "حدث خطأ"
             }
         }
     }

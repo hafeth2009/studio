@@ -214,10 +214,12 @@
             }
         }
     },
-    "measurements_page": {
+    "projects_page": {
         "title": "المقايسات",
         "add_button": "اضافة مقايسة",
         "print_button": "طباعة",
+        "loading": "جاري التحميل...",
+        "no_data": "لم يتم العثور على مقايسات.",
         "filters": {
             "measurement_number": "رقم المقايسة",
             "item": "البند",
@@ -258,7 +260,35 @@
             "aerial": "هوائي",
             "ground": "أرضي"
         },
-        "measurement_category": "ض.ع."
+        "measurement_category": "ض.ع.",
+        "add_page": {
+            "title": "إضافة مقايسة جديدة",
+            "breadcrumb": "إضافة مقايسة",
+            "form": {
+                "measurement_number": "رقم المقايسة",
+                "measurement_number_placeholder": "أدخل رقم المقايسة",
+                "name": "اسم المقايسة",
+                "name_placeholder": "أدخل اسم المقايسة",
+                "city": "المدينة",
+                "city_placeholder": "أدخل المدينة",
+                "district": "الحي",
+                "district_placeholder": "أدخل الحي",
+                "receipt_date": "تاريخ الاستلام",
+                "duration": "المدة (بالأيام)",
+                "type": "نوع المقايسة",
+                "type_placeholder": "اختر النوع",
+                "category": "الصنف",
+                "category_placeholder": "أدخل الصنف",
+                "status": "الحالة",
+                "status_placeholder": "أدخل الحالة",
+                "save_button": "حفظ المقايسة",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت الإضافة بنجاح",
+                "success_description": "تمت إضافة المقايسة الجديدة إلى قاعدة البيانات."
+            }
+        }
     },
     "inventory_page": {
         "tabs": {

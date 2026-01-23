@@ -214,10 +214,12 @@
             }
         }
     },
-    "measurements_page": {
+    "projects_page": {
         "title": "Measurements",
         "add_button": "Add Measurement",
         "print_button": "Print",
+        "loading": "Loading...",
+        "no_data": "No measurements found.",
         "filters": {
             "measurement_number": "Measurement Number",
             "item": "Item",
@@ -258,7 +260,35 @@
             "aerial": "Aerial",
             "ground": "Ground"
         },
-        "measurement_category": "Cat."
+        "measurement_category": "Cat.",
+        "add_page": {
+            "title": "Add New Measurement",
+            "breadcrumb": "Add Measurement",
+            "form": {
+                "measurement_number": "Measurement Number",
+                "measurement_number_placeholder": "Enter measurement number",
+                "name": "Measurement Name",
+                "name_placeholder": "Enter measurement name",
+                "city": "City",
+                "city_placeholder": "Enter city",
+                "district": "District",
+                "district_placeholder": "Enter district",
+                "receipt_date": "Receipt Date",
+                "duration": "Duration (in days)",
+                "type": "Measurement Type",
+                "type_placeholder": "Select type",
+                "category": "Category",
+                "category_placeholder": "Enter category",
+                "status": "Status",
+                "status_placeholder": "Enter status",
+                "save_button": "Save Measurement",
+                "cancel_button": "Cancel"
+            },
+            "toast": {
+                "success_title": "Successfully Added",
+                "success_description": "The new measurement has been added to the database."
+            }
+        }
     },
     "inventory_page": {
         "tabs": {

@@ -42,7 +42,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import Link from 'next/link';
-import { Home } from 'lucide-react';
+import { Home, LoaderCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
@@ -98,36 +98,38 @@ export default function AddMeasurementPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/" className="flex items-center gap-2">
-                <Home className="size-4" />
-                {t('nav.main_screen')}
-              </Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/projects">{t('projects_page.title')}</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{t('projects_page.add_page.breadcrumb')}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+       <header className="flex items-center justify-between">
+         <div>
+            <h1 className="font-headline text-2xl font-semibold text-primary">
+                {t('projects_page.add_page.title')}
+            </h1>
+            <Breadcrumb>
+                <BreadcrumbList>
+                <BreadcrumbItem>
+                    <BreadcrumbLink asChild>
+                    <Link href="/" className="flex items-center gap-2">
+                        <Home className="size-4" />
+                        {t('nav.main_screen')}
+                    </Link>
+                    </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                    <BreadcrumbLink asChild>
+                    <Link href="/projects">{t('projects_page.title')}</Link>
+                    </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                    <BreadcrumbPage>{t('projects_page.add_page.breadcrumb')}</BreadcrumbPage>
+                </BreadcrumbItem>
+                </BreadcrumbList>
+            </Breadcrumb>
+        </div>
+      </header>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="font-headline text-2xl font-semibold text-primary">
-            {t('projects_page.add_page.title')}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+        <CardContent className="p-6 pt-6">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

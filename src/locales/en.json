@@ -316,6 +316,18 @@
                 "success_title": "Successfully Added",
                 "success_description": "The new measurement has been added to the database."
             }
+        },
+        "edit_page": {
+            "title": "Edit Measurement",
+            "breadcrumb": "Edit",
+            "loading": "Loading measurement data...",
+            "form": {
+                "save_button": "Save Changes"
+            },
+            "toast": {
+                "success_title": "Measurement Updated",
+                "success_description": "The measurement has been updated successfully."
+            }
         }
     },
     "inventory_page": {

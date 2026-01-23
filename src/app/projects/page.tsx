@@ -23,6 +23,7 @@ import {
   FileClock,
   FilePen,
   Hammer,
+  Home,
   PlusCircle,
   Printer,
   LoaderCircle,
@@ -39,6 +40,14 @@ import {
 import { Checkbox } from '@/components/ui/checkbox';
 import Link from 'next/link';
 import { ProgressCircle } from '@/components/ui/progress-circle';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
 
 export type Measurement = {
   measurementNumber: string;
@@ -56,7 +65,7 @@ export type Measurement = {
 };
 
 export default function MeasurementsPage() {
-  const { t } = useLocale();
+  const { t, dir } = useLocale();
   const firestore = useFirestore();
   const measurementsQuery = useMemoFirebase(
     () =>
@@ -72,15 +81,33 @@ export default function MeasurementsPage() {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex items-center justify-between">
-        <h1 className="font-headline text-2xl font-semibold">
-          {t('projects_page.title')}
-        </h1>
+        <div>
+            <h1 className="font-headline text-2xl font-semibold text-primary">
+            {t('projects_page.title')}
+            </h1>
+             <Breadcrumb>
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink asChild>
+                        <Link href="/" className="flex items-center gap-2">
+                            <Home className="size-4" />
+                            {t('nav.main_screen')}
+                        </Link>
+                        </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>{t('projects_page.title')}</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </Breadcrumb>
+        </div>
         <div className="flex items-center gap-2">
           <Button variant="outline">
             <Printer className="me-2" />
             {t('projects_page.print_button')}
           </Button>
-          <Button asChild>
+          <Button asChild className="bg-green-600 hover:bg-green-700 text-white">
             <Link href="/projects/add">
               <PlusCircle className="me-2" />
               {t('projects_page.add_button')}
@@ -89,136 +116,103 @@ export default function MeasurementsPage() {
         </div>
       </header>
       <Card>
-        <CardHeader className="border-b p-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
-            <Input
-              placeholder={t('projects_page.filters.measurement_number')}
-            />
+        <CardContent className="p-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-7">
+            <Input placeholder={t('projects_page.filters.measurement_number')} />
             <Input placeholder={t('projects_page.filters.item')} />
             <Input placeholder={t('projects_page.filters.categories')} />
             <Input type="date" />
-            <div className="grid grid-cols-3 gap-2 xl:col-span-3">
-              <Select>
-                <SelectTrigger>
-                  <SelectValue
-                    placeholder={t('projects_page.filters.measurement_type')}
-                  />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">
-                    {t('projects_page.filters.all')}
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-              <Select>
-                <SelectTrigger>
-                  <SelectValue placeholder={t('projects_page.filters.all')} />
-                </SelectTrigger>
-              </Select>
-              <Select>
-                <SelectTrigger>
-                  <SelectValue placeholder={t('projects_page.filters.all')} />
-                </SelectTrigger>
-              </Select>
-            </div>
             <Select>
               <SelectTrigger>
-                <SelectValue placeholder={t('projects_page.filters.city')} />
+                <SelectValue placeholder={t('projects_page.filters.measurement_type')} />
               </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">{t('projects_page.filters.all')}</SelectItem>
+              </SelectContent>
             </Select>
+
+            <Input placeholder={t('projects_page.filters.city')} />
+            <Input placeholder={t('projects_page.filters.district')} />
+
             <Select>
               <SelectTrigger>
-                <SelectValue
-                  placeholder={t('projects_page.filters.district')}
-                />
+                <SelectValue placeholder={t('projects_page.filters.separation_status')} />
               </SelectTrigger>
+               <SelectContent>
+                <SelectItem value="all">{t('projects_page.filters.all')}</SelectItem>
+              </SelectContent>
             </Select>
-            <Select>
-              <SelectTrigger>
-                <SelectValue
-                  placeholder={t('projects_page.filters.separation_status')}
-                />
-              </SelectTrigger>
-            </Select>
+
             <Select defaultValue="under_execution">
               <SelectTrigger>
                 <SelectValue placeholder={t('projects_page.filters.status')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="under_execution">
-                  {t('projects_page.filters.under_execution')}
-                </SelectItem>
+                <SelectItem value="under_execution">{t('projects_page.filters.under_execution')}</SelectItem>
               </SelectContent>
             </Select>
+
             <Select>
               <SelectTrigger>
-                <SelectValue
-                  placeholder={t('projects_page.filters.contract')}
-                />
+                <SelectValue placeholder={t('projects_page.filters.contract')} />
               </SelectTrigger>
+               <SelectContent>
+                <SelectItem value="all">{t('projects_page.filters.all')}</SelectItem>
+              </SelectContent>
             </Select>
+
             <Select>
               <SelectTrigger>
-                <SelectValue
-                  placeholder={t('projects_page.filters.smart_meters')}
-                />
+                <SelectValue placeholder={t('projects_page.filters.smart_meters')} />
               </SelectTrigger>
+               <SelectContent>
+                <SelectItem value="all">{t('projects_page.filters.all')}</SelectItem>
+              </SelectContent>
             </Select>
+
             <Select>
               <SelectTrigger>
-                <SelectValue
-                  placeholder={t('projects_page.filters.current_release')}
-                />
+                <SelectValue placeholder={t('projects_page.filters.current_release')} />
               </SelectTrigger>
+               <SelectContent>
+                <SelectItem value="all">{t('projects_page.filters.all')}</SelectItem>
+              </SelectContent>
             </Select>
-            <div className="flex items-center gap-2 rounded-md border border-input bg-transparent px-3 text-sm text-muted-foreground">
+
+            <div className="flex col-span-full items-center justify-end gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-sm text-muted-foreground md:col-span-1">
               <span>{t('projects_page.filters.measurements_count')}:</span>
-              <span className="font-bold text-foreground">
-                {measurements?.length || 0}
-              </span>
+              <span className="font-bold text-foreground">{measurements?.length || 0}</span>
             </div>
           </div>
-        </CardHeader>
+        </CardContent>
+      </Card>
+
+      <Card>
         <CardContent className="p-0">
-          <Table>
+          <Table dir={dir}>
             <TableHeader>
               <TableRow>
                 <TableHead className="w-12">
-                  <Checkbox
-                    aria-label={t('projects_page.table.select_all')}
-                  />
+                  <Checkbox aria-label={t('projects_page.table.select_all')} />
                 </TableHead>
-                <TableHead>
-                  {t('projects_page.table.measurement_number')}
-                </TableHead>
+                <TableHead>{t('projects_page.table.measurement_number')}</TableHead>
                 <TableHead>{t('projects_page.table.name')}</TableHead>
                 <TableHead>{t('projects_page.table.city')}</TableHead>
                 <TableHead>{t('projects_page.table.district')}</TableHead>
                 <TableHead>{t('projects_page.table.receipt_date')}</TableHead>
                 <TableHead>{t('projects_page.table.duration')}</TableHead>
-                <TableHead>
-                  {t('projects_page.table.measurement_type')}
-                </TableHead>
+                <TableHead>{t('projects_page.table.measurement_type')}</TableHead>
                 <TableHead>{t('projects_page.table.status')}</TableHead>
-                <TableHead>
-                  {t('projects_page.table.completion_percentage')}
-                </TableHead>
-                <TableHead>
-                  {t('projects_page.table.materials_percentage')}
-                </TableHead>
+                <TableHead>{t('projects_page.table.completion_percentage')}</TableHead>
+                <TableHead>{t('projects_page.table.materials_percentage')}</TableHead>
                 <TableHead>{t('projects_page.table.items')}</TableHead>
-                <TableHead className="text-center">
-                  {t('projects_page.table.notes')}
-                </TableHead>
+                <TableHead className="text-center">{t('projects_page.table.notes')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading ? (
                 <TableRow>
-                  <TableCell
-                    colSpan={13}
-                    className="h-60 text-center text-muted-foreground"
-                  >
+                  <TableCell colSpan={13} className="h-60 text-center text-muted-foreground">
                     <div className="flex items-center justify-center gap-2">
                       <LoaderCircle className="h-5 w-5 animate-spin" />
                       <span>{t('projects_page.loading')}</span>
@@ -232,10 +226,7 @@ export default function MeasurementsPage() {
                       <Checkbox />
                     </TableCell>
                     <TableCell>
-                      <Link
-                        href="#"
-                        className="font-medium text-primary hover:underline"
-                      >
+                      <Link href="#" className="font-medium text-primary hover:underline">
                         {measurement.measurementNumber}
                       </Link>
                     </TableCell>
@@ -246,62 +237,37 @@ export default function MeasurementsPage() {
                     <TableCell>
                       <Badge variant="destructive">{measurement.duration}</Badge>
                     </TableCell>
-                    <TableCell>
-                      {t(`projects_page.measurement_types.${measurement.type}`)}
-                    </TableCell>
+                    <TableCell>{t(`projects_page.measurement_types.${measurement.type}`)}</TableCell>
                     <TableCell>
                       <div className="flex flex-col">
                         <span>{measurement.category}</span>
-                        <span className="text-muted-foreground">
-                          {measurement.status}
-                        </span>
+                        <span className="text-muted-foreground">{measurement.status}</span>
                       </div>
                     </TableCell>
                     <TableCell>
-                      <ProgressCircle
-                        percentage={measurement.completionPercentage}
-                        variant="completion"
-                      />
+                      <ProgressCircle percentage={measurement.completionPercentage} variant="completion" />
                     </TableCell>
                     <TableCell>
-                      <ProgressCircle
-                        percentage={measurement.materialsPercentage}
-                        variant="materials"
-                      />
+                      <ProgressCircle percentage={measurement.materialsPercentage} variant="materials" />
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline">{measurement.itemsCount}</Badge>
+                      <Badge variant="outline" className="bg-yellow-100 text-yellow-800">{measurement.itemsCount}</Badge>
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center justify-center gap-1">
-                        <Button variant="ghost" size="icon">
-                          <Hammer className="text-blue-500" />
-                        </Button>
-                        <Button variant="ghost" size="icon">
-                          <FilePen className="text-green-500" />
-                        </Button>
-                        <Button variant="ghost" size="icon">
-                          <FileClock className="text-purple-500" />
-                        </Button>
-                        <Button variant="ghost" size="icon">
-                          <Printer />
-                        </Button>
-                        <Button variant="ghost" size="icon">
-                          <Eye />
-                        </Button>
-                        <Button variant="ghost" size="icon">
-                          <CalendarDays />
-                        </Button>
+                        <Button variant="ghost" size="icon"><Hammer className="text-blue-500" /></Button>
+                        <Button asChild variant="ghost" size="icon"><Link href={`/projects/edit/${measurement.id}`}><FilePen className="text-green-500" /></Link></Button>
+                        <Button variant="ghost" size="icon"><FileClock className="text-purple-500" /></Button>
+                        <Button variant="ghost" size="icon"><Printer /></Button>
+                        <Button variant="ghost" size="icon"><Eye /></Button>
+                        <Button variant="ghost" size="icon"><CalendarDays /></Button>
                       </div>
                     </TableCell>
                   </TableRow>
                 ))
               ) : (
                 <TableRow>
-                  <TableCell
-                    colSpan={13}
-                    className="h-60 text-center text-muted-foreground"
-                  >
+                  <TableCell colSpan={13} className="h-60 text-center text-muted-foreground">
                     {t('projects_page.no_data')}
                   </TableCell>
                 </TableRow>

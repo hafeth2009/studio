@@ -316,6 +316,18 @@
                 "success_title": "تمت الإضافة بنجاح",
                 "success_description": "تمت إضافة المقايسة الجديدة إلى قاعدة البيانات."
             }
+        },
+        "edit_page": {
+            "title": "تعديل المقايسة",
+            "breadcrumb": "تعديل",
+            "loading": "جاري تحميل بيانات المقايسة...",
+            "form": {
+                "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث المقايسة",
+                "success_description": "تم تحديث المقايسة بنجاح."
+            }
         }
     },
     "inventory_page": {

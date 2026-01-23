@@ -95,19 +95,23 @@ export default function AddEmployeePage() {
     },
   });
 
-  const onSubmit = (values: EmployeeFormData) => {
+  const onSubmit = async (values: EmployeeFormData) => {
     if (!firestore) return;
-    const employeesCollection = collection(firestore, 'employees');
-    addDocumentNonBlocking(employeesCollection, {
-      ...values,
-      status: 'Active', // Default status
-      nationality: 'سعودي', // Default nationality for now
-    });
-    toast({
-      title: t('employees_page.add_page.toast.success_title'),
-      description: t('employees_page.add_page.toast.success_description'),
-    });
-    router.push('/employees');
+    try {
+      const employeesCollection = collection(firestore, 'employees');
+      await addDocumentNonBlocking(employeesCollection, {
+        ...values,
+        status: 'Active', // Default status
+        nationality: 'سعودي', // Default nationality for now
+      });
+      toast({
+        title: t('employees_page.add_page.toast.success_title'),
+        description: t('employees_page.add_page.toast.success_description'),
+      });
+      router.push('/employees');
+    } catch (error) {
+      // Error is handled globally by FirebaseErrorListener
+    }
   };
 
   return (

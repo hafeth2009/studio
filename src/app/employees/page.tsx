@@ -34,8 +34,8 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import Link from 'next/link';
-import { useFirestore, useCollection, useMemoFirebase, WithId } from '@/firebase';
-import { collection, query, orderBy, doc, deleteDoc } from 'firebase/firestore';
+import { useFirestore, useCollection, useMemoFirebase, WithId, deleteDocumentNonBlocking } from '@/firebase';
+import { collection, query, orderBy, doc } from 'firebase/firestore';
 import type { Employee } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 
@@ -57,18 +57,13 @@ export default function EmployeesPage() {
     if (!firestore) return;
     if (window.confirm(t('employees_page.delete_confirm'))) {
       try {
-        await deleteDoc(doc(firestore, 'employees', employeeId));
+        await deleteDocumentNonBlocking(doc(firestore, 'employees', employeeId));
         toast({
           title: t('employees_page.delete_toast.success_title'),
           description: t('employees_page.delete_toast.success_description'),
         });
       } catch (error) {
-        console.error('Error deleting employee: ', error);
-        toast({
-          variant: 'destructive',
-          title: t('employees_page.delete_toast.error_title'),
-          description: t('employees_page.delete_toast.error_description'),
-        });
+        // Error is handled globally by FirebaseErrorListener
       }
     }
   };

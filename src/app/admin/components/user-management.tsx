@@ -1,6 +1,6 @@
 'use client';
-import { useCollection, useFirestore, WithId } from '@/firebase';
-import { collection, doc, setDoc, deleteDoc } from 'firebase/firestore';
+import { useCollection, useFirestore, WithId, setDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase';
+import { collection, doc } from 'firebase/firestore';
 import type { Employee } from '@/lib/data';
 import { useMemoFirebase } from '@/firebase/provider';
 import { useLocale } from '@/hooks/use-locale';
@@ -54,7 +54,7 @@ export function UserManagement() {
 
     try {
       if (isAdmin) {
-        await setDoc(roleDocRef, {}); // Create an empty document to grant admin
+        await setDocumentNonBlocking(roleDocRef, {}); // Create an empty document to grant admin
         toast({
           title: t('admin_page.user_management.toast.grant_success_title'),
           description: t(
@@ -63,7 +63,7 @@ export function UserManagement() {
           ),
         });
       } else {
-        await deleteDoc(roleDocRef);
+        await deleteDocumentNonBlocking(roleDocRef);
         toast({
           title: t('admin_page.user_management.toast.revoke_success_title'),
           description: t(
@@ -76,7 +76,7 @@ export function UserManagement() {
       toast({
         variant: 'destructive',
         title: t('admin_page.user_management.toast.error_title'),
-        description: error.message,
+        description: "An error occurred while changing admin status.",
       });
     }
   };

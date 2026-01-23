@@ -2,8 +2,8 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useFirestore, useDoc, useMemoFirebase, WithId } from '@/firebase';
-import { doc, setDoc } from 'firebase/firestore';
+import { useFirestore, useDoc, useMemoFirebase, WithId, setDocumentNonBlocking } from '@/firebase';
+import { doc } from 'firebase/firestore';
 import { useParams, useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { useEffect } from 'react';
@@ -114,18 +114,14 @@ export default function EditEmployeePage() {
   const onSubmit = async (values: EmployeeFormData) => {
     if (!employeeDocRef) return;
     try {
-      await setDoc(employeeDocRef, values, { merge: true });
+      await setDocumentNonBlocking(employeeDocRef, values, { merge: true });
       toast({
         title: t('employees_page.edit_page.toast.success_title'),
         description: t('employees_page.edit_page.toast.success_description'),
       });
       router.push('/employees');
     } catch (error: any) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error.message,
-      });
+      // Error is handled globally by FirebaseErrorListener
     }
   };
 

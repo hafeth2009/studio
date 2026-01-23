@@ -7,13 +7,14 @@ import {
   CalendarDays,
   Car,
   ChevronDown,
+  ClipboardCheck,
   GanttChartSquare,
   LayoutDashboard,
   RefreshCw,
   Settings,
+  Shield,
   Users,
   Warehouse,
-  Wrench,
 } from 'lucide-react';
 import {
   SidebarMenu,
@@ -48,19 +49,21 @@ const navItems = [
     labelKey: 'measurements_contracts',
     icon: GanttChartSquare,
     subItems: [
-        { href: '/projects', labelKey: 'measurements' },
-        { href: '#', labelKey: 'material_distribution_plan' },
-        { href: '#', labelKey: 'unified_contract' },
+      { href: '/projects', labelKey: 'measurements' },
+      { href: '#', labelKey: 'material_distribution_plan' },
+      { href: '#', labelKey: 'unified_contract' },
     ],
   },
   {
     labelKey: 'emergency_failures',
     icon: RefreshCw,
     subItems: [
-        { href: '/emergency-failures', labelKey: 'emergency_failures_main' },
-        { href: '#', labelKey: 'emergency_failures_programs' },
+      { href: '/emergency-failures', labelKey: 'emergency_failures_main' },
+      { href: '#', labelKey: 'emergency_failures_programs' },
     ],
   },
+  { href: '/hse', labelKey: 'hse', icon: Shield },
+  { href: '/quality', labelKey: 'quality', icon: ClipboardCheck },
   {
     labelKey: 'inventory',
     icon: Warehouse,

@@ -17,41 +17,56 @@ import {
 } from '@/components/ui/table';
 import { qualityReports, nonConformanceReports } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
-import { PlusCircle } from 'lucide-react';
+import { PlusCircle, FilePenLine, Trash2 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useLocale } from '@/hooks/use-locale';
 
 export default function QualityPage() {
-    const { t } = useLocale();
+  const { t } = useLocale();
 
   return (
     <Tabs defaultValue="reports" className="flex flex-col gap-4">
       <div className="flex items-center">
         <TabsList>
-          <TabsTrigger value="reports">{t('quality_page.tabs.reports')}</TabsTrigger>
+          <TabsTrigger value="reports">
+            {t('quality_page.tabs.reports')}
+          </TabsTrigger>
           <TabsTrigger value="ncr">{t('quality_page.tabs.ncr')}</TabsTrigger>
         </TabsList>
-        <div className="ms-auto flex items-center gap-2">
-            <Button size="sm">
-                <PlusCircle className="me-2 h-4 w-4" />
-                {t('quality_page.add_report_button')}
-            </Button>
-        </div>
       </div>
       <TabsContent value="reports">
         <Card>
-          <CardHeader>
-            <CardTitle className="font-headline">{t('quality_page.reports.title')}</CardTitle>
-            <CardDescription>{t('quality_page.reports.description')}</CardDescription>
+          <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+              <CardTitle className="font-headline">
+                {t('quality_page.reports.title')}
+              </CardTitle>
+              <CardDescription>
+                {t('quality_page.reports.description')}
+              </CardDescription>
+            </div>
+            <Button size="sm">
+              <PlusCircle className="me-2 h-4 w-4" />
+              {t('quality_page.reports.add_button')}
+            </Button>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>{t('quality_page.reports.table.project')}</TableHead>
+                  <TableHead>
+                    {t('quality_page.reports.table.project')}
+                  </TableHead>
                   <TableHead>{t('quality_page.reports.table.date')}</TableHead>
-                  <TableHead>{t('quality_page.reports.table.inspector')}</TableHead>
-                  <TableHead>{t('quality_page.reports.table.status')}</TableHead>
+                  <TableHead>
+                    {t('quality_page.reports.table.inspector')}
+                  </TableHead>
+                  <TableHead>
+                    {t('quality_page.reports.table.status')}
+                  </TableHead>
+                  <TableHead className="text-right">
+                    {t('quality_page.table.actions')}
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -61,9 +76,34 @@ export default function QualityPage() {
                     <TableCell>{report.date}</TableCell>
                     <TableCell>{report.inspector}</TableCell>
                     <TableCell>
-                      <Badge variant={report.status === 'Passed' ? 'default' : 'destructive'} className={report.status === 'Passed' ? 'bg-green-100 text-green-800' : ''}>
-                        {t(`quality_page.reports.status.${report.status.toLowerCase()}`)}
+                      <Badge
+                        variant={
+                          report.status === 'Passed' ? 'default' : 'destructive'
+                        }
+                        className={
+                          report.status === 'Passed'
+                            ? 'bg-green-100 text-green-800'
+                            : ''
+                        }
+                      >
+                        {t(
+                          `quality_page.reports.status.${report.status.toLowerCase()}`
+                        )}
                       </Badge>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-2">
+                        <Button variant="ghost" size="icon">
+                          <FilePenLine className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="text-destructive hover:text-destructive"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -73,19 +113,32 @@ export default function QualityPage() {
         </Card>
       </TabsContent>
       <TabsContent value="ncr">
-      <Card>
-          <CardHeader>
-            <CardTitle className="font-headline">{t('quality_page.ncr.title')}</CardTitle>
-            <CardDescription>{t('quality_page.ncr.description')}</CardDescription>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+              <CardTitle className="font-headline">
+                {t('quality_page.ncr.title')}
+              </CardTitle>
+              <CardDescription>
+                {t('quality_page.ncr.description')}
+              </CardDescription>
+            </div>
+            <Button size="sm">
+              <PlusCircle className="me-2 h-4 w-4" />
+              {t('quality_page.ncr.add_button')}
+            </Button>
           </CardHeader>
           <CardContent>
-          <Table>
+            <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>{t('quality_page.ncr.table.id')}</TableHead>
                   <TableHead>{t('quality_page.ncr.table.project')}</TableHead>
                   <TableHead>{t('quality_page.ncr.table.date')}</TableHead>
                   <TableHead>{t('quality_page.ncr.table.status')}</TableHead>
+                  <TableHead className="text-right">
+                    {t('quality_page.table.actions')}
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -95,9 +148,29 @@ export default function QualityPage() {
                     <TableCell>{report.project}</TableCell>
                     <TableCell>{report.date}</TableCell>
                     <TableCell>
-                      <Badge variant={report.status === 'Open' ? 'destructive' : 'secondary'}>
-                        {t(`quality_page.ncr.status.${report.status.toLowerCase()}`)}
+                      <Badge
+                        variant={
+                          report.status === 'Open' ? 'destructive' : 'secondary'
+                        }
+                      >
+                        {t(
+                          `quality_page.ncr.status.${report.status.toLowerCase()}`
+                        )}
                       </Badge>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-2">
+                        <Button variant="ghost" size="icon">
+                          <FilePenLine className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="text-destructive hover:text-destructive"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))}

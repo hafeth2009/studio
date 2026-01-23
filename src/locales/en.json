@@ -210,10 +210,13 @@
             "near_misses": "Near Misses",
             "work_permits": "Work Permits"
         },
-        "add_report_button": "Add Report",
+        "table": {
+            "actions": "Actions"
+        },
         "accidents": {
             "title": "Accident Reports",
             "description": "Log and track all workplace accidents.",
+            "add_button": "Add Accident",
             "table": {
                 "project": "Project",
                 "date": "Date",
@@ -224,6 +227,7 @@
         "near_misses": {
             "title": "Near Miss Reports",
             "description": "Log and track all near miss incidents.",
+            "add_button": "Add Near Miss",
             "table": {
                 "project": "Project",
                 "date": "Date",
@@ -234,6 +238,7 @@
         "work_permits": {
             "title": "Work Permits",
             "description": "Manage and track all work permits.",
+            "add_button": "Add Work Permit",
             "table": {
                 "project": "Project",
                 "type": "Type",
@@ -256,10 +261,13 @@
             "reports": "Inspection Reports",
             "ncr": "NCRs"
         },
-        "add_report_button": "Add Report",
+        "table": {
+            "actions": "Actions"
+        },
         "reports": {
             "title": "Quality Inspection Reports",
             "description": "Log and track all quality inspections.",
+            "add_button": "Add Report",
             "table": {
                 "project": "Project",
                 "date": "Date",
@@ -274,6 +282,7 @@
         "ncr": {
             "title": "Non-Conformance Reports (NCRs)",
             "description": "Manage and address all non-conformance reports.",
+            "add_button": "Add NCR",
             "table": {
                 "id": "ID",
                 "project": "Project",

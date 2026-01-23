@@ -1,0 +1,805 @@
+{
+  "entities": {
+    "Employee": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Employee",
+      "type": "object",
+      "description": "Represents an employee within the system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the employee."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "First name of the employee."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Last name of the employee."
+        },
+        "employeeNumber": {
+          "type": "string",
+          "description": "The unique employee number."
+        },
+        "dateOfHire": {
+          "type": "string",
+          "description": "Date the employee was hired.",
+          "format": "date-time"
+        },
+        "contractEndDate": {
+          "type": "string",
+          "description": "Date the employee's contract ends.",
+          "format": "date-time"
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Reference to Project. (Relationship: Project 1:N Employee)"
+        },
+        "status": {
+          "type": "string",
+          "description": "Current status of the employee (e.g., Active, Inactive)."
+        },
+        "jobTitle": {
+          "type": "string",
+          "description": "The employee's job title."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The employee's phone number."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "employeeNumber",
+        "dateOfHire",
+        "contractEndDate",
+        "projectId",
+        "status"
+      ]
+    },
+    "Project": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Project",
+      "type": "object",
+      "description": "Represents a project within the organization.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the project."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the project."
+        },
+        "contractorId": {
+          "type": "string",
+          "description": "Reference to Contractor. (Relationship: Contractor 1:N Project)"
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start date of the project.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "End date of the project.",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the project."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "contractorId",
+        "startDate",
+        "endDate"
+      ]
+    },
+    "Contractor": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Contractor",
+      "type": "object",
+      "description": "Represents a contractor associated with projects.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the contractor."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the contractor."
+        },
+        "contactPerson": {
+          "type": "string",
+          "description": "Contact person for the contractor."
+        },
+        "contactEmail": {
+          "type": "string",
+          "description": "Email address for contacting the contractor.",
+          "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Phone number for the contractor."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "contactPerson",
+        "contactEmail",
+        "phoneNumber"
+      ]
+    },
+    "Warehouse": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Warehouse",
+      "type": "object",
+      "description": "Represents a warehouse for storing materials.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the warehouse."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the warehouse."
+        },
+        "managerId": {
+          "type": "string",
+          "description": "Reference to Employee. (Relationship: Employee 1:N Warehouse, indicates the warehouse manager)"
+        },
+        "location": {
+          "type": "string",
+          "description": "Location of the warehouse."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "managerId",
+        "location"
+      ]
+    },
+    "Material": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Material",
+      "type": "object",
+      "description": "Represents a material stored in the warehouse.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the material."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the material."
+        },
+        "unitOfMeasure": {
+          "type": "string",
+          "description": "Unit of measure for the material (e.g., kg, liter, piece)."
+        },
+        "minimumStockLevel": {
+          "type": "number",
+          "description": "Minimum stock level for the material."
+        },
+        "warehouseId": {
+          "type": "string",
+          "description": "Reference to Warehouse. (Relationship: Warehouse 1:N Material)"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "unitOfMeasure",
+        "minimumStockLevel",
+        "warehouseId"
+      ]
+    },
+    "StockMovement": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "StockMovement",
+      "type": "object",
+      "description": "Represents a stock movement (e.g., supply, issue, return, inventory).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the stock movement."
+        },
+        "materialId": {
+          "type": "string",
+          "description": "Reference to Material. (Relationship: Material 1:N StockMovement)"
+        },
+        "movementType": {
+          "type": "string",
+          "description": "Type of stock movement (e.g., Supply, Issue, Return, Inventory)."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Quantity of material moved."
+        },
+        "movementDate": {
+          "type": "string",
+          "description": "Date of the stock movement.",
+          "format": "date-time"
+        },
+        "warehouseId": {
+          "type": "string",
+          "description": "Reference to Warehouse. (Relationship: Warehouse 1:N StockMovement)"
+        }
+      },
+      "required": [
+        "id",
+        "materialId",
+        "movementType",
+        "quantity",
+        "movementDate",
+        "warehouseId"
+      ]
+    },
+    "Accident": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Accident",
+      "type": "object",
+      "description": "Represents an accident or occupational injury.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the accident."
+        },
+        "accidentDate": {
+          "type": "string",
+          "description": "Date of the accident.",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the accident."
+        },
+        "employeeId": {
+          "type": "string",
+          "description": "Reference to Employee. (Relationship: Employee 1:N Accident, identifies the injured employee)"
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Reference to Project. (Relationship: Project 1:N Accident, identifies the project where the accident happened)"
+        },
+        "severity": {
+          "type": "string",
+          "description": "Severity level of the accident."
+        }
+      },
+      "required": [
+        "id",
+        "accidentDate",
+        "description",
+        "employeeId",
+        "projectId",
+        "severity"
+      ]
+    },
+    "NearMiss": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "NearMiss",
+      "type": "object",
+      "description": "Represents a near miss incident.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the near miss incident."
+        },
+        "incidentDate": {
+          "type": "string",
+          "description": "Date of the near miss incident.",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the near miss incident."
+        },
+        "reportedBy": {
+          "type": "string",
+          "description": "Reference to Employee. (Relationship: Employee 1:N NearMiss, identifies the employee reporting the incident)"
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Reference to Project. (Relationship: Project 1:N NearMiss, identifies the project where the near miss incident happened)"
+        }
+      },
+      "required": [
+        "id",
+        "incidentDate",
+        "description",
+        "reportedBy",
+        "projectId"
+      ]
+    },
+    "WorkPermit": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "WorkPermit",
+      "type": "object",
+      "description": "Represents a work permit.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the work permit."
+        },
+        "permitNumber": {
+          "type": "string",
+          "description": "Work permit number."
+        },
+        "issueDate": {
+          "type": "string",
+          "description": "Date the work permit was issued.",
+          "format": "date-time"
+        },
+        "expiryDate": {
+          "type": "string",
+          "description": "Date the work permit expires.",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the work to be performed."
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Reference to Project. (Relationship: Project 1:N WorkPermit)"
+        },
+        "responsiblePersonId": {
+          "type": "string",
+          "description": "Reference to Employee. (Relationship: Employee 1:N WorkPermit, identifies the responsible person for the permit)"
+        }
+      },
+      "required": [
+        "id",
+        "permitNumber",
+        "issueDate",
+        "expiryDate",
+        "description",
+        "projectId",
+        "responsiblePersonId"
+      ]
+    },
+    "PPE": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PPE",
+      "type": "object",
+      "description": "Represents Personal Protective Equipment.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PPE."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the PPE."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the PPE."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Quantity of the PPE in stock."
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Reference to Project. (Relationship: Project 1:N PPE, identifies the project where the PPE is used)"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "quantity",
+        "projectId"
+      ]
+    },
+    "QualityReport": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "QualityReport",
+      "type": "object",
+      "description": "Represents a quality inspection report.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the quality report."
+        },
+        "reportNumber": {
+          "type": "string",
+          "description": "Report number."
+        },
+        "inspectionDate": {
+          "type": "string",
+          "description": "Date of the inspection.",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the inspection and its findings."
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Reference to Project. (Relationship: Project 1:N QualityReport)"
+        },
+        "inspectorId": {
+          "type": "string",
+          "description": "Reference to Employee. (Relationship: Employee 1:N QualityReport, identifies the employee that did the inspection)"
+        }
+      },
+      "required": [
+        "id",
+        "reportNumber",
+        "inspectionDate",
+        "description",
+        "projectId",
+        "inspectorId"
+      ]
+    },
+    "NonConformanceReport": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "NonConformanceReport",
+      "type": "object",
+      "description": "Represents a non-conformance report (NCR).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the non-conformance report."
+        },
+        "ncrNumber": {
+          "type": "string",
+          "description": "NCR number."
+        },
+        "raisedDate": {
+          "type": "string",
+          "description": "Date the NCR was raised.",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the non-conformance."
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Reference to Project. (Relationship: Project 1:N NonConformanceReport)"
+        },
+        "responsiblePersonId": {
+          "type": "string",
+          "description": "Reference to Employee. (Relationship: Employee 1:N NonConformanceReport, identifies the employee responsible for resolving the NCR)"
+        }
+      },
+      "required": [
+        "id",
+        "ncrNumber",
+        "raisedDate",
+        "description",
+        "projectId",
+        "responsiblePersonId"
+      ]
+    },
+    "CorrectiveAction": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CorrectiveAction",
+      "type": "object",
+      "description": "Represents a corrective action taken to address a non-conformance.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the corrective action."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the corrective action."
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "Date the corrective action is due to be completed.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the corrective action (e.g., Open, In Progress, Closed)."
+        },
+        "nonConformanceReportId": {
+          "type": "string",
+          "description": "Reference to NonConformanceReport. (Relationship: NonConformanceReport 1:N CorrectiveAction)"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "dueDate",
+        "status",
+        "nonConformanceReportId"
+      ]
+    },
+    "UserInterfaceSettings": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserInterfaceSettings",
+      "type": "object",
+      "description": "Stores user interface settings such as language and theme preferences.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UI settings."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the user who owns these settings."
+        },
+        "language": {
+          "type": "string",
+          "description": "Preferred language of the user interface (e.g., 'en', 'ar')."
+        },
+        "theme": {
+          "type": "string",
+          "description": "Preferred theme (e.g., 'light', 'dark')."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "language",
+        "theme"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/employees/{employeeId}",
+        "definition": {
+          "entityName": "Employee",
+          "schema": {
+            "$ref": "#/backend/entities/Employee"
+          },
+          "description": "Stores employee data. Includes 'projectId' for project association and authorization.",
+          "params": [
+            {
+              "name": "employeeId",
+              "description": "The unique ID of the employee."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/projects/{projectId}",
+        "definition": {
+          "entityName": "Project",
+          "schema": {
+            "$ref": "#/backend/entities/Project"
+          },
+          "description": "Stores project data.",
+          "params": [
+            {
+              "name": "projectId",
+              "description": "The unique ID of the project."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/contractors/{contractorId}",
+        "definition": {
+          "entityName": "Contractor",
+          "schema": {
+            "$ref": "#/backend/entities/Contractor"
+          },
+          "description": "Stores contractor data.",
+          "params": [
+            {
+              "name": "contractorId",
+              "description": "The unique ID of the contractor."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/warehouses/{warehouseId}",
+        "definition": {
+          "entityName": "Warehouse",
+          "schema": {
+            "$ref": "#/backend/entities/Warehouse"
+          },
+          "description": "Stores warehouse data.",
+          "params": [
+            {
+              "name": "warehouseId",
+              "description": "The unique ID of the warehouse."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/materials/{materialId}",
+        "definition": {
+          "entityName": "Material",
+          "schema": {
+            "$ref": "#/backend/entities/Material"
+          },
+          "description": "Stores material data. Includes 'warehouseId' for warehouse association.",
+          "params": [
+            {
+              "name": "materialId",
+              "description": "The unique ID of the material."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/stockMovements/{stockMovementId}",
+        "definition": {
+          "entityName": "StockMovement",
+          "schema": {
+            "$ref": "#/backend/entities/StockMovement"
+          },
+          "description": "Stores stock movement data. Includes 'materialId' and 'warehouseId' for associations.",
+          "params": [
+            {
+              "name": "stockMovementId",
+              "description": "The unique ID of the stock movement."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/accidents/{accidentId}",
+        "definition": {
+          "entityName": "Accident",
+          "schema": {
+            "$ref": "#/backend/entities/Accident"
+          },
+          "description": "Stores accident data. Includes 'projectId' and 'employeeId' for project and employee associations.",
+          "params": [
+            {
+              "name": "accidentId",
+              "description": "The unique ID of the accident."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/nearMisses/{nearMissId}",
+        "definition": {
+          "entityName": "NearMiss",
+          "schema": {
+            "$ref": "#/backend/entities/NearMiss"
+          },
+          "description": "Stores near miss incident data. Includes 'projectId' and 'reportedBy' for project and employee associations.",
+          "params": [
+            {
+              "name": "nearMissId",
+              "description": "The unique ID of the near miss incident."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/workPermits/{workPermitId}",
+        "definition": {
+          "entityName": "WorkPermit",
+          "schema": {
+            "$ref": "#/backend/entities/WorkPermit"
+          },
+          "description": "Stores work permit data. Includes 'projectId' and 'responsiblePersonId' for project and employee associations.",
+          "params": [
+            {
+              "name": "workPermitId",
+              "description": "The unique ID of the work permit."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/ppe/{ppeId}",
+        "definition": {
+          "entityName": "PPE",
+          "schema": {
+            "$ref": "#/backend/entities/PPE"
+          },
+          "description": "Stores PPE data. Includes 'projectId' for project association.",
+          "params": [
+            {
+              "name": "ppeId",
+              "description": "The unique ID of the PPE."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/qualityReports/{qualityReportId}",
+        "definition": {
+          "entityName": "QualityReport",
+          "schema": {
+            "$ref": "#/backend/entities/QualityReport"
+          },
+          "description": "Stores quality report data. Includes 'projectId' and 'inspectorId' for project and employee associations.",
+          "params": [
+            {
+              "name": "qualityReportId",
+              "description": "The unique ID of the quality report."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/nonConformanceReports/{nonConformanceReportId}",
+        "definition": {
+          "entityName": "NonConformanceReport",
+          "schema": {
+            "$ref": "#/backend/entities/NonConformanceReport"
+          },
+          "description": "Stores non-conformance report data. Includes 'projectId' and 'responsiblePersonId' for project and employee associations.",
+          "params": [
+            {
+              "name": "nonConformanceReportId",
+              "description": "The unique ID of the non-conformance report."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/correctiveActions/{correctiveActionId}",
+        "definition": {
+          "entityName": "CorrectiveAction",
+          "schema": {
+            "$ref": "#/backend/entities/CorrectiveAction"
+          },
+          "description": "Stores corrective action data. Includes 'nonConformanceReportId' for association with NCR.",
+          "params": [
+            {
+              "name": "correctiveActionId",
+              "description": "The unique ID of the corrective action."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/userInterfaceSettings/{userId}",
+        "definition": {
+          "entityName": "UserInterfaceSettings",
+          "schema": {
+            "$ref": "#/backend/entities/UserInterfaceSettings"
+          },
+          "description": "Stores user interface settings such as theme and language. Accessed by userId.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique ID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "role_admin",
+          "schema": {
+            "$ref": "#/backend/entities/UserInterfaceSettings"
+          },
+          "description": "Stores user ID for admin role. Existence of document grants admin privileges.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique ID of the user."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore structure is designed to manage employees, warehouses, safety, and quality for contractors working with the Saudi Electricity Company (SEC). It adheres to the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters).  Authorization independence is achieved through denormalization. The data structure supports the required QAPs by segregating data based on ownership and project association and by utilizing membership maps where appropriate.\n\n**Key Structural Decisions and Justifications:**\n\n1.  **Employees:** Employees are stored under a top-level `/employees/{employeeId}` collection.  This allows easy access to employee data. The `projectId` is stored within the employee document, establishing the project association.\n\n2.  **Projects & Contractors:** Projects are stored under a top-level `/projects/{projectId}` collection and are associated with Contractors stored under `/contractors/{contractorId}`. This segregation enables efficient querying of all projects or projects by contractor.\n\n3.  **Warehouses and Materials:** Warehouses and materials are similarly stored under top-level collections (`/warehouses/{warehouseId}` and `/materials/{materialId}`). The `warehouseId` field within the `Material` document links materials to their respective warehouses. Stock movements are tracked under the `/stockMovements/{stockMovementId}` collection, with references to both `materialId` and `warehouseId`.\n\n4.  **HSE (Health, Safety, and Environment):** Accidents, NearMiss incidents, WorkPermits, and PPE (Personal Protective Equipment) are all associated with projects. These are stored under top-level collections `/accidents/{accidentId}`, `/nearMisses/{nearMissId}`, `/workPermits/{workPermitId}`, and `/ppe/{ppeId}`. Each document includes a `projectId` field to link it to the relevant project.  The association to employees (e.g., `employeeId` in `Accident`, `reportedBy` in `NearMiss`) is maintained within the document.\n\n5.  **Quality:** Quality reports, Non-Conformance Reports (NCRs), and Corrective Actions are stored under the top-level collections `/qualityReports/{qualityReportId}`, `/nonConformanceReports/{nonConformanceReportId}`, and `/correctiveActions/{correctiveActionId}`. These are linked to projects and/or other entities via foreign keys (e.g. `projectId` and `nonConformanceReportId`).\n\n6.  **User Interface Settings:** These settings are stored under the path `/userInterfaceSettings/{userId}`, representing a 1:1 relationship between a user and their settings. This ensures easy retrieval of user-specific preferences.\n\n**Authorization Independence (Denormalization):**\n\n*   **Project-related data (Accidents, NearMisses, WorkPermits, PPE, QualityReports, NonConformanceReports):** The `projectId` is denormalized into each of these documents, eliminating the need to perform a `get()` on the `/projects/{projectId}` document to authorize access.\n\n**QAPs (Rules are not Filters):**\n\n*   The segregation of data into distinct collections based on entity type and project enables efficient and secure `list` operations. Rules can be written to allow listing of all projects, all employees, or all accidents within a specific project without having to filter based on document content.\n\n**Additional Considerations:**\n\n*   **Global Roles:** If global roles (Admin, HR, Warehouse, etc.) are needed, a dedicated collection such as `/roles_admin/{uid}` can be used.  The existence of a document in this collection grants admin privileges.\n*   **Auditing:** For audit trails, consider adding timestamp fields (`createdAt`, `updatedAt`) to relevant documents and using Firebase extensions for auditing changes.\n*   **Scalability:** The use of top-level collections allows for sharding and scaling the database as the application grows."
+  }
+}

@@ -1,0 +1,324 @@
+/**
+ * @file firestore.rules
+ * @description Security rules for a construction/contractor management application.
+ *
+ * @section Core Philosophy
+ * This ruleset establishes a clear security model centered around an administrative role.
+ * A dedicated `/roles_admin` collection grants privileged users (admins) full read and
+ * write access across the entire database, enabling them to manage all business data.
+ *
+ * For non-administrative users, the rules are designed to be flexible for prototyping:
+ * - Most business data collections (projects, employees, reports, etc.) are publicly readable.
+ * - Any authenticated user can create, update, or delete data in these collections.
+ * - User-specific data, such as UI preferences, is strictly private and can only be
+ *   accessed by the owning user.
+ *
+ * @section Data Structure
+ * The data model primarily uses a flat structure with top-level collections for each
+ * major entity (e.g., `/projects`, `/employees`, `/warehouses`). This approach is
+ * scalable and simplifies rule logic. A single user-scoped collection,
+ * `/userInterfaceSettings/{userId}`, is used to store user-specific preferences,
+ * enforcing a strict ownership model.
+ *
+ * @section Key Security Decisions
+ * - Admin Privilege: The existence of a document at `/roles_admin/{userId}` grants
+ *   a user global administrative privileges. Admins bypass all standard restrictions.
+ * - Default Access: In the absence of specific ownership data on business documents,
+ *   writes are permitted for any signed-in user to facilitate rapid development.
+ *   Reads are public to allow for flexible data consumption by the client application.
+ * - User Privacy: The `/userInterfaceSettings` collection is locked down so a user
+ *   can only ever access their own document. Listing the collection is disabled to
+ *   prevent enumeration of user IDs.
+ * - No User Listing: Top-level collections that store user-identifiable information
+ *   (e.g., `/roles_admin`) have list permissions disabled to protect user privacy.
+ *
+ * @section Denormalization for Authorization
+ * The primary denormalization strategy for authorization is the `/roles_admin` collection.
+ * Instead of checking a custom claim or a field on a user profile, we perform a
+ * fast `exists()` check on this collection. This makes the admin role explicit, auditable,
+ * and performant to check within security rules.
+ *
+ * @section Structural Segregation
+ * Data is cleanly segregated into distinct top-level collections based on its purpose
+ * (e.g., `/projects`, `/accidents`, `/qualityReports`). This separation simplifies
+ * rules and queries, preventing accidental data leakage and ensuring that permissions
+ * for one data type do not unintentionally affect another.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -------------------------------------------------------------------------
+    // Helper Functions
+    // -------------------------------------------------------------------------
+
+    /**
+     * @description Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the user has an admin role by verifying the existence
+     *              of a document in the `roles_admin` collection.
+     */
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /**
+     * @description Checks if the authenticated user's UID matches the provided userId.
+     *              Used to enforce document ownership.
+     * @param userId The ID of the user to check against.
+     */
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    /**
+      * @description Verifies that a document exists before an update or delete.
+      *              Prevents writes to non-existent documents.
+      */
+    function resourceExists() {
+      return resource != null;
+    }
+
+    /**
+      * @description Validates that the internal `userId` field matches the document's ID
+      *              upon creation to ensure relational integrity.
+      * @param userId The ID from the document path.
+      */
+    function isLinkedToOwnerOnCreate(userId) {
+      return request.resource.data.userId == userId;
+    }
+
+    /**
+      * @description Validates that the internal `userId` field is immutable on update.
+      */
+    function ownerIdIsImmutable() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+    // -------------------------------------------------------------------------
+    // Business Data Collections (Public Read, Authenticated Write)
+    // -------------------------------------------------------------------------
+
+    /**
+     * @description Stores employee data.
+     * @path /employees/{employeeId}
+     * @allow (get, list) Any user, signed in or not, can read employee data.
+     * @allow (create, update, delete) Any signed-in user can manage employee records. Admins also have full access.
+     * @deny (create) An unauthenticated user attempts to create an employee record.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /employees/{employeeId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores project data.
+     * @path /projects/{projectId}
+     * @allow (get, list) Any user can read project information.
+     * @allow (create, update, delete) Any authenticated user can manage projects. Admins also have full access.
+     * @deny (update) An anonymous user attempts to modify a project.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /projects/{projectId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores contractor data.
+     * @path /contractors/{contractorId}
+     * @allow (get, list) Any user can read contractor information.
+     * @allow (create, update, delete) Any authenticated user can manage contractors. Admins also have full access.
+     * @deny (delete) An anonymous user attempts to delete a contractor.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /contractors/{contractorId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores warehouse data.
+     * @path /warehouses/{warehouseId}
+     * @allow (get, list) Any user can read warehouse information.
+     * @allow (create, update, delete) Any authenticated user can manage warehouses. Admins also have full access.
+     * @deny (create) An anonymous user attempts to create a new warehouse.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /warehouses/{warehouseId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores material data.
+     * @path /materials/{materialId}
+     * @allow (get, list) Any user can read material information.
+     * @allow (create, update, delete) Any authenticated user can manage materials. Admins also have full access.
+     * @deny (update) A signed-out user tries to update material stock levels.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /materials/{materialId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores stock movement data.
+     * @path /stockMovements/{stockMovementId}
+     * @allow (get, list) Any user can read stock movement history.
+     * @allow (create, update, delete) Any authenticated user can log stock movements. Admins also have full access.
+     * @deny (create) An anonymous user attempts to log a new stock movement.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /stockMovements/{stockMovementId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores accident data.
+     * @path /accidents/{accidentId}
+     * @allow (get, list) Any user can read accident reports.
+     * @allow (create, update, delete) Any authenticated user can manage accident reports. Admins also have full access.
+     * @deny (delete) A public user tries to delete a sensitive accident report.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /accidents/{accidentId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores near miss incident data.
+     * @path /nearMisses/{nearMissId}
+     * @allow (get, list) Any user can read near miss reports.
+     * @allow (create, update, delete) Any authenticated user can manage near miss reports. Admins also have full access.
+     * @deny (create) An unauthenticated user tries to report a near miss.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /nearMisses/{nearMissId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores work permit data.
+     * @path /workPermits/{workPermitId}
+     * @allow (get, list) Any user can read work permit information.
+     * @allow (create, update, delete) Any authenticated user can manage work permits. Admins also have full access.
+     * @deny (update) An anonymous user attempts to change the expiry date of a permit.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /workPermits/{workPermitId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores PPE (Personal Protective Equipment) data.
+     * @path /ppe/{ppeId}
+     * @allow (get, list) Any user can read PPE stock information.
+     * @allow (create, update, delete) Any authenticated user can manage PPE records. Admins also have full access.
+     * @deny (create) A public user tries to add a new type of PPE to the system.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /ppe/{ppeId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores quality report data.
+     * @path /qualityReports/{qualityReportId}
+     * @allow (get, list) Any user can read quality reports.
+     * @allow (create, update, delete) Any authenticated user can manage quality reports. Admins also have full access.
+     * @deny (delete) An anonymous user attempts to delete a quality report.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /qualityReports/{qualityReportId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores non-conformance report data.
+     * @path /nonConformanceReports/{nonConformanceReportId}
+     * @allow (get, list) Any user can read non-conformance reports.
+     * @allow (create, update, delete) Any authenticated user can manage these reports. Admins also have full access.
+     * @deny (create) An unauthenticated user tries to create an NCR.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /nonConformanceReports/{nonConformanceReportId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores corrective action data.
+     * @path /correctiveActions/{correctiveActionId}
+     * @allow (get, list) Any user can read corrective actions.
+     * @allow (create, update, delete) Any authenticated user can manage these actions. Admins also have full access.
+     * @deny (update) An anonymous user attempts to change the status of a corrective action.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /correctiveActions/{correctiveActionId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    // -------------------------------------------------------------------------
+    // User-Specific and Admin Collections
+    // -------------------------------------------------------------------------
+
+    /**
+     * @description Stores user-specific UI settings like theme and language.
+     * @path /userInterfaceSettings/{userId}
+     * @allow (get, create, update, delete) The user whose UID matches the document ID `{userId}`.
+     * @deny (get) User 'A' tries to read the UI settings of user 'B'.
+     * @deny (list) Any user tries to list all settings documents.
+     * @principle Enforces strict document ownership. A user can only access their own data. Also validates relational integrity on write.
+     */
+    match /userInterfaceSettings/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if false;
+      allow create: if (isOwner(userId) || isAdmin()) && isLinkedToOwnerOnCreate(userId);
+      allow update: if (isOwner(userId) || isAdmin()) && resourceExists() && ownerIdIsImmutable();
+      allow delete: if (isOwner(userId) || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Manages user admin roles. Existence of a document grants admin privileges.
+     * @path /roles_admin/{userId}
+     * @allow (get, create, update, delete) Only existing administrators.
+     * @deny (create) A non-admin user attempts to make themselves an admin.
+     * @deny (list) Any user, including admins, attempts to list all admins to prevent enumeration.
+     * @principle Restricts management of administrative roles to current administrators to maintain system security.
+     */
+    match /roles_admin/{userId} {
+      allow get: if isAdmin();
+      allow list: if false;
+      allow create: if isAdmin();
+      allow update, delete: if isAdmin() && resourceExists();
+    }
+  }
+}

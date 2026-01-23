@@ -310,6 +310,29 @@
             "items": "Items",
             "notes": "Notes",
             "actions": "Actions"
+        },
+        "add_failure": {
+            "title": "Add Failure",
+            "contract_name": "Contract Name",
+            "contract_placeholder": "Contract",
+            "riyadh_contract": "Riyadh Area Electricity Department - Year 1",
+            "measurement_type": "Measurement Type",
+            "measurement_type_aerial": "Aerial",
+            "measurement_type_category": "Cat.",
+            "failure_number": "Failure Number",
+            "failure_number_placeholder": "Failure Number",
+            "failure_date": "Failure Date",
+            "failure_date_placeholder": "Failure Date",
+            "warehouse": "Warehouse",
+            "warehouse_none": "None",
+            "work_order_number": "Work Order Number",
+            "work_order_number_placeholder": "Work Order Number",
+            "team": "Team",
+            "team_admin": "Admin",
+            "team_ground_admin": "Ground Admin",
+            "team_ground": "Ground",
+            "team_aerial": "Aerial",
+            "save_button": "Save Changes"
         }
     }
 }

@@ -86,9 +86,11 @@ export default function EmergencyFailuresPage() {
             <Printer className="me-2" />
             {t('emergency_failures_page.print_button')}
           </Button>
-          <Button>
-            <PlusCircle className="me-2" />
-            {t('emergency_failures_page.add_failure_button')}
+          <Button asChild>
+            <Link href="/emergency-failures/add">
+                <PlusCircle className="me-2" />
+                {t('emergency_failures_page.add_failure_button')}
+            </Link>
           </Button>
         </div>
       </div>

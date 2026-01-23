@@ -15,7 +15,7 @@
         "covenants_properties": "العهد والممتلكات",
         "company_vehicles": "مركبات الشركة",
         "company_branches": "فروع الشركة",
-        "attendance_absence": "الحضور و الغياب",
+        "attendance_absence": "الحاضرين و الغائبين",
         "company_departments": "اقسام الشركة",
         "teams": "الفرق",
         "job_titles": "المسميات الوظيفية",
@@ -310,6 +310,29 @@
             "items": "البنود",
             "notes": "الملاحظات",
             "actions": "إجراءات"
+        },
+        "add_failure": {
+            "title": "اضافة عطل",
+            "contract_name": "اسم العقد",
+            "contract_placeholder": "العقد",
+            "riyadh_contract": "إدارة كهرباء منطقة الرياض - لعام ١",
+            "measurement_type": "نوع المقايسة",
+            "measurement_type_aerial": "هوائي",
+            "measurement_type_category": "ض.ع.",
+            "failure_number": "رقم العطل",
+            "failure_number_placeholder": "رقم العطل",
+            "failure_date": "تاريخ العطل",
+            "failure_date_placeholder": "تاريخ العطل",
+            "warehouse": "المستودع",
+            "warehouse_none": "بدون",
+            "work_order_number": "رقم امر العمل",
+            "work_order_number_placeholder": "رقم امر العمل",
+            "team": "الفريق",
+            "team_admin": "اداري",
+            "team_ground_admin": "الارض اداري",
+            "team_ground": "الارضي",
+            "team_aerial": "الهوائي",
+            "save_button": "حفظ التغييرات"
         }
     }
 }

@@ -277,5 +277,39 @@
             "system": "النظام",
             "save_button": "حفظ التغييرات"
         }
+    },
+    "emergency_failures_page": {
+        "title": "أعطال الطوارئ",
+        "breadcrumb": "أعطال الطوارئ",
+        "add_failure_button": "اضافة عطل",
+        "print_button": "طباعة",
+        "filters": {
+            "failure_number": "رقم العطل",
+            "work_order_number": "رقم امر العمل",
+            "item": "البند",
+            "categories": "الاصناف",
+            "failure_date": "تاريخ العطل",
+            "failures_count": "عدد الأعطال",
+            "failure_type": "نوع العطل",
+            "status": "الحالة",
+            "contract": "العقد",
+            "warehouse": "المستودع",
+            "all": "الكل",
+            "work_finished": "انتهى العمل"
+        },
+        "table": {
+            "select_all": "تحديد الكل",
+            "failure_number": "رقم العطل",
+            "work_order_number": "رقم امر العمل",
+            "failure_date": "تاريخ العطل",
+            "failure_type": "نوع العطل",
+            "category": "ض. م.",
+            "status": "الحالة",
+            "completion_percentage": "نسبة الانجاز",
+            "materials_percentage": "نسبة المواد",
+            "items": "البنود",
+            "notes": "الملاحظات",
+            "actions": "إجراءات"
+        }
     }
 }

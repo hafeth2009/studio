@@ -212,3 +212,22 @@ export const expiredPassports = [
 export const expiredDrivingLicenses = [
     // Add data if available
 ];
+
+export type EmergencyFailure = {
+    id: string;
+    failureNumber: string;
+    workOrderNumber?: string;
+    failureDate: string;
+    failureType: string;
+    status: string;
+    category: string;
+    completionPercentage: number;
+    materialsPercentage: number;
+    itemsCount: number;
+  };
+  
+  export const emergencyFailures: EmergencyFailure[] = [
+      { id: '1', failureNumber: '6954970', failureDate: '2023-06-17', failureType: 'هوائي', category: 'ض. م.', status: 'انتهى العمل', completionPercentage: 100, materialsPercentage: 0, itemsCount: 1 },
+      { id: '2', failureNumber: 'طوري مايو 2024', failureDate: '2024-05-01', failureType: 'هوائي', category: 'عدادات', status: 'انتهى العمل', completionPercentage: 8, materialsPercentage: 0, itemsCount: 0 },
+      { id: '3', failureNumber: '2024-05-13-م. حسن', failureDate: '2024-05-13', failureType: 'هوائي', category: 'عدادات', status: 'انتهى العمل', completionPercentage: 100, materialsPercentage: 0, itemsCount: 3 },
+  ];

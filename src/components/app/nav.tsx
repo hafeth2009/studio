@@ -57,7 +57,7 @@ const navItems = [
     labelKey: 'emergency_failures',
     icon: RefreshCw,
     subItems: [
-        { href: '#', labelKey: 'emergency_failures_main' },
+        { href: '/emergency-failures', labelKey: 'emergency_failures_main' },
         { href: '#', labelKey: 'emergency_failures_programs' },
     ],
   },

@@ -277,5 +277,39 @@
             "system": "System",
             "save_button": "Save Changes"
         }
+    },
+    "emergency_failures_page": {
+        "title": "Emergency Failures",
+        "breadcrumb": "Emergency Failures",
+        "add_failure_button": "Add Failure",
+        "print_button": "Print",
+        "filters": {
+            "failure_number": "Failure Number",
+            "work_order_number": "Work Order Number",
+            "item": "Item",
+            "categories": "Categories",
+            "failure_date": "Failure Date",
+            "failures_count": "Failures Count",
+            "failure_type": "Failure Type",
+            "status": "Status",
+            "contract": "Contract",
+            "warehouse": "Warehouse",
+            "all": "All",
+            "work_finished": "Work Finished"
+        },
+        "table": {
+            "select_all": "Select all",
+            "failure_number": "Failure Number",
+            "work_order_number": "Work Order Number",
+            "failure_date": "Failure Date",
+            "failure_type": "Failure Type",
+            "category": "Category",
+            "status": "Status",
+            "completion_percentage": "Completion %",
+            "materials_percentage": "Materials %",
+            "items": "Items",
+            "notes": "Notes",
+            "actions": "Actions"
+        }
     }
 }

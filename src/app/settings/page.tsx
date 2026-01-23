@@ -5,9 +5,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  CardFooter,
 } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import {
     Select,
@@ -78,9 +76,6 @@ export default function SettingsPage() {
                 </Select>
             </div>
         </CardContent>
-        <CardFooter>
-            <Button>{t('settings_page.preferences.save_button')}</Button>
-        </CardFooter>
         </Card>
     </div>
   );

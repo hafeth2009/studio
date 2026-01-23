@@ -417,8 +417,7 @@
             "theme": "Theme",
             "light": "Light",
             "dark": "Dark",
-            "system": "System",
-            "save_button": "Save Changes"
+            "system": "System"
         }
     },
     "emergency_failures_page": {

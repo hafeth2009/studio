@@ -15,7 +15,7 @@
         "covenants_properties": "العهد والممتلكات",
         "company_vehicles": "مركبات الشركة",
         "company_branches": "فروع الشركة",
-        "attendance_absence": "الحضور والانصراف",
+        "attendance_absence": "الحاضرين والغائبين",
         "company_departments": "اقسام الشركة",
         "teams": "الفرق",
         "job_titles": "المسميات الوظيفية",
@@ -171,7 +171,7 @@
         }
     },
     "attendance_page": {
-        "title": "الحضور والانصراف",
+        "title": "الحضور والغياب",
         "add_record": "إضافة سجل",
         "print": "طباعة",
         "filters": {
@@ -417,8 +417,7 @@
             "theme": "السمة",
             "light": "فاتح",
             "dark": "داكن",
-            "system": "النظام",
-            "save_button": "حفظ التغييرات"
+            "system": "النظام"
         }
     },
     "emergency_failures_page": {

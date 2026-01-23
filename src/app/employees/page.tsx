@@ -38,6 +38,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import Link from 'next/link';
 
 export default function EmployeesPage() {
   const { t } = useLocale();
@@ -60,9 +61,11 @@ export default function EmployeesPage() {
               <DropdownMenuItem>Print All</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button>
-            <PlusCircle className="me-2 h-4 w-4" />
-            {t('employees_page.add_employee_button')}
+          <Button asChild>
+            <Link href="/employees/add">
+                <PlusCircle className="me-2 h-4 w-4" />
+                {t('employees_page.add_employee_button')}
+            </Link>
           </Button>
         </div>
       </div>

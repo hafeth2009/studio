@@ -1,7 +1,7 @@
 {
     "nav": {
         "dashboard": "لوحة التحكم",
-        "employees": "الموظفون",
+        "employees": "الموظفين",
         "inventory": "المخزون",
         "hse": "السلامة والصحة المهنية",
         "quality": "الجودة",
@@ -15,12 +15,14 @@
         "covenants_properties": "العهد والممتلكات",
         "company_vehicles": "مركبات الشركة",
         "company_branches": "فروع الشركة",
-        "attendance_absence": "الحاضرين و الغائبين",
+        "attendance_absence": "الحضور والغياب",
         "company_departments": "اقسام الشركة",
         "teams": "الفرق",
         "job_titles": "المسميات الوظيفية",
+        "salaries": "الرواتب",
+        "custody_transfer": "نقل عهدة",
         "measurements": "المقايسات",
-        "material_distribution_plan": "مخطط توزيع المواد",
+        "material_distribution_plan": "خطة توزيع المواد",
         "unified_contract": "العقد الموحد",
         "emergency_failures_main": "أعطال الطوارئ",
         "emergency_failures_programs": "برامج اعطال الطوارئ"
@@ -118,6 +120,54 @@
             "email": "البريد الالكتروني",
             "phone_number": "رقم الجوال",
             "actions": "إجراءات"
+        },
+        "add_page": {
+            "title": "أضف موظف",
+            "breadcrumb": "أضف موظف",
+            "form": {
+                "name_ar": "الاسم بالعربي",
+                "name_ar_placeholder": "الاسم بالعربي",
+                "name_en": "الاسم بالانجليزي",
+                "name_en_placeholder": "الاسم بالانجليزي",
+                "branch": "اسم الفرع",
+                "branch_placeholder": "اختر الفرع",
+                "main_branch": "الفرع الرئيسي",
+                "department": "اسم القسم",
+                "department_placeholder": "اختر القسم",
+                "job_title": "اسم الوظيفية",
+                "job_title_placeholder": "اختر الوظيفة",
+                "team": "اسم الفرقة",
+                "team_placeholder": "اختر الفرقة",
+                "choose_photo": "اختار الصورة",
+                "save_button": "حفظ التغيرات"
+            },
+            "tabs": {
+                "contact": "التواصل",
+                "residence_id": "الاقامة / بطاقة الاحوال",
+                "passport": "جواز السفر",
+                "insurance": "بيانات التأمين",
+                "security_card": "بطاقة الامن الصناعي",
+                "license": "رخصة القيادة",
+                "personal_info": "معلومات شخصية",
+                "financial_info": "معلومات مالية",
+                "job_data": "بيانات الوظيفة"
+            },
+            "contact": {
+                "mobile": "رقم الجوال",
+                "mobile_placeholder": "رقم الجوال",
+                "phone": "رقم الهاتف",
+                "phone_placeholder": "رقم الهاتف",
+                "email": "البريد الالكتروني",
+                "email_placeholder": "البريد الالكتروني",
+                "city": "المدينة",
+                "city_placeholder": "اختر مدينة",
+                "neighborhood": "الحي",
+                "neighborhood_placeholder": "الحي",
+                "street": "الشارع",
+                "street_placeholder": "الشارع",
+                "address": "العنوان",
+                "address_placeholder": "العنوان"
+            }
         }
     },
     "measurements_page": {

@@ -19,6 +19,8 @@
         "company_departments": "Company Departments",
         "teams": "Teams",
         "job_titles": "Job Titles",
+        "salaries": "Salaries",
+        "custody_transfer": "Custody Transfer",
         "measurements": "Measurements",
         "material_distribution_plan": "Material Distribution Plan",
         "unified_contract": "Unified Contract",
@@ -118,6 +120,54 @@
             "email": "Email",
             "phone_number": "Phone Number",
             "actions": "Actions"
+        },
+        "add_page": {
+            "title": "Add Employee",
+            "breadcrumb": "Add Employee",
+            "form": {
+                "name_ar": "Name (Arabic)",
+                "name_ar_placeholder": "Name in Arabic",
+                "name_en": "Name (English)",
+                "name_en_placeholder": "Name in English",
+                "branch": "Branch Name",
+                "branch_placeholder": "Select branch",
+                "main_branch": "Main Branch",
+                "department": "Department Name",
+                "department_placeholder": "Select department",
+                "job_title": "Job Title",
+                "job_title_placeholder": "Select job title",
+                "team": "Team Name",
+                "team_placeholder": "Select team",
+                "choose_photo": "Choose Photo",
+                "save_button": "Save Changes"
+            },
+            "tabs": {
+                "contact": "Contact",
+                "residence_id": "Residence/ID",
+                "passport": "Passport",
+                "insurance": "Insurance",
+                "security_card": "Security Card",
+                "license": "License",
+                "personal_info": "Personal Info",
+                "financial_info": "Financial Info",
+                "job_data": "Job Data"
+            },
+            "contact": {
+                "mobile": "Mobile Number",
+                "mobile_placeholder": "Mobile Number",
+                "phone": "Phone Number",
+                "phone_placeholder": "Phone Number",
+                "email": "Email",
+                "email_placeholder": "Email",
+                "city": "City",
+                "city_placeholder": "Select a city",
+                "neighborhood": "Neighborhood",
+                "neighborhood_placeholder": "Neighborhood",
+                "street": "Street",
+                "street_placeholder": "Street",
+                "address": "Address",
+                "address_placeholder": "Address"
+            }
         }
     },
     "measurements_page": {

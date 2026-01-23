@@ -360,5 +360,21 @@
             "team_aerial": "Aerial",
             "save_button": "Save Changes"
         }
+    },
+    "covenants_page": {
+        "title": "Covenants & Properties",
+        "add_covenant": "Add Covenant",
+        "covenants_by_employee": "Covenants by Employee",
+        "print": "Print",
+        "handover_covenant": "Handover Covenant",
+        "recipient_employee": "Recipient Employee",
+        "select_employee_placeholder": "Search for an employee...",
+        "table_code": "Code",
+        "table_name": "Covenant Name",
+        "table_unit": "Unit",
+        "table_quantity": "Quantity",
+        "table_price": "Price",
+        "table_total": "Total",
+        "no_items": "No items."
     }
 }

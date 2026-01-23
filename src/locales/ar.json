@@ -360,5 +360,21 @@
             "team_aerial": "الهوائي",
             "save_button": "حفظ التغييرات"
         }
+    },
+    "covenants_page": {
+        "title": "العهد والممتلكات",
+        "add_covenant": "اضافة عهدة",
+        "covenants_by_employee": "العهد حسب الموظفين",
+        "print": "طباعة",
+        "handover_covenant": "تسليم عهدة",
+        "recipient_employee": "الموظف المستلم",
+        "select_employee_placeholder": "ابحث عن موظف...",
+        "table_code": "الكود",
+        "table_name": "اسم العهدة",
+        "table_unit": "الوحدة",
+        "table_quantity": "الكمية",
+        "table_price": "السعر",
+        "table_total": "الاجمالي",
+        "no_items": "لا توجد بنود."
     }
 }

@@ -68,7 +68,7 @@ const navItems = [
   },
   { href: '#', labelKey: 'daily_program', icon: CalendarDays },
   { href: '#', labelKey: 'alerts_news', icon: Bell },
-  { href: '#', labelKey: 'covenants_properties', icon: Archive },
+  { href: '/covenants', labelKey: 'covenants_properties', icon: Archive },
   { href: '#', labelKey: 'company_vehicles', icon: Car },
   { href: '#', labelKey: 'company_branches', icon: Building },
   {

@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/table';
 import { accidents, nearMisses, workPermits } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
-import { PlusCircle, FilePenLine, Trash2 } from 'lucide-react';
+import { PlusCircle, FilePen, Trash2 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useLocale } from '@/hooks/use-locale';
 import Link from 'next/link';
@@ -101,7 +101,7 @@ export default function HsePage() {
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-2">
                         <Button variant="ghost" size="icon">
-                          <FilePenLine className="h-4 w-4" />
+                          <FilePen className="h-4 w-4" />
                         </Button>
                         <Button
                           variant="ghost"
@@ -168,7 +168,7 @@ export default function HsePage() {
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-2">
                         <Button variant="ghost" size="icon">
-                          <FilePenLine className="h-4 w-4" />
+                          <FilePen className="h-4 w-4" />
                         </Button>
                         <Button
                           variant="ghost"
@@ -243,7 +243,7 @@ export default function HsePage() {
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-2">
                         <Button variant="ghost" size="icon">
-                          <FilePenLine className="h-4 w-4" />
+                          <FilePen className="h-4 w-4" />
                         </Button>
                         <Button
                           variant="ghost"

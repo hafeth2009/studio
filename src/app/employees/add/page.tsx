@@ -25,13 +25,14 @@ import {
   Briefcase,
   Car,
   CircleDollarSign,
-  ContactMail,
+  Contact,
   Fingerprint,
   Home,
   Image as ImageIcon,
   Landmark,
   Shield,
   User,
+  FilePen,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -142,10 +143,10 @@ export default function AddEmployeePage() {
       
       <Tabs defaultValue="contact" dir={dir}>
         <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9">
-          <TabsTrigger value="contact"><ContactMail className="me-2"/>{t('employees_page.add_page.tabs.contact')}</TabsTrigger>
+          <TabsTrigger value="contact"><Contact className="me-2"/>{t('employees_page.add_page.tabs.contact')}</TabsTrigger>
           <TabsTrigger value="residence"><Fingerprint className="me-2"/>{t('employees_page.add_page.tabs.residence_id')}</TabsTrigger>
           <TabsTrigger value="passport"><Landmark className="me-2"/>{t('employees_page.add_page.tabs.passport')}</TabsTrigger>
-          <TabsTrigger value="insurance"><FilePenLine className="me-2"/>{t('employees_page.add_page.tabs.insurance')}</TabsTrigger>
+          <TabsTrigger value="insurance"><FilePen className="me-2"/>{t('employees_page.add_page.tabs.insurance')}</TabsTrigger>
           <TabsTrigger value="security"><Shield className="me-2"/>{t('employees_page.add_page.tabs.security_card')}</TabsTrigger>
           <TabsTrigger value="license"><Car className="me-2"/>{t('employees_page.add_page.tabs.license')}</TabsTrigger>
           <TabsTrigger value="personal"><User className="me-2"/>{t('employees_page.add_page.tabs.personal_info')}</TabsTrigger>

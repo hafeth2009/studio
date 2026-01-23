@@ -1,7 +1,7 @@
 'use client';
 
 import {
-  FilePenLine,
+  FilePen,
   PlusCircle,
   Printer,
   Search,
@@ -201,7 +201,7 @@ export default function EmployeesPage() {
                     <div className="flex items-center justify-end gap-2">
                         <EmployeeDetailsDialog employee={employee}>
                            <Button size="icon" variant="ghost">
-                            <FilePenLine className="h-4 w-4" />
+                            <FilePen className="h-4 w-4" />
                            </Button>
                         </EmployeeDetailsDialog>
                         <Button size="icon" variant="ghost" className="text-destructive hover:text-destructive">

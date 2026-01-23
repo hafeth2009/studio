@@ -40,7 +40,7 @@ import { useLocale } from '@/hooks/use-locale';
 import { emergencyFailures } from '@/lib/data';
 import {
   Eye,
-  FilePenLine,
+  FilePen,
   Home,
   Pin,
   PlusCircle,
@@ -228,7 +228,7 @@ export default function EmergencyFailuresPage() {
                         <Pin className="size-4" />
                       </Button>
                       <Button variant="ghost" size="icon">
-                        <FilePenLine className="size-4" />
+                        <FilePen className="size-4" />
                       </Button>
                       <Button variant="ghost" size="icon">
                         <Trash2 className="size-4 text-destructive" />

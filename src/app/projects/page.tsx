@@ -19,7 +19,7 @@ import {
   CalendarDays,
   Eye,
   FileClock,
-  FilePenLine,
+  FilePen,
   Hammer,
   PlusCircle,
   Printer,
@@ -185,7 +185,7 @@ export default function MeasurementsPage() {
                   <TableCell>
                     <div className="flex items-center justify-center gap-1">
                       <Button variant="ghost" size="icon"><Hammer className="text-blue-500" /></Button>
-                      <Button variant="ghost" size="icon"><FilePenLine className="text-green-500" /></Button>
+                      <Button variant="ghost" size="icon"><FilePen className="text-green-500" /></Button>
                       <Button variant="ghost" size="icon"><FileClock className="text-purple-500" /></Button>
                       <Button variant="ghost" size="icon"><Printer /></Button>
                       <Button variant="ghost" size="icon"><Eye /></Button>

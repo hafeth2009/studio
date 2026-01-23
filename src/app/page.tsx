@@ -70,9 +70,7 @@ export default function DashboardPage() {
                 <p className="text-sm font-medium text-muted-foreground">
                   {t('dashboard.company_info.company_name')}
                 </p>
-                <p className="font-semibold">
-                  شركة مجموعة سدر للتجارة والمقاولات
-                </p>
+                <p className="font-semibold">-</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
@@ -81,7 +79,7 @@ export default function DashboardPage() {
                 <p className="text-sm font-medium text-muted-foreground">
                   {t('dashboard.company_info.cr_number')}
                 </p>
-                <p className="font-semibold">1010133046</p>
+                <p className="font-semibold">-</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
@@ -90,7 +88,7 @@ export default function DashboardPage() {
                 <p className="text-sm font-medium text-muted-foreground">
                   {t('dashboard.company_info.contractor_number')}
                 </p>
-                <p className="font-semibold">1000835</p>
+                <p className="font-semibold">-</p>
               </div>
             </div>
           </CardContent>
@@ -105,7 +103,7 @@ export default function DashboardPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-3 pt-0">
-              <div className="text-xl font-bold">2024-07-29</div>
+              <div className="text-xl font-bold">-</div>
             </CardContent>
           </Card>
           <Card>
@@ -115,7 +113,7 @@ export default function DashboardPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-3 pt-0">
-              <div className="text-xl font-bold">PRG-5847</div>
+              <div className="text-xl font-bold">-</div>
             </CardContent>
           </Card>
           <Card>
@@ -125,7 +123,7 @@ export default function DashboardPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-3 pt-0">
-              <div className="text-xl font-bold">SAR 2,500,000</div>
+              <div className="text-xl font-bold">-</div>
             </CardContent>
           </Card>
           <Card>
@@ -135,7 +133,7 @@ export default function DashboardPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-3 pt-0">
-              <div className="text-xl font-bold">SAR 1,875,000</div>
+              <div className="text-xl font-bold">-</div>
             </CardContent>
           </Card>
         </div>
@@ -153,40 +151,58 @@ export default function DashboardPage() {
               <h3 className="mb-2 border-b pb-1 font-semibold">
                 {t('dashboard.alerts.expired_residence')}
               </h3>
-              <ul className="space-y-1 text-sm">
-                {expiredResidences.map((item, index) => (
-                  <li key={index} className="flex justify-between">
-                    <span>{item.name}</span>
-                    <span className="text-muted-foreground">{`[${item.date}]`}</span>
-                  </li>
-                ))}
-              </ul>
+              {expiredResidences.length > 0 ? (
+                <ul className="space-y-1 text-sm">
+                  {expiredResidences.map((item, index) => (
+                    <li key={index} className="flex justify-between">
+                      <span>{item.name}</span>
+                      <span className="text-muted-foreground">{`[${item.date}]`}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  {t('dashboard.alerts.no_alerts')}
+                </p>
+              )}
             </div>
             <div>
               <h3 className="mb-2 border-b pb-1 font-semibold">
                 {t('dashboard.alerts.expired_passport')}
               </h3>
-              <ul className="space-y-1 text-sm">
-                {expiredPassports.map((item, index) => (
-                  <li key={index} className="flex justify-between">
-                    <span>{item.name}</span>
-                    <span className="text-muted-foreground">{`[${item.date}]`}</span>
-                  </li>
-                ))}
-              </ul>
+              {expiredPassports.length > 0 ? (
+                <ul className="space-y-1 text-sm">
+                  {expiredPassports.map((item, index) => (
+                    <li key={index} className="flex justify-between">
+                      <span>{item.name}</span>
+                      <span className="text-muted-foreground">{`[${item.date}]`}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  {t('dashboard.alerts.no_alerts')}
+                </p>
+              )}
             </div>
             <div>
               <h3 className="mb-2 border-b pb-1 font-semibold">
                 {t('dashboard.alerts.expired_license')}
               </h3>
-              <ul className="space-y-1 text-sm">
-                {expiredDrivingLicenses.map((item, index) => (
-                  <li key={index} className="flex justify-between">
-                    <span>{item.name}</span>
-                    <span className="text-muted-foreground">{`[${item.date}]`}</span>
-                  </li>
-                ))}
-              </ul>
+              {expiredDrivingLicenses.length > 0 ? (
+                <ul className="space-y-1 text-sm">
+                  {expiredDrivingLicenses.map((item, index) => (
+                    <li key={index} className="flex justify-between">
+                      <span>{item.name}</span>
+                      <span className="text-muted-foreground">{`[${item.date}]`}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  {t('dashboard.alerts.no_alerts')}
+                </p>
+              )}
             </div>
           </CardContent>
         </Card>

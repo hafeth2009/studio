@@ -175,27 +175,11 @@ export const nonConformanceReports: NonConformanceReport[] = [
     { id: 'NCR-015', project: 'Riyadh Metro Line 3', date: '2024-05-22', status: 'Open' },
 ];
 
-export const expiredResidences = [
-    { name: 'مصعب محمد البشير الحسن', date: '1447-04-06' },
-    { name: 'رام ناث ساه هلا وای', date: '1447-04-07' },
-    { name: 'كاري ساه', date: '1447-04-07' },
-    { name: 'ريجهان ماندال', date: '1447-04-07' },
-    { name: 'براديب سايني ماهفير براساد', date: '1447-04-15' },
-    { name: 'شمشاد احمد ارشاد احمد', date: '1447-04-28' },
-    { name: 'انرود كومار راوت', date: '1447-05-04' },
-    { name: 'اجاي كومار راوت', date: '1447-05-04' },
-    { name: 'خالد طنطاوي', date: '1447-05-16' },
-    { name: 'محمد عبدالحميد ابراهيم محمد', date: '1447-05-22' },
-    { name: 'وثيق احمد محمد ارشد', date: '1447-07-13' },
-];
+export const expiredResidences: { name: string; date: string }[] = [];
   
-export const expiredPassports = [
-    { name: 'هشام عبدالقادر الطاهر يس', date: '2026-01-16' },
-];
+export const expiredPassports: { name: string; date: string }[] = [];
   
-export const expiredDrivingLicenses = [
-    // Add data if available
-];
+export const expiredDrivingLicenses: { name: string; date: string }[] = [];
 
 export type EmergencyFailure = {
     id: string;

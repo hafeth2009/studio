@@ -55,7 +55,8 @@
             "title": "Alerts",
             "expired_residence": "Expired Residence",
             "expired_passport": "Expired Passport",
-            "expired_license": "Expired License"
+            "expired_license": "Expired License",
+            "no_alerts": "No alerts."
         },
         "stats": {
             "total_employees": "Total Employees",

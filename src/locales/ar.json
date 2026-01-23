@@ -55,7 +55,8 @@
             "title": "التنبيهات",
             "expired_residence": "اقامة منتهية",
             "expired_passport": "جواز سفر منتهي",
-            "expired_license": "رخصة قيادة منتهية"
+            "expired_license": "رخصة قيادة منتهية",
+            "no_alerts": "لا توجد تنبيهات."
         },
         "stats": {
             "total_employees": "إجمالي الموظفين",

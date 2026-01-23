@@ -1,13 +1,8 @@
 'use client';
 
-import {
-  FilePen,
-  LoaderCircle,
-  PlusCircle,
-  Trash2,
-} from 'lucide-react';
+import { FilePen, LoaderCircle, PlusCircle, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -18,13 +13,25 @@ import {
 } from '@/components/ui/table';
 import { useLocale } from '@/hooks/use-locale';
 import Link from 'next/link';
-import { useFirestore, useCollection, useMemoFirebase, WithId } from '@/firebase';
+import {
+  useFirestore,
+  useCollection,
+  useMemoFirebase,
+  WithId,
+} from '@/firebase';
 import { collection, query, orderBy, doc, deleteDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
+import React from 'react';
+
+export type Employee = {
+  nameAr: string;
+};
 
 export type Team = {
   name: string;
   description?: string;
+  supervisorId?: string;
+  vehiclePlateNumber?: string;
 };
 
 export default function TeamsPage() {
@@ -39,7 +46,20 @@ export default function TeamsPage() {
         : null,
     [firestore]
   );
-  const { data: teams, isLoading } = useCollection<Team>(teamsQuery);
+  const { data: teams, isLoading: isLoadingTeams } = useCollection<Team>(teamsQuery);
+
+  const employeesQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'employees') : null),
+    [firestore]
+  );
+  const { data: employees, isLoading: isLoadingEmployees } = useCollection<Employee>(employeesQuery);
+
+  const employeeMap = React.useMemo(() => {
+    if (!employees) return new Map<string, string>();
+    return new Map(employees.map((e) => [e.id, e.nameAr]));
+  }, [employees]);
+
+  const isLoading = isLoadingTeams || isLoadingEmployees;
 
   const handleDelete = async (teamId: string) => {
     if (!firestore) return;
@@ -75,14 +95,14 @@ export default function TeamsPage() {
         </Button>
       </div>
       <Card>
-        <CardContent className='p-0'>
+        <CardContent className="p-0">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>{t('teams_page.table.name')}</TableHead>
-                <TableHead>
-                  {t('teams_page.table.description')}
-                </TableHead>
+                <TableHead>{t('teams_page.table.supervisor')}</TableHead>
+                <TableHead>{t('teams_page.table.vehicle')}</TableHead>
+                <TableHead>{t('teams_page.table.description')}</TableHead>
                 <TableHead className="w-32 text-center">
                   {t('teams_page.table.actions')}
                 </TableHead>
@@ -92,7 +112,7 @@ export default function TeamsPage() {
               {isLoading ? (
                 <TableRow>
                   <TableCell
-                    colSpan={3}
+                    colSpan={5}
                     className="h-60 text-center text-muted-foreground"
                   >
                     <div className="flex items-center justify-center gap-2">
@@ -104,12 +124,16 @@ export default function TeamsPage() {
               ) : teams && teams.length > 0 ? (
                 teams.map((team) => (
                   <TableRow key={team.id}>
-                    <TableCell className="font-medium">
-                      {team.name}
-                    </TableCell>
+                    <TableCell className="font-medium">{team.name}</TableCell>
                     <TableCell>
-                      {team.description || 'N/A'}
+                      {team.supervisorId
+                        ? employeeMap.get(team.supervisorId) || 'N/A'
+                        : 'N/A'}
                     </TableCell>
+                     <TableCell>
+                      {team.vehiclePlateNumber || 'N/A'}
+                    </TableCell>
+                    <TableCell>{team.description || 'N/A'}</TableCell>
                     <TableCell className="text-right">
                       <div className="flex items-center justify-center gap-2">
                         <Button asChild size="icon" variant="ghost">
@@ -132,7 +156,7 @@ export default function TeamsPage() {
               ) : (
                 <TableRow>
                   <TableCell
-                    colSpan={3}
+                    colSpan={5}
                     className="h-60 text-center text-muted-foreground"
                   >
                     {t('teams_page.no_data')}

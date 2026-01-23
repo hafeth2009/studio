@@ -71,6 +71,10 @@
         "address": {
           "type": "string",
           "description": "The employee's full address."
+        },
+        "identityNumber": {
+          "type": "string",
+          "description": "The employee's national or residence ID number."
         }
       },
       "required": [
@@ -622,10 +626,34 @@
         "description": {
           "type": "string",
           "description": "A brief description of the team."
+        },
+        "supervisorId": {
+          "type": "string",
+          "description": "Reference to Employee (the team supervisor)."
+        },
+        "siteEngineerId": {
+          "type": "string",
+          "description": "Reference to Employee (the site engineer)."
+        },
+        "driverId": {
+          "type": "string",
+          "description": "Reference to Employee (the driver)."
+        },
+        "vehiclePlateNumber": {
+          "type": "string",
+          "description": "The plate number of the vehicle assigned to the team."
+        },
+        "employeeIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of employee IDs who are members of the team."
         }
       },
       "required": [
-        "name"
+        "name",
+        "supervisorId"
       ]
     },
     "JobTitle": {

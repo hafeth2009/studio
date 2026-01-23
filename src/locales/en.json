@@ -706,7 +706,9 @@
         "table": {
             "name": "Name",
             "description": "Description",
-            "actions": "Actions"
+            "actions": "Actions",
+            "supervisor": "Supervisor",
+            "vehicle": "Vehicle"
         },
         "loading": "Loading teams...",
         "no_data": "No teams found.",
@@ -718,6 +720,15 @@
                 "name_placeholder": "Enter team name",
                 "description": "Description (Optional)",
                 "description_placeholder": "Enter a brief description",
+                "supervisor": "Team Supervisor",
+                "supervisor_placeholder": "Select a supervisor",
+                "site_engineer": "Site Engineer",
+                "site_engineer_placeholder": "Select an engineer",
+                "driver": "Vehicle Driver",
+                "driver_placeholder": "Select a driver",
+                "vehicle_plate": "Vehicle Plate Number",
+                "vehicle_plate_placeholder": "Enter plate number",
+                "team_members": "Team Members",
                 "save_button": "Save Team",
                 "cancel_button": "Cancel"
             },

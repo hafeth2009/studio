@@ -706,7 +706,9 @@
         "table": {
             "name": "الاسم",
             "description": "الوصف",
-            "actions": "الإجراءات"
+            "actions": "الإجراءات",
+            "supervisor": "المشرف",
+            "vehicle": "السيارة"
         },
         "loading": "جاري تحميل الفرق...",
         "no_data": "لم يتم العثور على فرق.",
@@ -718,6 +720,15 @@
                 "name_placeholder": "أدخل اسم الفريق",
                 "description": "الوصف (اختياري)",
                 "description_placeholder": "أدخل وصفًا موجزًا",
+                "supervisor": "مشرف الفرقة",
+                "supervisor_placeholder": "اختر مشرفًا",
+                "site_engineer": "مهندس الموقع",
+                "site_engineer_placeholder": "اختر مهندسًا",
+                "driver": "سائق السيارة",
+                "driver_placeholder": "اختر سائقًا",
+                "vehicle_plate": "رقم لوحة السيارة",
+                "vehicle_plate_placeholder": "أدخل رقم اللوحة",
+                "team_members": "أعضاء الفريق",
                 "save_button": "حفظ الفريق",
                 "cancel_button": "إلغاء"
             },

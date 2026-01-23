@@ -51,5 +51,167 @@
         "signup_link": "إنشاء حساب",
         "login_link": "تسجيل الدخول",
         "or_continue_with": "أو المتابعة باستخدام"
+    },
+    "coming_soon": {
+        "title": "قريبا",
+        "description": "هذا القسم قيد الإنشاء وسيكون متاحًا قريبًا."
+    },
+    "projects_page": {
+        "title": "المشاريع",
+        "description": "إدارة مشاريعك وعقودك والموارد المخصصة لها.",
+        "add_project_button": "إضافة مشروع",
+        "table": {
+            "name": "الاسم",
+            "contractor": "المقاول",
+            "status": "الحالة",
+            "end_date": "تاريخ الانتهاء",
+            "actions": "إجراءات",
+            "toggle_menu": "تبديل القائمة",
+            "view_details": "عرض التفاصيل",
+            "edit": "تعديل"
+        },
+        "status": {
+            "ongoing": "جاري",
+            "completed": "مكتمل",
+            "pending": "معلق"
+        }
+    },
+    "inventory_page": {
+        "tabs": {
+            "materials": "المواد",
+            "warehouses": "المستودعات",
+            "movements": "حركات المخزون"
+        },
+        "add_movement_button": "حركة مخزون جديدة",
+        "add_material_button": "إضافة مادة",
+        "materials": {
+            "title": "المواد",
+            "description": "عرض وإدارة جميع المواد في مخزونك.",
+            "table": {
+                "name": "الاسم",
+                "warehouse": "المستودع",
+                "stock": "المخزون الحالي",
+                "min_stock": "أدنى مخزون",
+                "actions": "إجراءات",
+                "toggle_menu": "تبديل القائمة",
+                "edit": "تعديل",
+                "view_movements": "عرض الحركات"
+            }
+        },
+        "warehouses": {
+            "title": "المستودعات",
+            "description": "إدارة جميع مستودعاتك ومواقعها.",
+            "table": {
+                "name": "الاسم",
+                "location": "الموقع",
+                "manager": "المدير",
+                "actions": "إجراءات",
+                "toggle_menu": "تبديل القائمة"
+            }
+        },
+        "movements": {
+            "title": "حركات المخزون",
+            "description": "تتبع جميع حركات المخزون (توريد، صرف، إرجاع)."
+        }
+    },
+    "hse_page": {
+        "tabs": {
+            "accidents": "الحوادث",
+            "near_misses": "الحوادث الوشيكة",
+            "work_permits": "تصاريح العمل"
+        },
+        "add_report_button": "إضافة تقرير",
+        "accidents": {
+            "title": "تقارير الحوادث",
+            "description": "تسجيل وتتبع جميع حوادث مكان العمل.",
+            "table": {
+                "project": "المشروع",
+                "date": "التاريخ",
+                "severity": "الخطورة",
+                "description": "الوصف"
+            }
+        },
+        "near_misses": {
+            "title": "تقارير الحوادث الوشيكة",
+            "description": "تسجيل وتتبع جميع الحوادث الوشيكة.",
+            "table": {
+                "project": "المشروع",
+                "date": "التاريخ",
+                "reported_by": "المبلغ",
+                "description": "الوصف"
+            }
+        },
+        "work_permits": {
+            "title": "تصاريح العمل",
+            "description": "إدارة وتتبع جميع تصاريح العمل.",
+            "table": {
+                "project": "المشروع",
+                "type": "النوع",
+                "expiry_date": "تاريخ الانتهاء",
+                "status": "الحالة"
+            },
+            "status": {
+                "active": "نشط",
+                "expired": "منتهي"
+            }
+        },
+        "severity": {
+            "low": "منخفضة",
+            "medium": "متوسطة",
+            "high": "عالية"
+        }
+    },
+    "quality_page": {
+        "tabs": {
+            "reports": "تقارير التفتيش",
+            "ncr": "تقارير عدم المطابقة"
+        },
+        "add_report_button": "إضافة تقرير",
+        "reports": {
+            "title": "تقارير فحص الجودة",
+            "description": "تسجيل وتتبع جميع عمليات فحص الجودة.",
+            "table": {
+                "project": "المشروع",
+                "date": "التاريخ",
+                "inspector": "المفتش",
+                "status": "الحالة"
+            },
+            "status": {
+                "passed": "ناجح",
+                "failed": "فشل"
+            }
+        },
+        "ncr": {
+            "title": "تقارير عدم المطابقة (NCRs)",
+            "description": "إدارة ومعالجة جميع تقارير عدم المطابقة.",
+            "table": {
+                "id": "المعرف",
+                "project": "المشروع",
+                "date": "التاريخ",
+                "status": "الحالة"
+            },
+            "status": {
+                "open": "مفتوح",
+                "closed": "مغلق"
+            }
+        }
+    },
+    "settings_page": {
+        "profile": {
+            "title": "الملف الشخصي",
+            "description": "عرض معلومات حسابك.",
+            "name": "الاسم",
+            "email": "البريد الإلكتروني"
+        },
+        "preferences": {
+            "title": "التفضيلات",
+            "description": "إدارة لغة وسمة التطبيق.",
+            "language": "اللغة",
+            "theme": "السمة",
+            "light": "فاتح",
+            "dark": "داكن",
+            "system": "النظام",
+            "save_button": "حفظ التغييرات"
+        }
     }
 }

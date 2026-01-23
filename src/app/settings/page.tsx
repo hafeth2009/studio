@@ -1,34 +1,87 @@
+'use client';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter,
 } from '@/components/ui/card';
-import { Settings } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+  } from '@/components/ui/select';
+import { useLocale } from '@/hooks/use-locale';
+import { useTheme } from 'next-themes';
+import { useUser } from '@/firebase';
 
 export default function SettingsPage() {
+  const { t, locale, setLocale } = useLocale();
+  const { theme, setTheme } = useTheme();
+  const { user } = useUser();
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="font-headline">Settings</CardTitle>
-        <CardDescription>
-          Manage system settings, roles, and preferences.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-muted bg-muted/20 p-8 text-center">
-          <div className="rounded-full bg-primary/10 p-3">
-            <Settings className="size-8 text-primary" />
-          </div>
-          <h2 className="text-xl font-semibold">
-            Settings Module Coming Soon
-          </h2>
-          <p className="max-w-md text-muted-foreground">
-            This section will allow administrators to configure roles, manage user permissions, and customize application settings.
-          </p>
-        </div>
-      </CardContent>
-    </Card>
+    <div className="grid gap-6">
+        <Card>
+        <CardHeader>
+            <CardTitle className="font-headline">{t('settings_page.profile.title')}</CardTitle>
+            <CardDescription>{t('settings_page.profile.description')}</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+            <div>
+                <Label>{t('settings_page.profile.name')}</Label>
+                <p className="text-sm text-muted-foreground">{user?.displayName || 'N/A'}</p>
+            </div>
+            <div>
+                <Label>{t('settings_page.profile.email')}</Label>
+                <p className="text-sm text-muted-foreground">{user?.email || 'N/A'}</p>
+            </div>
+        </CardContent>
+        </Card>
+
+        <Card>
+        <CardHeader>
+            <CardTitle className="font-headline">{t('settings_page.preferences.title')}</CardTitle>
+            <CardDescription>
+            {t('settings_page.preferences.description')}
+            </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-6 md:grid-cols-2">
+            <div className="space-y-2">
+                <Label htmlFor="language">{t('settings_page.preferences.language')}</Label>
+                <Select value={locale} onValueChange={(value) => setLocale(value as 'en' | 'ar')}>
+                    <SelectTrigger id="language" className="w-full">
+                        <SelectValue placeholder="Select language" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="en">English</SelectItem>
+                        <SelectItem value="ar">العربية</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
+            <div className="space-y-2">
+                <Label htmlFor="theme">{t('settings_page.preferences.theme')}</Label>
+                <Select value={theme} onValueChange={(value) => value && setTheme(value)}>
+                <SelectTrigger id="theme" className="w-full">
+                    <SelectValue placeholder="Select theme" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="light">{t('settings_page.preferences.light')}</SelectItem>
+                    <SelectItem value="dark">{t('settings_page.preferences.dark')}</SelectItem>
+                    <SelectItem value="system">{t('settings_page.preferences.system')}</SelectItem>
+                </SelectContent>
+                </Select>
+            </div>
+        </CardContent>
+        <CardFooter>
+            <Button>{t('settings_page.preferences.save_button')}</Button>
+        </CardFooter>
+        </Card>
+    </div>
   );
 }

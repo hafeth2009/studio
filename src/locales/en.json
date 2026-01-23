@@ -51,5 +51,167 @@
         "signup_link": "Sign up",
         "login_link": "Login",
         "or_continue_with": "Or continue with"
+    },
+    "coming_soon": {
+        "title": "Coming Soon",
+        "description": "This section is under construction and will be available soon."
+    },
+    "projects_page": {
+        "title": "Projects",
+        "description": "Manage your projects, contracts, and assigned resources.",
+        "add_project_button": "Add Project",
+        "table": {
+            "name": "Name",
+            "contractor": "Contractor",
+            "status": "Status",
+            "end_date": "End Date",
+            "actions": "Actions",
+            "toggle_menu": "Toggle menu",
+            "view_details": "View Details",
+            "edit": "Edit"
+        },
+        "status": {
+            "ongoing": "Ongoing",
+            "completed": "Completed",
+            "pending": "Pending"
+        }
+    },
+    "inventory_page": {
+        "tabs": {
+            "materials": "Materials",
+            "warehouses": "Warehouses",
+            "movements": "Stock Movements"
+        },
+        "add_movement_button": "New Movement",
+        "add_material_button": "Add Material",
+        "materials": {
+            "title": "Materials",
+            "description": "View and manage all materials in your inventory.",
+            "table": {
+                "name": "Name",
+                "warehouse": "Warehouse",
+                "stock": "Current Stock",
+                "min_stock": "Min. Stock",
+                "actions": "Actions",
+                "toggle_menu": "Toggle menu",
+                "edit": "Edit",
+                "view_movements": "View Movements"
+            }
+        },
+        "warehouses": {
+            "title": "Warehouses",
+            "description": "Manage all your warehouses and their locations.",
+            "table": {
+                "name": "Name",
+                "location": "Location",
+                "manager": "Manager",
+                "actions": "Actions",
+                "toggle_menu": "Toggle menu"
+            }
+        },
+        "movements": {
+            "title": "Stock Movements",
+            "description": "Track all inventory transactions (supply, issue, return)."
+        }
+    },
+    "hse_page": {
+        "tabs": {
+            "accidents": "Accidents",
+            "near_misses": "Near Misses",
+            "work_permits": "Work Permits"
+        },
+        "add_report_button": "Add Report",
+        "accidents": {
+            "title": "Accident Reports",
+            "description": "Log and track all workplace accidents.",
+            "table": {
+                "project": "Project",
+                "date": "Date",
+                "severity": "Severity",
+                "description": "Description"
+            }
+        },
+        "near_misses": {
+            "title": "Near Miss Reports",
+            "description": "Log and track all near miss incidents.",
+            "table": {
+                "project": "Project",
+                "date": "Date",
+                "reported_by": "Reported By",
+                "description": "Description"
+            }
+        },
+        "work_permits": {
+            "title": "Work Permits",
+            "description": "Manage and track all work permits.",
+            "table": {
+                "project": "Project",
+                "type": "Type",
+                "expiry_date": "Expiry Date",
+                "status": "Status"
+            },
+            "status": {
+                "active": "Active",
+                "expired": "Expired"
+            }
+        },
+        "severity": {
+            "low": "Low",
+            "medium": "Medium",
+            "high": "High"
+        }
+    },
+    "quality_page": {
+        "tabs": {
+            "reports": "Inspection Reports",
+            "ncr": "NCRs"
+        },
+        "add_report_button": "Add Report",
+        "reports": {
+            "title": "Quality Inspection Reports",
+            "description": "Log and track all quality inspections.",
+            "table": {
+                "project": "Project",
+                "date": "Date",
+                "inspector": "Inspector",
+                "status": "Status"
+            },
+            "status": {
+                "passed": "Passed",
+                "failed": "Failed"
+            }
+        },
+        "ncr": {
+            "title": "Non-Conformance Reports (NCRs)",
+            "description": "Manage and address all non-conformance reports.",
+            "table": {
+                "id": "ID",
+                "project": "Project",
+                "date": "Date",
+                "status": "Status"
+            },
+            "status": {
+                "open": "Open",
+                "closed": "Closed"
+            }
+        }
+    },
+    "settings_page": {
+        "profile": {
+            "title": "Profile",
+            "description": "View your account information.",
+            "name": "Name",
+            "email": "Email"
+        },
+        "preferences": {
+            "title": "Preferences",
+            "description": "Manage your application language and theme.",
+            "language": "Language",
+            "theme": "Theme",
+            "light": "Light",
+            "dark": "Dark",
+            "system": "System",
+            "save_button": "Save Changes"
+        }
     }
 }

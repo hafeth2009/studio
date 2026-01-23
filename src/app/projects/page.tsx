@@ -1,3 +1,5 @@
+'use client';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -5,30 +7,102 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { FolderKanban } from 'lucide-react';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { projects } from '@/lib/data';
+import { Badge } from '@/components/ui/badge';
+import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { useLocale } from '@/hooks/use-locale';
 
 export default function ProjectsPage() {
+  const { t } = useLocale();
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline">Projects</CardTitle>
-        <CardDescription>
-          Manage projects, contracts, and assigned resources.
-        </CardDescription>
+        <div className="flex items-center justify-between">
+          <div>
+            <CardTitle className="font-headline">{t('projects_page.title')}</CardTitle>
+            <CardDescription>
+              {t('projects_page.description')}
+            </CardDescription>
+          </div>
+          <Button size="sm">
+            <PlusCircle className="mr-2 h-4 w-4" />
+            {t('projects_page.add_project_button')}
+          </Button>
+        </div>
       </CardHeader>
       <CardContent>
-        <div className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-muted bg-muted/20 p-8 text-center">
-          <div className="rounded-full bg-primary/10 p-3">
-            <FolderKanban className="size-8 text-primary" />
-          </div>
-          <h2 className="text-xl font-semibold">
-            Project Management Coming Soon
-          </h2>
-          <p className="max-w-md text-muted-foreground">
-            This section will allow you to define projects, link contractors, and
-            track the allocation of employees and materials.
-          </p>
-        </div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('projects_page.table.name')}</TableHead>
+              <TableHead className="hidden md:table-cell">{t('projects_page.table.contractor')}</TableHead>
+              <TableHead>{t('projects_page.table.status')}</TableHead>
+              <TableHead className="hidden md:table-cell">
+                {t('projects_page.table.end_date')}
+              </TableHead>
+              <TableHead>
+                <span className="sr-only">{t('projects_page.table.actions')}</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {projects.map((project) => (
+              <TableRow key={project.id}>
+                <TableCell className="font-medium">{project.name}</TableCell>
+                <TableCell className="hidden md:table-cell">
+                  {project.contractor}
+                </TableCell>
+                <TableCell>
+                  <Badge
+                    variant={
+                      project.status === 'Ongoing' ? 'default' : project.status === 'Completed' ? 'secondary' : 'outline'
+                    }
+                    className={
+                      project.status === 'Ongoing'
+                        ? 'bg-blue-100 text-blue-800'
+                        : project.status === 'Completed' ? 'bg-green-100 text-green-800' : ''
+                    }
+                  >
+                    {t(`projects_page.status.${project.status.toLowerCase()}`)}
+                  </Badge>
+                </TableCell>
+                <TableCell className="hidden md:table-cell">
+                  {project.endDate}
+                </TableCell>
+                <TableCell>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button aria-haspopup="true" size="icon" variant="ghost">
+                        <MoreHorizontal className="h-4 w-4" />
+                        <span className="sr-only">{t('projects_page.table.toggle_menu')}</span>
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuLabel>{t('projects_page.table.actions')}</DropdownMenuLabel>
+                      <DropdownMenuItem>{t('projects_page.table.view_details')}</DropdownMenuItem>
+                      <DropdownMenuItem>{t('projects_page.table.edit')}</DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       </CardContent>
     </Card>
   );

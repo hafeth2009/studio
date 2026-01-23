@@ -692,5 +692,51 @@
             "title": "حسب البرنامج",
             "daily_program": "البرنامج اليومي"
         }
+    },
+    "teams_page": {
+        "title": "الفرق",
+        "add_team_button": "إضافة فريق",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذا الفريق؟",
+        "delete_toast": {
+            "success_title": "تم حذف الفريق",
+            "success_description": "تم حذف الفريق بنجاح.",
+            "error_title": "خطأ في الحذف",
+            "error_description": "حدثت مشكلة أثناء حذف الفريق."
+        },
+        "table": {
+            "name": "الاسم",
+            "description": "الوصف",
+            "actions": "الإجراءات"
+        },
+        "loading": "جاري تحميل الفرق...",
+        "no_data": "لم يتم العثور على فرق.",
+        "add_page": {
+            "title": "إضافة فريق جديد",
+            "breadcrumb": "إضافة فريق",
+            "form": {
+                "name": "اسم الفريق",
+                "name_placeholder": "أدخل اسم الفريق",
+                "description": "الوصف (اختياري)",
+                "description_placeholder": "أدخل وصفًا موجزًا",
+                "save_button": "حفظ الفريق",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة الفريق",
+                "success_description": "تمت إضافة الفريق الجديد بنجاح."
+            }
+        },
+        "edit_page": {
+            "title": "تعديل الفريق",
+            "breadcrumb": "تعديل",
+            "form": {
+                "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث الفريق",
+                "success_description": "تم تحديث الفريق بنجاح."
+            },
+            "loading": "جاري تحميل بيانات الفريق..."
+        }
     }
 }

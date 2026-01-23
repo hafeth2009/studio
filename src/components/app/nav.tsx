@@ -44,7 +44,7 @@ const navItems = [
       { href: '/employees', labelKey: 'employees' },
       { href: '/attendance', labelKey: 'attendance_absence' },
       { href: '#', labelKey: 'company_departments' },
-      { href: '#', labelKey: 'teams' },
+      { href: '/teams', labelKey: 'teams' },
       { href: '#', labelKey: 'job_titles' },
     ],
   },

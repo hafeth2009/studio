@@ -286,6 +286,20 @@ service cloud.firestore {
       allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
     }
 
+    /**
+     * @description Stores team data.
+     * @path /teams/{teamId}
+     * @allow (get, list) Any user can read team data.
+     * @allow (create, update, delete) Any authenticated user can manage teams. Admins also have full access.
+     * @deny (create) An anonymous user attempts to create a new team.
+     * @principle Allows public read for general access but requires authentication for any modification.
+     */
+    match /teams/{teamId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
     // -------------------------------------------------------------------------
     // User-Specific and Admin Collections
     // -------------------------------------------------------------------------

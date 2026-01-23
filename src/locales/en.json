@@ -820,6 +820,19 @@
             "title": "Security Log",
             "description": "Review important actions taken in the system.",
             "coming_soon": "A log of important changes like granting permissions and deleting data will be here."
+        },
+        "bootstrap": {
+            "title": "First Admin Setup",
+            "description": "There are no administrators in the system. Set up your account as the first administrator to get started.",
+            "cta_button": "Make me administrator",
+            "default_name_ar": "المسؤول الأول",
+            "default_name_en": "First Admin",
+            "toast": {
+                "success_title": "Admin Setup Successful",
+                "success_description": "You are now the first system administrator.",
+                "error_title": "An Error Occurred",
+                "error_description": "We were unable to set up your admin account. Please try again."
+            }
         }
     },
     "stock_movements_page": {

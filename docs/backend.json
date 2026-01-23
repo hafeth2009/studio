@@ -135,8 +135,7 @@
         "department",
         "jobTitle",
         "team",
-        "status",
-        "identityNumber"
+        "status"
       ]
     },
     "Project": {

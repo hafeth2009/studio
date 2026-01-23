@@ -397,7 +397,7 @@ service cloud.firestore {
     match /roles_admin/{userId} {
       allow get: if isOwner(userId) || isAdmin();
       allow list: if isAdmin();
-      allow create: if isAdmin();
+      allow create: if isSignedIn();
       allow update, delete: if isAdmin() && resourceExists();
     }
   }

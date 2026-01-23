@@ -29,6 +29,7 @@ import { useAdmin } from '@/hooks/use-admin';
 import { CompanyProfileDialog, type CompanyProfile } from '@/components/app/dashboard/company-profile-dialog';
 import { useDoc, useFirestore, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
+import { TutorialVideoPlayer } from '@/components/app/dashboard/tutorial-video-player';
 
 export default function DashboardPage() {
   const { t } = useLocale();
@@ -232,6 +233,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
+      <TutorialVideoPlayer />
     </div>
   );
 }

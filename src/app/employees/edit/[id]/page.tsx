@@ -220,10 +220,10 @@ export default function EditEmployeePage() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>{t('employees_page.add_page.form.branch')}</FormLabel>
-                          <Select onValueChange={field.onChange} value={field.value} dir={dir}>
+                          <Select onValueChange={field.onChange} value={field.value || ''} dir={dir}>
                             <FormControl>
                               <SelectTrigger>
-                                <SelectValue />
+                                <SelectValue placeholder={t('employees_page.add_page.form.branch_placeholder')} />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
@@ -241,10 +241,10 @@ export default function EditEmployeePage() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>{t('employees_page.add_page.form.department')}</FormLabel>
-                           <Select onValueChange={field.onChange} value={field.value} dir={dir}>
+                           <Select onValueChange={field.onChange} value={field.value || ''} dir={dir}>
                             <FormControl>
                               <SelectTrigger>
-                                <SelectValue />
+                                <SelectValue placeholder={t('employees_page.add_page.form.department_placeholder')} />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
@@ -264,10 +264,10 @@ export default function EditEmployeePage() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>{t('employees_page.add_page.form.job_title')}</FormLabel>
-                           <Select onValueChange={field.onChange} value={field.value} dir={dir}>
+                           <Select onValueChange={field.onChange} value={field.value || ''} dir={dir}>
                             <FormControl>
                               <SelectTrigger>
-                                <SelectValue />
+                                <SelectValue placeholder={t('employees_page.add_page.form.job_title_placeholder')} />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
@@ -288,10 +288,10 @@ export default function EditEmployeePage() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>{t('employees_page.add_page.form.team')}</FormLabel>
-                          <Select onValueChange={field.onChange} value={field.value} dir={dir}>
+                          <Select onValueChange={field.onChange} value={field.value || ''} dir={dir}>
                             <FormControl>
                               <SelectTrigger>
-                                <SelectValue />
+                                <SelectValue placeholder={t('employees_page.add_page.form.team_placeholder')} />
                               </SelectTrigger>
                             </FormControl>
                              <SelectContent>
@@ -398,13 +398,14 @@ export default function EditEmployeePage() {
                         render={({ field }) => (
                             <FormItem>
                             <FormLabel>{t('employees_page.add_page.contact.city')}</FormLabel>
-                            <Select onValueChange={field.onChange} value={field.value} dir={dir}>
+                            <Select onValueChange={field.onChange} value={field.value || ''} dir={dir}>
                                 <FormControl>
                                 <SelectTrigger>
-                                    <SelectValue/>
+                                    <SelectValue placeholder={t('employees_page.add_page.contact.city_placeholder')} />
                                 </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
+                                <SelectItem value="">{t('employees_page.add_page.contact.city_placeholder')}</SelectItem>
                                 <SelectItem value="riyadh">Riyadh</SelectItem>
                                 <SelectItem value="jeddah">Jeddah</SelectItem>
                                 </SelectContent>
@@ -468,5 +469,3 @@ export default function EditEmployeePage() {
     </div>
   );
 }
-
-    

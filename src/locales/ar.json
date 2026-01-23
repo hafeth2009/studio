@@ -100,6 +100,10 @@
                 "success_title": "تم تحديث الملف الشخصي",
                 "success_description": "تم تحديث ملف شركتك بنجاح."
             }
+        },
+        "tutorial": {
+            "title": "فيديو تعليمي للتطبيق",
+            "minimize": "تصغير"
         }
     },
     "auth": {

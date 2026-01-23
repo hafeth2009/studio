@@ -171,6 +171,7 @@ export default function AddTeamPage() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
+                          <SelectItem value="">{t('teams_page.add_page.form.site_engineer_placeholder')}</SelectItem>
                           {employees?.map((emp) => (
                             <SelectItem key={emp.id} value={emp.id}>{emp.nameAr}</SelectItem>
                           ))}
@@ -193,6 +194,7 @@ export default function AddTeamPage() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
+                          <SelectItem value="">{t('teams_page.add_page.form.driver_placeholder')}</SelectItem>
                           {employees?.map((emp) => (
                             <SelectItem key={emp.id} value={emp.id}>{emp.nameAr}</SelectItem>
                           ))}

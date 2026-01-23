@@ -29,7 +29,14 @@
         "admin": "Admin",
         "stock_movements": "Item Movements",
         "return_to_warehouse": "Return to Warehouse",
-        "issue_item": "Issue Item"
+        "issue_item": "Issue Item",
+        "company_returns": "Company Returns",
+        "material_transfer": "Material Transfer",
+        "scrap": "Scrap",
+        "measurements_not_received": "Measurements Not Received",
+        "warehouse_balance": "Warehouse Balance",
+        "stocktaking": "Stocktaking",
+        "items": "Items"
     },
     "header": {
         "search_placeholder": "Search...",

@@ -29,7 +29,14 @@
         "admin": "الإدارة",
         "stock_movements": "حركة الاصناف",
         "return_to_warehouse": "إعادة للمستودع",
-        "issue_item": "اخراج صنف"
+        "issue_item": "اخراج صنف",
+        "company_returns": "ارجاعات الشركة",
+        "material_transfer": "مناقلة مواد",
+        "scrap": "سكراب",
+        "measurements_not_received": "مقايسات لم تستلم",
+        "warehouse_balance": "رصيد المستودع",
+        "stocktaking": "الجرد",
+        "items": "الاصناف"
     },
     "header": {
         "search_placeholder": "بحث...",

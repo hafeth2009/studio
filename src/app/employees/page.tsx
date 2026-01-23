@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  Eye,
   FilePen,
   LoaderCircle,
   PlusCircle,
@@ -38,6 +39,7 @@ import { useFirestore, useCollection, useMemoFirebase, WithId, deleteDocumentNon
 import { collection, query, orderBy, doc } from 'firebase/firestore';
 import type { Employee } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
+import { EmployeeDetailsDialog } from '@/app/employees/components/employee-details-dialog';
 
 export default function EmployeesPage() {
   const { t } = useLocale();
@@ -238,6 +240,11 @@ export default function EmployeesPage() {
                     <TableCell>{employee.phone || 'N/A'}</TableCell>
                     <TableCell className="text-right">
                       <div className="flex items-center justify-end gap-2">
+                        <EmployeeDetailsDialog employee={employee}>
+                           <Button size="icon" variant="ghost">
+                                <Eye className="h-4 w-4" />
+                           </Button>
+                        </EmployeeDetailsDialog>
                         <Button asChild size="icon" variant="ghost">
                           <Link href={`/employees/edit/${employee.id}`}>
                             <FilePen className="h-4 w-4" />
@@ -275,5 +282,3 @@ export default function EmployeesPage() {
     </div>
   );
 }
-
-    

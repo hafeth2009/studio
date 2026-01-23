@@ -2,17 +2,14 @@
 
 import {
   FilePen,
+  LoaderCircle,
   PlusCircle,
   Printer,
   Search,
   Trash2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -21,8 +18,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { employees } from '@/lib/data';
-import { EmployeeDetailsDialog } from './components/employee-details-dialog';
 import { useLocale } from '@/hooks/use-locale';
 import {
   DropdownMenu,
@@ -39,9 +34,45 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import Link from 'next/link';
+import { useFirestore, useCollection, useMemoFirebase, WithId } from '@/firebase';
+import { collection, query, orderBy, doc, deleteDoc } from 'firebase/firestore';
+import type { Employee } from '@/lib/data';
+import { useToast } from '@/hooks/use-toast';
 
 export default function EmployeesPage() {
   const { t } = useLocale();
+  const { toast } = useToast();
+  const firestore = useFirestore();
+
+  const employeesQuery = useMemoFirebase(
+    () =>
+      firestore
+        ? query(collection(firestore, 'employees'), orderBy('nameEn', 'asc'))
+        : null,
+    [firestore]
+  );
+  const { data: employees, isLoading } = useCollection<Employee>(employeesQuery);
+
+  const handleDelete = async (employeeId: string) => {
+    if (!firestore) return;
+    if (window.confirm(t('employees_page.delete_confirm'))) {
+      try {
+        await deleteDoc(doc(firestore, 'employees', employeeId));
+        toast({
+          title: t('employees_page.delete_toast.success_title'),
+          description: t('employees_page.delete_toast.success_description'),
+        });
+      } catch (error) {
+        console.error('Error deleting employee: ', error);
+        toast({
+          variant: 'destructive',
+          title: t('employees_page.delete_toast.error_title'),
+          description: t('employees_page.delete_toast.error_description'),
+        });
+      }
+    }
+  };
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
@@ -63,8 +94,8 @@ export default function EmployeesPage() {
           </DropdownMenu>
           <Button asChild>
             <Link href="/employees/add">
-                <PlusCircle className="me-2 h-4 w-4" />
-                {t('employees_page.add_employee_button')}
+              <PlusCircle className="me-2 h-4 w-4" />
+              {t('employees_page.add_employee_button')}
             </Link>
           </Button>
         </div>
@@ -181,39 +212,67 @@ export default function EmployeesPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {employees.map((employee) => (
-                <TableRow key={employee.id}>
-                  <TableCell className="font-medium">
-                    <div className="flex flex-col">
-                      <span>{employee.nameAr}</span>
-                      <span className="text-sm text-muted-foreground">
-                        {employee.nameEn}
-                      </span>
+              {isLoading ? (
+                <TableRow>
+                  <TableCell
+                    colSpan={6}
+                    className="h-60 text-center text-muted-foreground"
+                  >
+                    <div className="flex items-center justify-center gap-2">
+                      <LoaderCircle className="h-5 w-5 animate-spin" />
+                      <span>{t('projects_page.loading')}</span>
                     </div>
                   </TableCell>
-                  <TableCell>
-                    {employee.department} / {employee.jobTitle}
-                  </TableCell>
-                  <TableCell>{employee.nationality}</TableCell>
-                  <TableCell>{employee.email || 'N/A'}</TableCell>
-                  <TableCell>{employee.phone || 'N/A'}</TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-2">
+                </TableRow>
+              ) : employees && employees.length > 0 ? (
+                employees.map((employee) => (
+                  <TableRow key={employee.id}>
+                    <TableCell className="font-medium">
+                      <div className="flex flex-col">
+                        <span>{employee.nameAr}</span>
+                        <span className="text-sm text-muted-foreground">
+                          {employee.nameEn}
+                        </span>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      {employee.department} / {employee.jobTitle}
+                    </TableCell>
+                    <TableCell>{employee.nationality}</TableCell>
+                    <TableCell>{employee.email || 'N/A'}</TableCell>
+                    <TableCell>{employee.phone || 'N/A'}</TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex items-center justify-end gap-2">
                         <Button asChild size="icon" variant="ghost">
-                           <Link href={`/employees/edit`}>
-                                <FilePen className="h-4 w-4" />
-                           </Link>
+                          <Link href={`/employees/edit/${employee.id}`}>
+                            <FilePen className="h-4 w-4" />
+                          </Link>
                         </Button>
-                        <Button size="icon" variant="ghost" className="text-destructive hover:text-destructive">
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          className="text-destructive hover:text-destructive"
+                          onClick={() => handleDelete(employee.id)}
+                        >
                           <Trash2 className="h-4 w-4" />
                         </Button>
                         <Button size="icon" variant="ghost">
                           <Printer className="h-4 w-4" />
                         </Button>
-                    </div>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell
+                    colSpan={6}
+                    className="h-60 text-center text-muted-foreground"
+                  >
+                    {t('projects_page.no_data')}
                   </TableCell>
                 </TableRow>
-              ))}
+              )}
             </TableBody>
           </Table>
         </CardContent>
@@ -221,3 +280,5 @@ export default function EmployeesPage() {
     </div>
   );
 }
+
+    

@@ -1,0 +1,476 @@
+'use client';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { useFirestore, useDoc, useMemoFirebase, WithId } from '@/firebase';
+import { doc, setDoc } from 'firebase/firestore';
+import { useParams, useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
+import { useEffect } from 'react';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useLocale } from '@/hooks/use-locale';
+import {
+  Briefcase,
+  Car,
+  CircleDollarSign,
+  Contact,
+  Fingerprint,
+  Home,
+  Image as ImageIcon,
+  Landmark,
+  LoaderCircle,
+  Shield,
+  User,
+  FilePen,
+} from 'lucide-react';
+import Link from 'next/link';
+import type { Employee } from '@/lib/data';
+
+const employeeFormSchema = z.object({
+  nameAr: z.string().min(1, { message: 'الاسم بالعربي مطلوب' }),
+  nameEn: z.string().min(1, { message: 'Name in English is required' }),
+  branch: z.string().min(1, { message: 'الفرع مطلوب' }),
+  department: z.string().min(1, { message: 'القسم مطلوب' }),
+  jobTitle: z.string().min(1, { message: 'المسمى الوظيفي مطلوب' }),
+  team: z.string().min(1, { message: 'الفريق مطلوب' }),
+  // Contact Tab
+  mobile: z.string().optional(),
+  phone: z.string().optional(),
+  email: z.string().email({ message: 'Invalid email address' }).optional().or(z.literal('')),
+  city: z.string().optional(),
+  neighborhood: z.string().optional(),
+  street: z.string().optional(),
+  address: z.string().optional(),
+});
+
+type EmployeeFormData = z.infer<typeof employeeFormSchema>;
+
+export default function EditEmployeePage() {
+  const { t, dir } = useLocale();
+  const firestore = useFirestore();
+  const router = useRouter();
+  const params = useParams();
+  const { toast } = useToast();
+  const employeeId = params.id as string;
+
+  const employeeDocRef = useMemoFirebase(
+    () => (firestore && employeeId ? doc(firestore, 'employees', employeeId) : null),
+    [firestore, employeeId]
+  );
+  const { data: employee, isLoading } = useDoc<Employee>(employeeDocRef);
+
+  const form = useForm<EmployeeFormData>({
+    resolver: zodResolver(employeeFormSchema),
+    defaultValues: {
+      nameAr: '',
+      nameEn: '',
+      branch: '',
+      department: '',
+      jobTitle: '',
+      team: '',
+      mobile: '',
+      phone: '',
+      email: '',
+      city: '',
+      neighborhood: '',
+      street: '',
+      address: '',
+    }
+  });
+
+  useEffect(() => {
+    if (employee) {
+      form.reset(employee);
+    }
+  }, [employee, form]);
+
+  const onSubmit = async (values: EmployeeFormData) => {
+    if (!employeeDocRef) return;
+    try {
+      await setDoc(employeeDocRef, values, { merge: true });
+      toast({
+        title: t('employees_page.edit_page.toast.success_title'),
+        description: t('employees_page.edit_page.toast.success_description'),
+      });
+      router.push('/employees');
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: error.message,
+      });
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex h-64 items-center justify-center">
+        <LoaderCircle className="animate-spin" />
+        <span className="ms-2">{t('employees_page.edit_page.loading')}</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      <header>
+        <h1 className="font-headline text-2xl font-semibold text-primary">
+          {t('employees_page.edit_page.title')}
+        </h1>
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href="/" className="flex items-center gap-2">
+                  <Home className="size-4" />
+                  {t('nav.main_screen')}
+                </Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href="/employees">{t('nav.employees')}</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href={`/employees/edit/${employeeId}`}>
+                  {employee?.nameAr || '...'}
+                </Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>
+                {t('employees_page.edit_page.breadcrumb')}
+              </BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </header>
+       <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <Card>
+            <CardContent className="p-6">
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+                <div className="order-2 flex flex-col items-center gap-6 md:order-1">
+                  <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
+                    <ImageIcon className="size-16 text-muted-foreground" />
+                  </div>
+                  <Button type="button">
+                    {t('employees_page.add_page.form.choose_photo')}
+                  </Button>
+                </div>
+                <div className="grid grid-cols-1 gap-6 md:col-span-2 md:order-2">
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <FormField
+                      control={form.control}
+                      name="nameAr"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t('employees_page.add_page.form.name_ar')}</FormLabel>
+                          <FormControl>
+                            <Input {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="nameEn"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t('employees_page.add_page.form.name_en')}</FormLabel>
+                          <FormControl>
+                            <Input {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="branch"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t('employees_page.add_page.form.branch')}</FormLabel>
+                          <Select onValueChange={field.onChange} value={field.value} dir={dir}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              <SelectItem value="main">{t('employees_page.add_page.form.main_branch')}</SelectItem>
+                               <SelectItem value="شقراء">شقراء</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                     <FormField
+                      control={form.control}
+                      name="department"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t('employees_page.add_page.form.department')}</FormLabel>
+                           <Select onValueChange={field.onChange} value={field.value} dir={dir}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                <SelectItem value="hr">HR</SelectItem>
+                                <SelectItem value="it">IT</SelectItem>
+                                <SelectItem value="اداري">اداري</SelectItem>
+                                <SelectItem value="ارضي">ارضي</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="jobTitle"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t('employees_page.add_page.form.job_title')}</FormLabel>
+                           <Select onValueChange={field.onChange} value={field.value} dir={dir}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                 <SelectItem value="Manager">Manager</SelectItem>
+                                 <SelectItem value="Developer">Developer</SelectItem>
+                                 <SelectItem value="مدير القسم">مدير القسم</SelectItem>
+                                 <SelectItem value="سكرتير">سكرتير</SelectItem>
+                                 <SelectItem value="عامل">عامل</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="team"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t('employees_page.add_page.form.team')}</FormLabel>
+                          <Select onValueChange={field.onChange} value={field.value} dir={dir}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                            </FormControl>
+                             <SelectContent>
+                                 <SelectItem value="Team A">Team A</SelectItem>
+                                 <SelectItem value="Team B">Team B</SelectItem>
+                                 <SelectItem value="اداري">اداري</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Tabs defaultValue="contact" dir={dir}>
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9">
+              <TabsTrigger value="contact">
+                <Contact className="me-2" />
+                {t('employees_page.add_page.tabs.contact')}
+              </TabsTrigger>
+              <TabsTrigger value="residence">
+                <Fingerprint className="me-2" />
+                {t('employees_page.add_page.tabs.residence_id')}
+              </TabsTrigger>
+              <TabsTrigger value="passport">
+                <Landmark className="me-2" />
+                {t('employees_page.add_page.tabs.passport')}
+              </TabsTrigger>
+              <TabsTrigger value="insurance">
+                <FilePen className="me-2" />
+                {t('employees_page.add_page.tabs.insurance')}
+              </TabsTrigger>
+              <TabsTrigger value="security">
+                <Shield className="me-2" />
+                {t('employees_page.add_page.tabs.security_card')}
+              </TabsTrigger>
+              <TabsTrigger value="license">
+                <Car className="me-2" />
+                {t('employees_page.add_page.tabs.license')}
+              </TabsTrigger>
+              <TabsTrigger value="personal">
+                <User className="me-2" />
+                {t('employees_page.add_page.tabs.personal_info')}
+              </TabsTrigger>
+              <TabsTrigger value="financial">
+                <CircleDollarSign className="me-2" />
+                {t('employees_page.add_page.tabs.financial_info')}
+              </TabsTrigger>
+              <TabsTrigger value="job">
+                <Briefcase className="me-2" />
+                {t('employees_page.add_page.tabs.job_data')}
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="contact">
+              <Card>
+                <CardContent className="p-6">
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+                    <FormField
+                        control={form.control}
+                        name="mobile"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>{t('employees_page.add_page.contact.mobile')}</FormLabel>
+                            <FormControl>
+                                <Input {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    <FormField
+                        control={form.control}
+                        name="phone"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>{t('employees_page.add_page.contact.phone')}</FormLabel>
+                            <FormControl>
+                                <Input {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>{t('employees_page.add_page.contact.email')}</FormLabel>
+                            <FormControl>
+                                <Input type="email" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                     <FormField
+                        control={form.control}
+                        name="city"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>{t('employees_page.add_page.contact.city')}</FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value} dir={dir}>
+                                <FormControl>
+                                <SelectTrigger>
+                                    <SelectValue/>
+                                </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                <SelectItem value="riyadh">Riyadh</SelectItem>
+                                <SelectItem value="jeddah">Jeddah</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    <FormField
+                        control={form.control}
+                        name="neighborhood"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>{t('employees_page.add_page.contact.neighborhood')}</FormLabel>
+                            <FormControl>
+                                <Input {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    <FormField
+                        control={form.control}
+                        name="street"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>{t('employees_page.add_page.contact.street')}</FormLabel>
+                            <FormControl>
+                                <Input {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    <FormField
+                        control={form.control}
+                        name="address"
+                        render={({ field }) => (
+                            <FormItem className="sm:col-span-2 md:col-span-1">
+                            <FormLabel>{t('employees_page.add_page.contact.address')}</FormLabel>
+                            <FormControl>
+                                <Input {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+          <div className="flex justify-start">
+            <Button type="submit" disabled={form.formState.isSubmitting}>
+              {form.formState.isSubmitting && <LoaderCircle className="me-2 size-4 animate-spin" />}
+              {t('employees_page.edit_page.form.save_button')}
+            </Button>
+          </div>
+        </form>
+      </Form>
+    </div>
+  );
+}
+
+    

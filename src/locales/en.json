@@ -102,6 +102,13 @@
         "description": "Manage your company's employees.",
         "add_employee_button": "Add Employee",
         "print_button": "Print",
+        "delete_confirm": "Are you sure you want to delete this employee?",
+        "delete_toast": {
+            "success_title": "Employee Deleted",
+            "success_description": "The employee has been successfully deleted.",
+            "error_title": "Error Deleting",
+            "error_description": "There was a problem deleting the employee."
+        },
         "filters": {
             "search": "Search...",
             "status": "Status",
@@ -169,6 +176,10 @@
                 "street_placeholder": "Street",
                 "address": "Address",
                 "address_placeholder": "Address"
+            },
+            "toast": {
+                "success_title": "Employee Added",
+                "success_description": "The new employee has been added successfully."
             }
         },
         "edit_page": {
@@ -176,7 +187,12 @@
             "breadcrumb": "Edit Employee",
             "form": {
                 "save_button": "Save Changes"
-            }
+            },
+             "toast": {
+                "success_title": "Employee Updated",
+                "success_description": "The employee has been updated successfully."
+            },
+            "loading": "Loading employee data..."
         }
     },
     "attendance_page": {
@@ -630,3 +646,5 @@
         }
     }
 }
+
+    

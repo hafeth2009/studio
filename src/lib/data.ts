@@ -1,13 +1,21 @@
 export type Employee = {
-  id: string;
+  id: string; // The firebase doc id
   nameAr: string;
   nameEn: string;
+  branch?: string;
   department: string;
   jobTitle: string;
+  team?: string;
   nationality: string;
   email?: string;
   phone?: string;
   status: 'Active' | 'Inactive';
+  photoUrl?: string;
+  mobile?: string;
+  city?: string;
+  neighborhood?: string;
+  street?: string;
+  address?: string;
 };
 
 export const employees: Employee[] = [
@@ -271,3 +279,5 @@ export const attendanceRecords: AttendanceRecord[] = [
   { id: 'ATT004', employeeId: 'EMP004', employeeNameAr: 'توقير احمد ميرزا', employeeNameEn: 'Touqeer Ahmed Mirza', date: '2024-07-29', checkIn: '07:55 AM', checkOut: '04:50 PM', status: 'Present' },
   { id: 'ATT005', employeeId: 'EMP005', employeeNameAr: 'محمد اخلاق داد', employeeNameEn: 'Muhammad Akhlaq Khaliq Dad', date: '2024-07-29', checkIn: null, checkOut: null, status: 'On Leave', notes: 'Annual Leave' },
 ];
+
+    

@@ -102,6 +102,13 @@
         "description": "إدارة موظفي شركتك.",
         "add_employee_button": "اضف موظف",
         "print_button": "طباعة",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذا الموظف؟",
+        "delete_toast": {
+            "success_title": "تم حذف الموظف",
+            "success_description": "تم حذف الموظف بنجاح.",
+            "error_title": "خطأ في الحذف",
+            "error_description": "حدثت مشكلة أثناء حذف الموظف."
+        },
         "filters": {
             "search": "بحث...",
             "status": "الحالة",
@@ -169,6 +176,10 @@
                 "street_placeholder": "الشارع",
                 "address": "العنوان",
                 "address_placeholder": "العنوان"
+            },
+            "toast": {
+                "success_title": "تمت إضافة الموظف",
+                "success_description": "تمت إضافة الموظف الجديد بنجاح."
             }
         },
         "edit_page": {
@@ -176,7 +187,12 @@
             "breadcrumb": "تعديل الموظف",
             "form": {
                 "save_button": "حفظ التغييرات"
-            }
+            },
+            "toast": {
+                "success_title": "تم تحديث الموظف",
+                "success_description": "تم تحديث الموظف بنجاح."
+            },
+            "loading": "جاري تحميل بيانات الموظف..."
         }
     },
     "attendance_page": {
@@ -630,3 +646,5 @@
         }
     }
 }
+
+    

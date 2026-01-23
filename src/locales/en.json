@@ -376,5 +376,20 @@
         "table_price": "Price",
         "table_total": "Total",
         "no_items": "No items."
+    },
+    "company_vehicles_page": {
+        "title": "Company Vehicles",
+        "add_vehicle": "Add Vehicle",
+        "print": "Print",
+        "table": {
+            "image": "Image",
+            "vehicle_code": "Vehicle Code",
+            "plate_number": "Plate Number",
+            "brand": "Brand",
+            "description": "Description",
+            "model": "Model",
+            "end_date": "End Date",
+            "actions": "Actions"
+        }
     }
 }

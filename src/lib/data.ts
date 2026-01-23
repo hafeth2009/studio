@@ -239,3 +239,27 @@ export type EmergencyFailure = {
       { id: '2', failureNumber: 'طوري مايو 2024', failureDate: '2024-05-01', failureType: 'هوائي', category: 'عدادات', status: 'انتهى العمل', completionPercentage: 8, materialsPercentage: 0, itemsCount: 0 },
       { id: '3', failureNumber: '2024-05-13-م. حسن', failureDate: '2024-05-13', failureType: 'هوائي', category: 'عدادات', status: 'انتهى العمل', completionPercentage: 100, materialsPercentage: 0, itemsCount: 3 },
   ];
+
+export type Vehicle = {
+  id: string;
+  vehicleCode: string;
+  plateNumber?: string;
+  brand?: string;
+  description: string;
+  model?: number;
+  endDate: string;
+};
+
+export const vehicles: Vehicle[] = [
+    { id: '1', vehicleCode: '54', description: 'كمبرسور هواء + هلتي حفر', endDate: 'لا يوجد' },
+    { id: '2', vehicleCode: '20', plateNumber: '1749', brand: 'ايسوزو', description: 'بكب', model: 2020, endDate: 'لا يوجد' },
+    { id: '3', vehicleCode: '27', plateNumber: '2347', brand: 'ايسوزو', description: 'دينا سلة', model: 2020, endDate: 'لا يوجد' },
+    { id: '4', vehicleCode: '21', plateNumber: '4853', brand: 'ايسوزو', description: 'بكب', model: 2017, endDate: 'لا يوجد' },
+    { id: '5', vehicleCode: '22', plateNumber: '4855', brand: 'ايسوزو', description: 'بكب', model: 2017, endDate: 'لا يوجد' },
+    { id: '6', vehicleCode: '23', plateNumber: '4409', brand: 'ايسوزو', description: 'دينا سلة', model: 2016, endDate: 'لا يوجد' },
+    { id: '7', vehicleCode: '24', plateNumber: '2344', brand: 'ايسوزو', description: 'دينا سلة', model: 2020, endDate: 'لا يوجد' },
+    { id: '8', vehicleCode: '25', plateNumber: '2345', brand: 'ايسوزو', description: 'دينا سلة', model: 2020, endDate: 'لا يوجد' },
+    { id: '9', vehicleCode: '26', plateNumber: '2346', brand: 'ايسوزو', description: 'دينا سلة', model: 2020, endDate: 'لا يوجد' },
+    { id: '10', vehicleCode: '28', plateNumber: '3500', brand: 'ايسوزو', description: 'دينا قلاب', model: 2016, endDate: 'لا يوجد' },
+    { id: '11', vehicleCode: '29', plateNumber: '7477', brand: 'ايسوزو', description: 'شاحنة ونش', model: 2016, endDate: 'لا يوجد' },
+];

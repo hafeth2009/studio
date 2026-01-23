@@ -376,5 +376,20 @@
         "table_price": "السعر",
         "table_total": "الاجمالي",
         "no_items": "لا توجد بنود."
+    },
+    "company_vehicles_page": {
+        "title": "مركبات الشركة",
+        "add_vehicle": "اضافة سيارة",
+        "print": "طباعة",
+        "table": {
+            "image": "صورة",
+            "vehicle_code": "كود السيارة",
+            "plate_number": "رقم اللوحة",
+            "brand": "الماركة",
+            "description": "الوصف",
+            "model": "الموديل",
+            "end_date": "تاريخ النهاية",
+            "actions": "إجراءات"
+        }
     }
 }

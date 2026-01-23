@@ -53,7 +53,7 @@ const navItems = [
     icon: GanttChartSquare,
     subItems: [
       { href: '/projects', labelKey: 'measurements' },
-      { href: '#', labelKey: 'material_distribution_plan' },
+      { href: '/material-distribution-plan', labelKey: 'material_distribution_plan' },
       { href: '#', labelKey: 'unified_contract' },
     ],
   },

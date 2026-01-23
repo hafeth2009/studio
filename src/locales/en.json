@@ -657,7 +657,8 @@
         }
     },
     "admin_page": {
-        "title": "Admin Panel",
+        "title": "System Administrator Panel",
+        "description": "Manage system settings, users, and security.",
         "user_management": {
             "title": "User Management",
             "description": "Grant or revoke administrator privileges for users.",
@@ -674,6 +675,16 @@
                 "revoke_success_description": "Administrator rights for {name} have been revoked.",
                 "error_title": "An Error Occurred"
             }
+        },
+        "system_settings": {
+            "title": "System Settings",
+            "description": "Configure global application settings.",
+            "coming_soon": "Options to manage failure types, measurement categories, and more will be here."
+        },
+        "security_log": {
+            "title": "Security Log",
+            "description": "Review important actions taken in the system.",
+            "coming_soon": "A log of important changes like granting permissions and deleting data will be here."
         }
     },
     "stock_movements_page": {
@@ -822,6 +833,26 @@
                 "success_description": "The job title has been updated successfully."
             },
             "loading": "Loading job title data..."
+        }
+    },
+    "material_distribution_plan_page": {
+        "title": "Material Distribution Plan",
+        "filters": {
+            "placeholder1": "Search...",
+            "status": "Status",
+            "not_distributed": "Not Distributed",
+            "distributed": "Distributed",
+            "all": "All",
+            "sort_by_date": "Sort by Date"
+        },
+        "table": {
+            "measurement_number": "Measurement No.",
+            "name": "Name",
+            "receipt_date": "Receipt Date",
+            "duration": "Duration",
+            "status": "Status",
+            "actions": "Actions",
+            "days": "{count} days"
         }
     }
 }

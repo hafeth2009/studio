@@ -657,7 +657,8 @@
         }
     },
     "admin_page": {
-        "title": "لوحة التحكم للمدير",
+        "title": "لوحة تحكم مسؤول النظام",
+        "description": "إدارة إعدادات النظام والمستخدمين والأمان.",
         "user_management": {
             "title": "إدارة المستخدمين",
             "description": "منح أو إلغاء امتيازات المسؤول للمستخدمين.",
@@ -674,6 +675,16 @@
                 "revoke_success_description": "تم إلغاء حقوق المسؤول لـ {name}.",
                 "error_title": "حدث خطأ"
             }
+        },
+        "system_settings": {
+            "title": "إعدادات النظام",
+            "description": "تكوين الإعدادات العامة للتطبيق.",
+            "coming_soon": "سيتم هنا عرض خيارات لإدارة أنواع الأعطال، فئات المقايسات، والمزيد."
+        },
+        "security_log": {
+            "title": "سجل الأمان",
+            "description": "مراجعة الإجراءات الهامة التي تمت في النظام.",
+            "coming_soon": "سيتم هنا عرض سجل بالتغييرات الهامة مثل منح الصلاحيات وحذف البيانات."
         }
     },
     "stock_movements_page": {
@@ -822,6 +833,26 @@
                 "success_description": "تم تحديث المسمى الوظيفي بنجاح."
             },
             "loading": "جاري تحميل بيانات المسمى الوظيفي..."
+        }
+    },
+    "material_distribution_plan_page": {
+        "title": "مخطط توزيع المواد",
+        "filters": {
+            "placeholder1": "بحث...",
+            "status": "الحالة",
+            "not_distributed": "لم يتم توزيعها",
+            "distributed": "تم توزيعها",
+            "all": "الكل",
+            "sort_by_date": "تاريخ الاضافة"
+        },
+        "table": {
+            "measurement_number": "رقم المقايسة",
+            "name": "الاسم",
+            "receipt_date": "تاريخ استلام المقايسة",
+            "duration": "المدة",
+            "status": "الحالة",
+            "actions": "إجراءات",
+            "days": "{count} يوم"
         }
     }
 }

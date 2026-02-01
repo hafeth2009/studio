@@ -80,6 +80,15 @@
           "type": "string",
           "description": "Employee's name in English."
         },
+        "employeeNumber": {
+          "type": "string",
+          "description": "The employee's unique identifier within the company."
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "format": "date",
+          "description": "The employee's date of birth."
+        },
         "branch": {
           "type": "string",
           "description": "The branch the employee works at."

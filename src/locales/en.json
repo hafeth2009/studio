@@ -134,7 +134,20 @@
         "signup_link": "Sign up",
         "login_link": "Login",
         "or_continue_with": "Or continue with",
-        "slogan": "Your unified system for managing contracts and projects with efficiency."
+        "slogan": "Your unified system for managing contracts and projects with efficiency.",
+        "name_ar_label": "Full Name (Arabic)",
+        "name_en_label": "Full Name (English)",
+        "employee_number_label": "Employee Number",
+        "dob_label": "Date of Birth",
+        "confirm_password_label": "Confirm Password",
+        "passwords_dont_match": "Passwords do not match",
+        "signup_success_title": "Account Created",
+        "signup_success_description": "A verification link has been sent to your email address. Please check your inbox to complete the registration.",
+        "login_error_unverified_title": "Email Not Verified",
+        "login_error_unverified_description": "Please verify your email before logging in. Check your inbox for the verification link.",
+        "validation_required": "This field is required",
+        "validation_email": "Invalid email address",
+        "validation_password_length": "Password must be at least 6 characters"
     },
     "coming_soon": {
         "title": "Coming Soon",
@@ -258,6 +271,16 @@
                 "summary_success_title": "Summary Generated",
                 "summary_success_description": "AI-powered qualification summary is ready.",
                 "summary_error_title": "Error Generating Summary"
+            },
+            "status": "Status",
+            "tabs": {
+                "passport": "Passport",
+                "insurance": "Insurance Data",
+                "security_card": "Industrial Security Card",
+                "license": "Driving License",
+                "personal_info": "Personal Info",
+                "financial_info": "Financial Info",
+                "job_data": "Job Data"
             }
         }
     },

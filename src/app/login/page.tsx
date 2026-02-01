@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import Link from 'next/link';
 import { useAuth } from '@/firebase';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useLocale } from '@/hooks/use-locale';
 import { LoaderCircle, Briefcase } from 'lucide-react';
@@ -23,8 +23,21 @@ export default function LoginPage() {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await signInWithEmailAndPassword(auth, email, password);
-      // No need to router.push, AppLayout will handle it.
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      if (!userCredential.user.emailVerified) {
+        await signOut(auth); // Sign out the user
+        toast({
+          variant: 'destructive',
+          title: t('auth.login_error_unverified_title'),
+          description: t('auth.login_error_unverified_description'),
+        });
+      }
+      // If verified, the AppLayout will handle the redirect.
     } catch (error: any) {
       toast({
         variant: 'destructive',
@@ -40,7 +53,7 @@ export default function LoginPage() {
     <div className="container relative grid min-h-screen flex-col items-center justify-center lg:max-w-none lg:grid-cols-2 lg:px-0">
       <div
         className={cn(
-          "relative hidden h-full flex-col bg-muted p-10 text-white dark:border-r lg:flex",
+          'relative hidden h-full flex-col bg-muted p-10 text-white dark:border-r lg:flex',
           locale === 'ar' && 'lg:order-2'
         )}
       >
@@ -53,13 +66,11 @@ export default function LoginPage() {
         </div>
         <div className="relative z-20 mt-auto">
           <blockquote className="space-y-2">
-            <p className="text-lg">
-              &ldquo;{t('auth.slogan')}&rdquo;
-            </p>
+            <p className="text-lg">&ldquo;{t('auth.slogan')}&rdquo;</p>
           </blockquote>
         </div>
       </div>
-      <div className={cn("lg:p-8", locale === 'ar' && 'lg:order-1')}>
+      <div className={cn('lg:p-8', locale === 'ar' && 'lg:order-1')}>
         <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
           <div className="flex flex-col space-y-2 text-center">
             <h1 className="text-2xl font-semibold tracking-tight">
@@ -88,9 +99,9 @@ export default function LoginPage() {
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="password">{t('auth.password_label')}</Label>
-                  <Input 
-                    id="password" 
-                    type="password" 
+                  <Input
+                    id="password"
+                    type="password"
                     disabled={isLoading}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}

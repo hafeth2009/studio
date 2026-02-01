@@ -134,7 +134,20 @@
         "signup_link": "إنشاء حساب",
         "login_link": "تسجيل الدخول",
         "or_continue_with": "أو المتابعة باستخدام",
-        "slogan": "نظامك الموحد لإدارة العقود والمشاريع بكفاءة."
+        "slogan": "نظامك الموحد لإدارة العقود والمشاريع بكفاءة.",
+        "name_ar_label": "الاسم الكامل (بالعربية)",
+        "name_en_label": "الاسم الكامل (بالإنجليزية)",
+        "employee_number_label": "الرقم الوظيفي",
+        "dob_label": "تاريخ الميلاد",
+        "confirm_password_label": "تأكيد كلمة المرور",
+        "passwords_dont_match": "كلمتا المرور غير متطابقتين",
+        "signup_success_title": "تم إنشاء الحساب",
+        "signup_success_description": "تم إرسال رابط التحقق إلى بريدك الإلكتروني. يرجى التحقق من صندوق الوارد الخاص بك لإكمال التسجيل.",
+        "login_error_unverified_title": "البريد الإلكتروني لم يتم التحقق منه",
+        "login_error_unverified_description": "يرجى التحقق من بريدك الإلكتروني قبل تسجيل الدخول. تحقق من صندوق الوارد الخاص بك للحصول على رابط التحقق.",
+        "validation_required": "هذا الحقل مطلوب",
+        "validation_email": "البريد الإلكتروني غير صالح",
+        "validation_password_length": "يجب أن لا تقل كلمة المرور عن 6 أحرف"
     },
     "coming_soon": {
         "title": "قريبا",
@@ -258,6 +271,16 @@
                 "summary_success_title": "تم إنشاء الملخص",
                 "summary_success_description": "ملخص المؤهلات المدعوم بالذكاء الاصطناعي جاهز.",
                 "summary_error_title": "خطأ في إنشاء الملخص"
+            },
+            "status": "الحالة",
+            "tabs": {
+                "passport": "جواز السفر",
+                "insurance": "بيانات التأمين",
+                "security_card": "بطاقة الامن الصناعي",
+                "license": "رخصة القيادة",
+                "personal_info": "معلومات شخصية",
+                "financial_info": "معلومات مالية",
+                "job_data": "بيانات الوظيفة"
             }
         }
     },

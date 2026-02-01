@@ -49,7 +49,9 @@
         "my_account": "My Account",
         "profile": "Profile",
         "settings": "Settings",
-        "logout": "Logout"
+        "logout": "Logout",
+        "notifications": "Notifications",
+        "view_all_notifications": "View all notifications"
     },
     "sidebar": {
         "collapse": "Collapse",
@@ -77,7 +79,8 @@
             "expired_residence": "Expired Residence",
             "expired_passport": "Expired Passport",
             "expired_license": "Expired License",
-            "no_alerts": "No alerts at the moment."
+            "no_alerts": "No alerts at the moment.",
+            "loading": "Loading alerts..."
         },
         "stats": {
             "total_employees": "Total Employees",

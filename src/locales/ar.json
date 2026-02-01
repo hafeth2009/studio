@@ -49,7 +49,9 @@
         "my_account": "حسابي",
         "profile": "الملف الشخصي",
         "settings": "الإعدادات",
-        "logout": "تسجيل الخروج"
+        "logout": "تسجيل الخروج",
+        "notifications": "الإشعارات",
+        "view_all_notifications": "عرض كل الإشعارات"
     },
     "sidebar": {
         "collapse": "طي الشريط",
@@ -77,7 +79,8 @@
             "expired_residence": "اقامة منتهية",
             "expired_passport": "جواز سفر منتهي",
             "expired_license": "رخصة قيادة منتهية",
-            "no_alerts": "لا توجد تنبيهات حالياً."
+            "no_alerts": "لا توجد تنبيهات حالياً.",
+            "loading": "جاري تحميل التنبيهات..."
         },
         "stats": {
             "total_employees": "إجمالي الموظفين",

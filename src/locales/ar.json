@@ -230,6 +230,23 @@
                 "success_description": "تم تحديث الموظف بنجاح."
             },
             "loading": "جاري تحميل بيانات الموظف..."
+        },
+        "view_page": {
+            "loading": "جاري تحميل ملف الموظف...",
+            "not_found": "لم يتم العثور على الموظف.",
+            "back_to_employees": "العودة إلى قائمة الموظفين",
+            "edit_button": "تعديل",
+            "delete_button": "حذف",
+            "job_info_title": "معلومات الوظيفة",
+            "contact_info_title": "معلومات التواصل",
+            "ai_summary_title": "ملخص بالذكاء الاصطناعي",
+            "generate_summary": "تلخيص المؤهلات",
+            "generating_summary": "جاري الإنشاء...",
+            "toast": {
+                "summary_success_title": "تم إنشاء الملخص",
+                "summary_success_description": "ملخص المؤهلات المدعوم بالذكاء الاصطناعي جاهز.",
+                "summary_error_title": "خطأ في إنشاء الملخص"
+            }
         }
     },
     "attendance_page": {

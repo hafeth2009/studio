@@ -143,7 +143,7 @@ export default function EditEmployeePage() {
         title: t('employees_page.edit_page.toast.success_title'),
         description: t('employees_page.edit_page.toast.success_description'),
       });
-      router.push('/employees');
+      router.push(`/employees/view/${employeeId}`);
     } catch (error: any) {
       // Error is handled globally by FirebaseErrorListener
     }
@@ -183,7 +183,7 @@ export default function EditEmployeePage() {
             <BreadcrumbSeparator />
             <BreadcrumbItem>
               <BreadcrumbLink asChild>
-                <Link href={`/employees/edit/${employeeId}`}>
+                <Link href={`/employees/view/${employeeId}`}>
                   {employee?.nameAr || '...'}
                 </Link>
               </BreadcrumbLink>

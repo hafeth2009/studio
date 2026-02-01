@@ -38,7 +38,6 @@ import Link from 'next/link';
 import { useFirestore, useCollection, useMemoFirebase, WithId, deleteDocumentNonBlocking } from '@/firebase';
 import { collection, query, orderBy, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
-import { EmployeeDetailsDialog } from '@/app/employees/components/employee-details-dialog';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 
 export type Employee = {
@@ -246,7 +245,7 @@ export default function EmployeesPage() {
                 employees.map((employee) => (
                   <TableRow key={employee.id}>
                     <TableCell className="font-medium">
-                      <div className="flex items-center gap-3">
+                      <Link href={`/employees/view/${employee.id}`} className="flex items-center gap-3 hover:underline">
                         <Avatar>
                           <AvatarImage src={employee.photoUrl || undefined} alt={employee.nameEn} />
                           <AvatarFallback>{employee.nameEn?.charAt(0)}</AvatarFallback>
@@ -257,7 +256,7 @@ export default function EmployeesPage() {
                             {employee.nameEn}
                           </span>
                         </div>
-                      </div>
+                      </Link>
                     </TableCell>
                     <TableCell>
                       {employee.department} / {employee.jobTitle}
@@ -267,11 +266,11 @@ export default function EmployeesPage() {
                     <TableCell>{employee.mobile || 'N/A'}</TableCell>
                     <TableCell className="text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <EmployeeDetailsDialog employee={employee}>
-                           <Button size="icon" variant="ghost">
+                        <Button asChild size="icon" variant="ghost">
+                           <Link href={`/employees/view/${employee.id}`}>
                                 <Eye className="h-4 w-4" />
-                           </Button>
-                        </EmployeeDetailsDialog>
+                           </Link>
+                        </Button>
                         <Button asChild size="icon" variant="ghost">
                           <Link href={`/employees/edit/${employee.id}`}>
                             <FilePen className="h-4 w-4" />

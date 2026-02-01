@@ -230,6 +230,23 @@
                 "success_description": "The employee has been updated successfully."
             },
             "loading": "Loading employee data..."
+        },
+        "view_page": {
+            "loading": "Loading employee profile...",
+            "not_found": "Employee not found.",
+            "back_to_employees": "Back to Employees List",
+            "edit_button": "Edit",
+            "delete_button": "Delete",
+            "job_info_title": "Job Information",
+            "contact_info_title": "Contact Information",
+            "ai_summary_title": "AI-Powered Summary",
+            "generate_summary": "Summarize Qualifications",
+            "generating_summary": "Generating...",
+            "toast": {
+                "summary_success_title": "Summary Generated",
+                "summary_success_description": "AI-powered qualification summary is ready.",
+                "summary_error_title": "Error Generating Summary"
+            }
         }
     },
     "attendance_page": {

@@ -6,7 +6,7 @@ import { useFirestore, useDoc, useMemoFirebase, WithId, setDocumentNonBlocking }
 import { doc } from 'firebase/firestore';
 import { useParams, useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -43,7 +43,7 @@ import {
   Contact,
   Fingerprint,
   Home,
-  Image as ImageIcon,
+  ImageIcon,
   Landmark,
   LoaderCircle,
   Shield,
@@ -51,6 +51,7 @@ import {
   FilePen,
 } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export type Employee = {
     nameAr: string;
@@ -98,6 +99,7 @@ export default function EditEmployeePage() {
   const params = useParams();
   const { toast } = useToast();
   const employeeId = params.id as string;
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
 
   const employeeDocRef = useMemoFirebase(
     () => (firestore && employeeId ? doc(firestore, 'employees', employeeId) : null),
@@ -127,13 +129,16 @@ export default function EditEmployeePage() {
   useEffect(() => {
     if (employee) {
       form.reset(employee);
+      if (employee.photoUrl) {
+        setPhotoUrl(employee.photoUrl);
+      }
     }
   }, [employee, form]);
 
   const onSubmit = async (values: EmployeeFormData) => {
     if (!employeeDocRef) return;
     try {
-      await setDocumentNonBlocking(employeeDocRef, values, { merge: true });
+      await setDocumentNonBlocking(employeeDocRef, { ...values, photoUrl }, { merge: true });
       toast({
         title: t('employees_page.edit_page.toast.success_title'),
         description: t('employees_page.edit_page.toast.success_description'),
@@ -198,10 +203,27 @@ export default function EditEmployeePage() {
             <CardContent className="p-6">
               <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
                 <div className="order-2 flex flex-col items-center gap-6 md:order-1">
-                  <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
-                    <ImageIcon className="size-16 text-muted-foreground" />
+                  <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed bg-muted/50">
+                    {photoUrl ? (
+                      <Image
+                        src={photoUrl}
+                        alt="Employee photo preview"
+                        width={192}
+                        height={192}
+                        className="h-full w-full rounded-md object-cover"
+                      />
+                    ) : (
+                      <ImageIcon className="size-16 text-muted-foreground" />
+                    )}
                   </div>
-                  <Button type="button">
+                   <Button
+                    type="button"
+                    onClick={() =>
+                      setPhotoUrl(
+                        `https://picsum.photos/seed/${Math.random()}/400`
+                      )
+                    }
+                  >
                     {t('employees_page.add_page.form.choose_photo')}
                   </Button>
                 </div>

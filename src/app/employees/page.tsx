@@ -39,6 +39,7 @@ import { useFirestore, useCollection, useMemoFirebase, WithId, deleteDocumentNon
 import { collection, query, orderBy, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { EmployeeDetailsDialog } from '@/app/employees/components/employee-details-dialog';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 
 export type Employee = {
     id: string;
@@ -245,11 +246,17 @@ export default function EmployeesPage() {
                 employees.map((employee) => (
                   <TableRow key={employee.id}>
                     <TableCell className="font-medium">
-                      <div className="flex flex-col">
-                        <span>{employee.nameAr}</span>
-                        <span className="text-sm text-muted-foreground">
-                          {employee.nameEn}
-                        </span>
+                      <div className="flex items-center gap-3">
+                        <Avatar>
+                          <AvatarImage src={employee.photoUrl || undefined} alt={employee.nameEn} />
+                          <AvatarFallback>{employee.nameEn?.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div className="flex flex-col">
+                          <span>{employee.nameAr}</span>
+                          <span className="text-sm text-muted-foreground">
+                            {employee.nameEn}
+                          </span>
+                        </div>
                       </div>
                     </TableCell>
                     <TableCell>
@@ -257,7 +264,7 @@ export default function EmployeesPage() {
                     </TableCell>
                     <TableCell>{employee.nationality}</TableCell>
                     <TableCell>{employee.email || 'N/A'}</TableCell>
-                    <TableCell>{employee.phone || 'N/A'}</TableCell>
+                    <TableCell>{employee.mobile || 'N/A'}</TableCell>
                     <TableCell className="text-right">
                       <div className="flex items-center justify-end gap-2">
                         <EmployeeDetailsDialog employee={employee}>

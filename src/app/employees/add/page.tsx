@@ -42,7 +42,7 @@ import {
   Contact,
   Fingerprint,
   Home,
-  Image as ImageIcon,
+  ImageIcon,
   Landmark,
   Shield,
   User,
@@ -50,6 +50,8 @@ import {
   LoaderCircle,
 } from 'lucide-react';
 import Link from 'next/link';
+import { useState } from 'react';
+import Image from 'next/image';
 
 const employeeFormSchema = z.object({
   nameAr: z.string().min(1, { message: 'الاسم بالعربي مطلوب' }),
@@ -75,6 +77,7 @@ export default function AddEmployeePage() {
   const firestore = useFirestore();
   const router = useRouter();
   const { toast } = useToast();
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
 
   const form = useForm<EmployeeFormData>({
     resolver: zodResolver(employeeFormSchema),
@@ -103,6 +106,7 @@ export default function AddEmployeePage() {
         ...values,
         status: 'Active', // Default status
         nationality: 'سعودي', // Default nationality for now
+        photoUrl: photoUrl,
       });
       toast({
         title: t('employees_page.add_page.toast.success_title'),
@@ -151,10 +155,27 @@ export default function AddEmployeePage() {
             <CardContent className="p-6">
               <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
                 <div className="order-2 flex flex-col items-center gap-6 md:order-1">
-                  <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
-                    <ImageIcon className="size-16 text-muted-foreground" />
+                  <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed bg-muted/50">
+                    {photoUrl ? (
+                      <Image
+                        src={photoUrl}
+                        alt="Employee photo preview"
+                        width={192}
+                        height={192}
+                        className="h-full w-full rounded-md object-cover"
+                      />
+                    ) : (
+                      <ImageIcon className="size-16 text-muted-foreground" />
+                    )}
                   </div>
-                  <Button type="button">
+                  <Button
+                    type="button"
+                    onClick={() =>
+                      setPhotoUrl(
+                        `https://picsum.photos/seed/${Math.random()}/400`
+                      )
+                    }
+                  >
                     {t('employees_page.add_page.form.choose_photo')}
                   </Button>
                 </div>
@@ -439,5 +460,3 @@ export default function AddEmployeePage() {
     </div>
   );
 }
-
-    

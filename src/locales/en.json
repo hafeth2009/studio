@@ -687,29 +687,6 @@
             }
         }
     },
-    "settings_page": {
-        "title": "Settings",
-        "description": "Manage application settings and user preferences.",
-        "tabs": {
-            "preferences": "Preferences",
-            "users": "User Management"
-        },
-        "profile": {
-            "title": "Profile",
-            "description": "View your account information.",
-            "name": "Name",
-            "email": "Email"
-        },
-        "preferences": {
-            "title": "Preferences",
-            "description": "Manage your application language and theme.",
-            "language": "Language",
-            "theme": "Theme",
-            "light": "Light",
-            "dark": "Dark",
-            "system": "System"
-        }
-    },
     "emergency_failures_page": {
         "title": "Emergency Failures",
         "breadcrumb": "Emergency Failures",
@@ -1276,6 +1253,29 @@
                 "success_title": "Stocktake Updated",
                 "success_description": "The stocktake record has been updated."
             }
+        }
+    },
+    "settings_page": {
+        "title": "Settings",
+        "description": "Manage application settings and user preferences.",
+        "tabs": {
+            "preferences": "Preferences",
+            "users": "User Management"
+        },
+        "profile": {
+            "title": "Profile",
+            "description": "View your account information.",
+            "name": "Name",
+            "email": "Email"
+        },
+        "preferences": {
+            "title": "Preferences",
+            "description": "Manage your application language and theme.",
+            "language": "Language",
+            "theme": "Theme",
+            "light": "Light",
+            "dark": "Dark",
+            "system": "System"
         }
     }
 }

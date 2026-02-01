@@ -687,29 +687,6 @@
             }
         }
     },
-    "settings_page": {
-        "title": "الإعدادات",
-        "description": "إدارة إعدادات التطبيق وتفضيلات المستخدم.",
-        "tabs": {
-            "preferences": "التفضيلات",
-            "users": "إدارة المستخدمين"
-        },
-        "profile": {
-            "title": "الملف الشخصي",
-            "description": "عرض معلومات حسابك.",
-            "name": "الاسم",
-            "email": "البريد الإلكتروني"
-        },
-        "preferences": {
-            "title": "التفضيلات",
-            "description": "إدارة لغة وسمة التطبيق.",
-            "language": "اللغة",
-            "theme": "السمة",
-            "light": "فاتح",
-            "dark": "داكن",
-            "system": "النظام"
-        }
-    },
     "emergency_failures_page": {
         "title": "أعطال الطوارئ",
         "breadcrumb": "أعطال الطوارئ",
@@ -781,23 +758,7 @@
         "table_quantity": "الكمية",
         "table_price": "السعر",
         "table_total": "الاجمالي",
-        "no_items": "لا توجد بنود.",
-        "add_page": {
-            "title": "اضافة عهدة",
-            "breadcrumb": "اضافة عهدة",
-            "form": {
-                "code": "الكود",
-                "name": "اسم العهدة",
-                "quantity": "الكمية",
-                "unit": "الوحدة",
-                "price": "السعر",
-                "save_button": "حفظ التغيرات"
-            },
-            "toast": {
-                "success_title": "تمت إضافة العهدة",
-                "success_description": "تمت إضافة صنف العهدة الجديد بنجاح."
-            }
-        }
+        "no_items": "لا توجد بنود."
     },
     "company_vehicles_page": {
         "title": "مركبات الشركة",
@@ -1276,6 +1237,29 @@
                 "success_title": "تم تحديث الجرد",
                 "success_description": "تم تحديث سجل الجرد."
             }
+        }
+    },
+    "settings_page": {
+        "title": "الإعدادات",
+        "description": "إدارة إعدادات التطبيق وتفضيلات المستخدم.",
+        "tabs": {
+            "preferences": "التفضيلات",
+            "users": "إدارة المستخدمين"
+        },
+        "profile": {
+            "title": "الملف الشخصي",
+            "description": "عرض معلومات حسابك.",
+            "name": "الاسم",
+            "email": "البريد الإلكتروني"
+        },
+        "preferences": {
+            "title": "التفضيلات",
+            "description": "إدارة لغة وسمة التطبيق.",
+            "language": "اللغة",
+            "theme": "السمة",
+            "light": "فاتح",
+            "dark": "داكن",
+            "system": "النظام"
         }
     }
 }

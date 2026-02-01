@@ -35,7 +35,6 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '../components/ui/collapsible';
-import { useAdmin } from '@/hooks/use-admin';
 
 const navItems = [
   { href: '/', labelKey: 'main_screen', icon: LayoutDashboard },
@@ -96,7 +95,6 @@ const navItems = [
 export function Nav() {
   const pathname = usePathname();
   const { t } = useLocale();
-  const { isAdmin, isAdminLoading } = useAdmin();
 
   return (
     <SidebarMenu>

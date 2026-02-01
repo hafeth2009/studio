@@ -31,8 +31,8 @@ const formSchema = z.object({
   name: z.string().min(1, 'Team name is required'),
   description: z.string().optional(),
   supervisorId: z.string().min(1, 'Supervisor is required'),
-  siteEngineerId: z.string().optional(),
-  driverId: z.string().optional(),
+  siteEngineerId: z.string().optional().or(z.literal('')),
+  driverId: z.string().optional().or(z.literal('')),
   vehiclePlateNumber: z.string().optional(),
   employeeIds: z.array(z.string()).default([]),
 });

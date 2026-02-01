@@ -68,22 +68,14 @@ export default function EditSpecificationPage() {
     }
   }, [specification, form]);
 
-  const onSubmit = async (values: FormData) => {
+  const onSubmit = (values: FormData) => {
     if (!specDocRef) return;
-    try {
-      await setDocumentNonBlocking(specDocRef, values, { merge: true });
-      toast({
-        title: t('quality_page.spec_edit_page.toast.success_title'),
-        description: t('quality_page.spec_edit_page.toast.success_description'),
-      });
-      router.push('/quality');
-    } catch (error: any) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error.message,
-      });
-    }
+    setDocumentNonBlocking(specDocRef, values, { merge: true });
+    toast({
+      title: t('quality_page.spec_edit_page.toast.success_title'),
+      description: t('quality_page.spec_edit_page.toast.success_description'),
+    });
+    router.push('/quality');
   };
 
   if (isLoading) {
@@ -181,7 +173,7 @@ export default function EditSpecificationPage() {
               />
               <div className="flex justify-end gap-2">
                 <Button type="button" variant="outline" onClick={() => router.back()}>
-                  {t('quality_page.spec_edit_page.form.save_button')}
+                  {t('quality_page.spec_edit_page.form.cancel_button')}
                 </Button>
                 <Button type="submit" disabled={form.formState.isSubmitting}>
                   {form.formState.isSubmitting && <LoaderCircle className="me-2 size-4 animate-spin" />}

@@ -2,8 +2,8 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc, setDoc } from 'firebase/firestore';
+import { useFirestore, useDoc, useMemoFirebase, setDocumentNonBlocking } from '@/firebase';
+import { doc } from 'firebase/firestore';
 import { useParams, useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { useEffect } from 'react';
@@ -71,22 +71,14 @@ export default function EditJobTitlePage() {
     }
   }, [jobTitle, form]);
 
-  const onSubmit = async (values: FormData) => {
+  const onSubmit = (values: FormData) => {
     if (!jobTitleDocRef) return;
-    try {
-      await setDoc(jobTitleDocRef, values, { merge: true });
-      toast({
-        title: t('job_titles_page.edit_page.toast.success_title'),
-        description: t('job_titles_page.edit_page.toast.success_description'),
-      });
-      router.push('/job-titles');
-    } catch (error: any) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error.message,
-      });
-    }
+    setDocumentNonBlocking(jobTitleDocRef, values, { merge: true });
+    toast({
+      title: t('job_titles_page.edit_page.toast.success_title'),
+      description: t('job_titles_page.edit_page.toast.success_description'),
+    });
+    router.push('/job-titles');
   };
 
   if (isLoading) {

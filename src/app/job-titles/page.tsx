@@ -18,8 +18,8 @@ import {
 } from '@/components/ui/table';
 import { useLocale } from '@/hooks/use-locale';
 import Link from 'next/link';
-import { useFirestore, useCollection, useMemoFirebase, WithId } from '@/firebase';
-import { collection, query, orderBy, doc, deleteDoc } from 'firebase/firestore';
+import { useFirestore, useCollection, useMemoFirebase, WithId, deleteDocumentNonBlocking } from '@/firebase';
+import { collection, query, orderBy, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 
 export type JobTitle = {
@@ -41,23 +41,14 @@ export default function JobTitlesPage() {
   );
   const { data: jobTitles, isLoading } = useCollection<JobTitle>(jobTitlesQuery);
 
-  const handleDelete = async (jobTitleId: string) => {
+  const handleDelete = (jobTitleId: string) => {
     if (!firestore) return;
     if (window.confirm(t('job_titles_page.delete_confirm'))) {
-      try {
-        await deleteDoc(doc(firestore, 'jobTitles', jobTitleId));
+        deleteDocumentNonBlocking(doc(firestore, 'jobTitles', jobTitleId));
         toast({
           title: t('job_titles_page.delete_toast.success_title'),
           description: t('job_titles_page.delete_toast.success_description'),
         });
-      } catch (error) {
-        console.error('Error deleting job title: ', error);
-        toast({
-          variant: 'destructive',
-          title: t('job_titles_page.delete_toast.error_title'),
-          description: t('job_titles_page.delete_toast.error_description'),
-        });
-      }
     }
   };
 

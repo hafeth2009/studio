@@ -18,8 +18,9 @@ import {
   useCollection,
   useMemoFirebase,
   WithId,
+  deleteDocumentNonBlocking,
 } from '@/firebase';
-import { collection, query, orderBy, doc, deleteDoc } from 'firebase/firestore';
+import { collection, query, orderBy, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import React from 'react';
 import { TeamDetailsDialog } from './components/team-details-dialog';
@@ -63,23 +64,14 @@ export default function TeamsPage() {
 
   const isLoading = isLoadingTeams || isLoadingEmployees;
 
-  const handleDelete = async (teamId: string) => {
+  const handleDelete = (teamId: string) => {
     if (!firestore) return;
     if (window.confirm(t('teams_page.delete_confirm'))) {
-      try {
-        await deleteDoc(doc(firestore, 'teams', teamId));
-        toast({
-          title: t('teams_page.delete_toast.success_title'),
-          description: t('teams_page.delete_toast.success_description'),
-        });
-      } catch (error) {
-        console.error('Error deleting team: ', error);
-        toast({
-          variant: 'destructive',
-          title: t('teams_page.delete_toast.error_title'),
-          description: t('teams_page.delete_toast.error_description'),
-        });
-      }
+      deleteDocumentNonBlocking(doc(firestore, 'teams', teamId));
+      toast({
+        title: t('teams_page.delete_toast.success_title'),
+        description: t('teams_page.delete_toast.success_description'),
+      });
     }
   };
 

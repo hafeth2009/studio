@@ -2,8 +2,8 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useFirestore, useDoc, useMemoFirebase, useCollection, addDocumentNonBlocking } from '@/firebase';
-import { doc, setDoc, collection } from 'firebase/firestore';
+import { useFirestore, useDoc, useMemoFirebase, useCollection, setDocumentNonBlocking } from '@/firebase';
+import { doc, collection } from 'firebase/firestore';
 import { useParams, useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { useEffect } from 'react';
@@ -34,8 +34,8 @@ const formSchema = z.object({
   name: z.string().min(1, 'Team name is required'),
   description: z.string().optional(),
   supervisorId: z.string().min(1, 'Supervisor is required'),
-  siteEngineerId: z.string().optional(),
-  driverId: z.string().optional(),
+  siteEngineerId: z.string().optional().or(z.literal('')),
+  driverId: z.string().optional().or(z.literal('')),
   vehiclePlateNumber: z.string().optional(),
   employeeIds: z.array(z.string()).default([]),
 });
@@ -75,22 +75,14 @@ export default function EditTeamPage() {
     }
   }, [team, form]);
 
-  const onSubmit = async (values: FormData) => {
+  const onSubmit = (values: FormData) => {
     if (!teamDocRef) return;
-    try {
-      await setDoc(teamDocRef, values, { merge: true });
-      toast({
-        title: t('teams_page.edit_page.toast.success_title'),
-        description: t('teams_page.edit_page.toast.success_description'),
-      });
-      router.push('/teams');
-    } catch (error: any) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error.message,
-      });
-    }
+    setDocumentNonBlocking(teamDocRef, values, { merge: true });
+    toast({
+      title: t('teams_page.edit_page.toast.success_title'),
+      description: t('teams_page.edit_page.toast.success_description'),
+    });
+    router.push('/teams');
   };
 
   const isLoading = isLoadingTeam || isLoadingEmployees;

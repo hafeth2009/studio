@@ -7,7 +7,7 @@ import {
 } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -27,6 +27,7 @@ import {
   PlusCircle,
   Printer,
   LoaderCircle,
+  MoreHorizontal,
 } from 'lucide-react';
 import { useLocale } from '@/hooks/use-locale';
 import { Input } from '@/components/ui/input';
@@ -48,6 +49,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 export type Measurement = {
   measurementNumber: string;
@@ -206,7 +213,7 @@ export default function MeasurementsPage() {
                 <TableHead>{t('projects_page.table.completion_percentage')}</TableHead>
                 <TableHead>{t('projects_page.table.materials_percentage')}</TableHead>
                 <TableHead>{t('projects_page.table.items')}</TableHead>
-                <TableHead className="text-center">{t('projects_page.table.notes')}</TableHead>
+                <TableHead className="text-center">{t('projects_page.table.actions')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -226,7 +233,7 @@ export default function MeasurementsPage() {
                       <Checkbox />
                     </TableCell>
                     <TableCell>
-                      <Link href="#" className="font-medium text-primary hover:underline">
+                      <Link href={`/projects/view/${measurement.id}`} className="font-medium text-primary hover:underline">
                         {measurement.measurementNumber}
                       </Link>
                     </TableCell>
@@ -254,13 +261,38 @@ export default function MeasurementsPage() {
                       <Badge variant="outline" className="bg-yellow-100 text-yellow-800">{measurement.itemsCount}</Badge>
                     </TableCell>
                     <TableCell>
-                      <div className="flex items-center justify-center gap-1">
-                        <Button variant="ghost" size="icon"><Hammer className="text-blue-500" /></Button>
-                        <Button asChild variant="ghost" size="icon"><Link href={`/projects/edit/${measurement.id}`}><FilePen className="text-green-500" /></Link></Button>
-                        <Button variant="ghost" size="icon"><FileClock className="text-purple-500" /></Button>
-                        <Button variant="ghost" size="icon"><Printer /></Button>
-                        <Button variant="ghost" size="icon"><Eye /></Button>
-                        <Button variant="ghost" size="icon"><CalendarDays /></Button>
+                       <div className="flex items-center justify-center gap-1">
+                        <Button asChild variant="ghost" size="icon" title={t('projects_page.view_page.title')}>
+                            <Link href={`/projects/view/${measurement.id}`}>
+                                <Eye className="size-4" />
+                            </Link>
+                        </Button>
+                        <Button asChild variant="ghost" size="icon" title={t('projects_page.edit_page.title')}>
+                            <Link href={`/projects/edit/${measurement.id}`}>
+                                <FilePen className="size-4" />
+                            </Link>
+                        </Button>
+                        <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon">
+                            <MoreHorizontal className="size-4" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuItem>
+                                <Hammer className="me-2" /> {t('projects_page.table.actions_construction')}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                                <FileClock className="me-2" /> {t('projects_page.table.actions_timeline')}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                                <Printer className="me-2" /> {t('projects_page.table.actions_print')}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                                <CalendarDays className="me-2" /> {t('projects_page.table.actions_program')}
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                        </DropdownMenu>
                       </div>
                     </TableCell>
                   </TableRow>

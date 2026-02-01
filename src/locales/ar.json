@@ -57,6 +57,7 @@
     },
     "dashboard": {
         "main_screen_title": "الشاشة الرئيسية",
+        "welcome_back": "أهلاً بعودتك، إليك ملخص سريع ليومك.",
         "search_placeholder": "ابحث برقم المقايسة",
         "company_info": {
             "company_name": "اسم الشركة / المؤسسة",
@@ -70,14 +71,18 @@
             "completed_cost": "التكلفة المنجزة"
         },
         "alerts": {
-            "title": "التنبيهات",
+            "title": "آخر الأخبار والتنبيهات",
+            "description": "أهم الإعلانات والتنبيهات لفريق العمل.",
+            "view_button": "عرض",
             "expired_residence": "اقامة منتهية",
             "expired_passport": "جواز سفر منتهي",
             "expired_license": "رخصة قيادة منتهية",
-            "no_alerts": "لا توجد تنبيهات."
+            "no_alerts": "لا توجد تنبيهات حالياً."
         },
         "stats": {
             "total_employees": "إجمالي الموظفين",
+            "total_projects": "إجمالي المشاريع",
+            "active_alerts": "تنبيهات نشطة",
             "low_stock_items": "عناصر المخزون المنخفض",
             "open_safety_reports": "تقارير السلامة المفتوحة",
             "pending_quality_checks": "فحوصات الجودة المعلقة"
@@ -256,7 +261,7 @@
         }
     },
     "attendance_page": {
-        "title": "الحاضرين والغائبين",
+        "title": "الحضور والغياب",
         "add_record": "إضافة سجل",
         "print": "طباعة",
         "filters": {
@@ -305,6 +310,11 @@
         "print_button": "طباعة",
         "loading": "جاري التحميل...",
         "no_data": "لم يتم العثور على مقايسات.",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذه المقايسة؟",
+        "delete_toast": {
+            "success_title": "تم حذف المقايسة",
+            "success_description": "تم حذف المقايسة بنجاح."
+        },
         "filters": {
             "measurement_number": "رقم المقايسة",
             "item": "البند",
@@ -336,7 +346,11 @@
             "materials_percentage": "نسبة المواد",
             "items": "البنود",
             "notes": "الملاحظات",
-            "actions": "إجراءات"
+            "actions": "إجراءات",
+            "actions_construction": "إنشاءات",
+            "actions_timeline": "الجدول الزمني",
+            "actions_print": "طباعة",
+            "actions_program": "البرنامج"
         },
         "status": {
             "under_execution": "تحت التنفيذ"
@@ -385,6 +399,15 @@
                 "success_title": "تم تحديث المقايسة",
                 "success_description": "تم تحديث المقايسة بنجاح."
             }
+        },
+        "view_page": {
+            "title": "عرض المقايسة",
+            "loading": "جاري تحميل تفاصيل المقايسة...",
+            "not_found": "لم يتم العثور على المقايسة.",
+            "back_to_projects": "العودة إلى قائمة المقايسات",
+            "edit_button": "تعديل",
+            "delete_button": "حذف",
+            "days": "أيام"
         }
     },
     "inventory_page": {

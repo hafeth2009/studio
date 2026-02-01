@@ -4,11 +4,10 @@ import {
   Bell,
   Building,
   Cog,
-  FileText,
   GanttChartSquare,
-  Wrench,
-  Search,
   LoaderCircle,
+  Users,
+  AlertTriangle,
 } from 'lucide-react';
 import {
   Card,
@@ -18,12 +17,23 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { useLocale } from '@/hooks/use-locale';
 import { useAdmin } from '@/hooks/use-admin';
-import { CompanyProfileDialog, type CompanyProfile } from '@/components/app/dashboard/company-profile-dialog';
-import { useDoc, useFirestore, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import {
+  CompanyProfileDialog,
+  type CompanyProfile,
+} from '@/components/app/dashboard/company-profile-dialog';
+import {
+  useDoc,
+  useCollection,
+  useFirestore,
+  useMemoFirebase,
+} from '@/firebase';
+import { doc, collection, query, orderBy, limit } from 'firebase/firestore';
+import { StatsCard } from '@/components/app/dashboard/stats-card';
+import type { Alert as AlertType } from '@/app/alerts/page';
+import dayjs from 'dayjs';
+import Link from 'next/link';
 
 export default function DashboardPage() {
   const { t } = useLocale();
@@ -34,163 +44,200 @@ export default function DashboardPage() {
     () => (firestore ? doc(firestore, 'companyProfile', 'main') : null),
     [firestore]
   );
-  const { data: profile, isLoading } = useDoc<CompanyProfile>(profileDocRef);
+  const { data: profile, isLoading: isLoadingProfile } =
+    useDoc<CompanyProfile>(profileDocRef);
+
+  const projectsQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'projects') : null),
+    [firestore]
+  );
+  const { data: projects, isLoading: isLoadingProjects } =
+    useCollection(projectsQuery);
+
+  const employeesQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'employees') : null),
+    [firestore]
+  );
+  const { data: employees, isLoading: isLoadingEmployees } =
+    useCollection(employeesQuery);
+
+  const alertsQuery = useMemoFirebase(
+    () =>
+      firestore
+        ? query(collection(firestore, 'alerts'), orderBy('createdAt', 'desc'), limit(3))
+        : null,
+    [firestore]
+  );
+  const { data: alerts, isLoading: isLoadingAlerts } =
+    useCollection<AlertType>(alertsQuery);
+
+  const isLoading =
+    isLoadingProfile ||
+    isLoadingProjects ||
+    isLoadingEmployees ||
+    isLoadingAlerts;
+
+  const formatDate = (date: any) => {
+    if (!date) return '';
+    if (date.seconds) return dayjs.unix(date.seconds).format('YYYY-MM-DD');
+    return dayjs(date).format('YYYY-MM-DD');
+  };
 
   return (
-    <div className="flex flex-col gap-4">
-      {/* Sub-header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-card p-2">
-        <h1 className="font-headline text-lg font-semibold text-foreground">
-          {t('dashboard.main_screen_title')}
-        </h1>
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="font-headline text-2xl font-bold">
+            {t('dashboard.main_screen_title')}
+          </h1>
+          <p className="text-muted-foreground">
+            {t('dashboard.welcome_back')}
+          </p>
+        </div>
         <div className="flex items-center gap-2">
           {isAdmin && (
             <CompanyProfileDialog>
-              <Button variant="ghost" size="icon" title={t('dashboard.company_profile.edit_button_tooltip')}>
+              <Button
+                variant="outline"
+                size="icon"
+                title={t('dashboard.company_profile.edit_button_tooltip')}
+              >
                 <Cog className="size-5" />
               </Button>
             </CompanyProfileDialog>
           )}
-          <Button variant="ghost" size="icon">
-            <GanttChartSquare className="size-5" />
-          </Button>
-          <Button variant="ghost" size="icon">
-            <Wrench className="size-5" />
-          </Button>
-        </div>
-        <div className="relative flex-1 min-w-[200px] sm:min-w-[300px]">
-          <label htmlFor="measurement-search" className="sr-only">
-            {t('dashboard.search_placeholder')}
-          </label>
-          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground rtl:right-2.5 rtl:left-auto" />
-          <Input
-            id="measurement-search"
-            placeholder={t('dashboard.search_placeholder')}
-            className="w-full ps-8 rtl:pe-8"
-          />
         </div>
       </div>
 
-      {/* Main Content */}
-      <div className="grid grid-cols-1 gap-4">
-        {/* Company Info */}
-        <Card>
-          <CardContent className="grid gap-4 p-4 md:grid-cols-3">
-            {isLoading ? (
-              <div className="md:col-span-3 flex justify-center items-center p-8">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <StatsCard
+          title={t('dashboard.stats.total_projects')}
+          value={
+            isLoadingProjects ? (
+              <LoaderCircle className="animate-spin" />
+            ) : (
+              projects?.length ?? 0
+            )
+          }
+          icon={<GanttChartSquare className="text-muted-foreground" />}
+        />
+        <StatsCard
+          title={t('dashboard.stats.total_employees')}
+          value={
+            isLoadingEmployees ? (
+              <LoaderCircle className="animate-spin" />
+            ) : (
+              employees?.length ?? 0
+            )
+          }
+          icon={<Users className="text-muted-foreground" />}
+        />
+        <StatsCard
+          title={t('dashboard.stats.active_alerts')}
+          value={
+            isLoadingAlerts ? (
+              <LoaderCircle className="animate-spin" />
+            ) : (
+              alerts?.length ?? 0
+            )
+          }
+          icon={<Bell className="text-muted-foreground" />}
+        />
+        <StatsCard
+          title={t('dashboard.stats.open_safety_reports')}
+          value={0}
+          icon={<AlertTriangle className="text-muted-foreground" />}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle className="font-headline flex items-center gap-2">
+              <Bell className="size-5" />
+              {t('dashboard.alerts.title')}
+            </CardTitle>
+            <CardDescription>{t('dashboard.alerts.description')}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {isLoadingAlerts ? (
+              <div className="flex items-center justify-center p-8">
                 <LoaderCircle className="animate-spin" />
               </div>
+            ) : alerts && alerts.length > 0 ? (
+              <div className="space-y-4">
+                {alerts.map((alert) => (
+                  <div key={alert.id} className="flex items-start gap-4">
+                    <div
+                      className={`mt-1 flex size-3 shrink-0 items-center justify-center rounded-full ${
+                        alert.type === 'Urgent'
+                          ? 'bg-destructive'
+                          : 'bg-primary'
+                      }`}
+                    >
+                      <span className="sr-only">{alert.type}</span>
+                    </div>
+                    <div className="flex-1">
+                      <p className="font-medium">{alert.title}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {t('alerts_page.table.author_and_date', {
+                          author: alert.authorName,
+                          date: formatDate(alert.createdAt),
+                        })}
+                      </p>
+                    </div>
+                    <Button asChild variant="secondary" size="sm">
+                      <Link href="/alerts">
+                        {t('dashboard.alerts.view_button')}
+                      </Link>
+                    </Button>
+                  </div>
+                ))}
+              </div>
             ) : (
-              <>
-                <div className="flex items-center gap-3">
-                  <Building className="size-8 text-muted-foreground" />
-                  <div>
-                    <p className="text-sm font-medium text-muted-foreground">
-                      {t('dashboard.company_info.company_name')}
-                    </p>
-                    <p className="font-semibold">{profile?.companyName || '-'}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <FileText className="size-8 text-muted-foreground" />
-                  <div>
-                    <p className="text-sm font-medium text-muted-foreground">
-                      {t('dashboard.company_info.cr_number')}
-                    </p>
-                    <p className="font-semibold">{profile?.crNumber || '-'}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <FileText className="size-8 text-muted-foreground" />
-                  <div>
-                    <p className="text-sm font-medium text-muted-foreground">
-                      {t('dashboard.company_info.contractor_number')}
-                    </p>
-                    <p className="font-semibold">{profile?.contractorNumber || '-'}</p>
-                  </div>
-                </div>
-              </>
+              <p className="py-8 text-center text-sm text-muted-foreground">
+                {t('dashboard.alerts.no_alerts')}
+              </p>
             )}
           </CardContent>
         </Card>
 
-        {/* Info Cards */}
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 p-3">
-              <CardTitle className="text-sm font-medium">
-                {t('dashboard.program_info.program_date')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-3 pt-0">
-              <div className="text-xl font-bold">-</div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 p-3">
-              <CardTitle className="text-sm font-medium">
-                {t('dashboard.program_info.program_number')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-3 pt-0">
-              <div className="text-xl font-bold">-</div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 p-3">
-              <CardTitle className="text-sm font-medium">
-                {t('dashboard.program_info.planned_cost')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-3 pt-0">
-              <div className="text-xl font-bold">-</div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 p-3">
-              <CardTitle className="text-sm font-medium">
-                {t('dashboard.program_info.completed_cost')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-3 pt-0">
-              <div className="text-xl font-bold">-</div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Alerts */}
         <Card>
           <CardHeader>
             <CardTitle className="font-headline flex items-center gap-2">
-              <Bell className="size-6" />
-              {t('dashboard.alerts.title')}
+              <Building className="size-5" />
+              {t('dashboard.company_profile.dialog_title')}
             </CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-6 md:grid-cols-3">
-            <div>
-              <h3 className="mb-2 border-b pb-1 font-semibold">
-                {t('dashboard.alerts.expired_residence')}
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                  {t('dashboard.alerts.no_alerts')}
-              </p>
-            </div>
-            <div>
-              <h3 className="mb-2 border-b pb-1 font-semibold">
-                {t('dashboard.alerts.expired_passport')}
-              </h3>
-               <p className="text-sm text-muted-foreground">
-                  {t('dashboard.alerts.no_alerts')}
-                </p>
-            </div>
-            <div>
-              <h3 className="mb-2 border-b pb-1 font-semibold">
-                {t('dashboard.alerts.expired_license')}
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                  {t('dashboard.alerts.no_alerts')}
-                </p>
-            </div>
+          <CardContent className="space-y-4">
+            {isLoadingProfile ? (
+              <div className="flex items-center justify-center p-8">
+                <LoaderCircle className="animate-spin" />
+              </div>
+            ) : (
+              <>
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground">
+                    {t('dashboard.company_info.company_name')}
+                  </p>
+                  <p className="font-semibold">{profile?.companyName || '-'}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground">
+                    {t('dashboard.company_info.cr_number')}
+                  </p>
+                  <p className="font-semibold">{profile?.crNumber || '-'}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground">
+                    {t('dashboard.company_info.contractor_number')}
+                  </p>
+                  <p className="font-semibold">
+                    {profile?.contractorNumber || '-'}
+                  </p>
+                </div>
+              </>
+            )}
           </CardContent>
         </Card>
       </div>

@@ -141,10 +141,8 @@
         "dob_label": "تاريخ الميلاد",
         "confirm_password_label": "تأكيد كلمة المرور",
         "passwords_dont_match": "كلمتا المرور غير متطابقتين",
-        "signup_success_title": "تم إنشاء الحساب",
-        "signup_success_description": "تم إرسال رابط التحقق إلى بريدك الإلكتروني. يرجى التحقق من صندوق الوارد الخاص بك لإكمال التسجيل.",
-        "login_error_unverified_title": "البريد الإلكتروني لم يتم التحقق منه",
-        "login_error_unverified_description": "يرجى التحقق من بريدك الإلكتروني قبل تسجيل الدخول. تحقق من صندوق الوارد الخاص بك للحصول على رابط التحقق.",
+        "signup_success_title": "تم إنشاء الحساب بنجاح",
+        "signup_success_description": "يتم الآن تسجيل دخولك.",
         "validation_required": "هذا الحقل مطلوب",
         "validation_email": "البريد الإلكتروني غير صالح",
         "validation_password_length": "يجب أن لا تقل كلمة المرور عن 6 أحرف"
@@ -758,7 +756,23 @@
         "table_quantity": "الكمية",
         "table_price": "السعر",
         "table_total": "الاجمالي",
-        "no_items": "لا توجد بنود."
+        "no_items": "لا توجد بنود.",
+        "add_page": {
+            "title": "اضافة عهدة",
+            "breadcrumb": "اضافة عهدة",
+            "form": {
+                "code": "الكود",
+                "name": "اسم العهدة",
+                "quantity": "الكمية",
+                "unit": "الوحدة",
+                "price": "السعر",
+                "save_button": "حفظ التغيرات"
+            },
+            "toast": {
+                "success_title": "تمت إضافة العهدة",
+                "success_description": "تمت إضافة العهدة الجديدة بنجاح."
+            }
+        }
     },
     "company_vehicles_page": {
         "title": "مركبات الشركة",

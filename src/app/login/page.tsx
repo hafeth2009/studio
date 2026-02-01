@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import Link from 'next/link';
 import { useAuth } from '@/firebase';
-import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useLocale } from '@/hooks/use-locale';
 import { LoaderCircle, Briefcase } from 'lucide-react';
@@ -23,21 +23,12 @@ export default function LoginPage() {
     e.preventDefault();
     setIsLoading(true);
     try {
-      const userCredential = await signInWithEmailAndPassword(
+      await signInWithEmailAndPassword(
         auth,
         email,
         password
       );
-
-      if (!userCredential.user.emailVerified) {
-        await signOut(auth); // Sign out the user
-        toast({
-          variant: 'destructive',
-          title: t('auth.login_error_unverified_title'),
-          description: t('auth.login_error_unverified_description'),
-        });
-      }
-      // If verified, the AppLayout will handle the redirect.
+      // If successful, the AppLayout will handle the redirect.
     } catch (error: any) {
       toast({
         variant: 'destructive',

@@ -141,10 +141,8 @@
         "dob_label": "Date of Birth",
         "confirm_password_label": "Confirm Password",
         "passwords_dont_match": "Passwords do not match",
-        "signup_success_title": "Account Created",
-        "signup_success_description": "A verification link has been sent to your email address. Please check your inbox to complete the registration.",
-        "login_error_unverified_title": "Email Not Verified",
-        "login_error_unverified_description": "Please verify your email before logging in. Check your inbox for the verification link.",
+        "signup_success_title": "Account Created Successfully",
+        "signup_success_description": "You are now being logged in.",
         "validation_required": "This field is required",
         "validation_email": "Invalid email address",
         "validation_password_length": "Password must be at least 6 characters"

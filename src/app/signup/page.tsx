@@ -1,8 +1,6 @@
 'use client';
-import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import Link from 'next/link';
 import {
   useAuth,
@@ -11,7 +9,6 @@ import {
 } from '@/firebase';
 import {
   createUserWithEmailAndPassword,
-  sendEmailVerification,
 } from 'firebase/auth';
 import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
@@ -19,12 +16,6 @@ import { useLocale } from '@/hooks/use-locale';
 import {
   LoaderCircle,
   Briefcase,
-  User,
-  Hash,
-  Cake,
-  Mail,
-  Lock,
-  CheckCircle,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useForm } from 'react-hook-form';
@@ -38,7 +29,6 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 
 const SignupFormSchema = (t: (key: any) => string) => z.object({
@@ -58,7 +48,6 @@ const SignupFormSchema = (t: (key: any) => string) => z.object({
 type SignupFormData = z.infer<ReturnType<typeof SignupFormSchema>>;
 
 export default function SignupPage() {
-  const [isVerificationSent, setIsVerificationSent] = useState(false);
   const auth = useAuth();
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -106,9 +95,11 @@ export default function SignupPage() {
         nationality: '',
       });
 
-      await sendEmailVerification(user);
-
-      setIsVerificationSent(true);
+      toast({
+        title: t('auth.signup_success_title'),
+        description: t('auth.signup_success_description'),
+      });
+      // User is automatically logged in. AppLayout will handle redirect.
     } catch (error: any) {
       toast({
         variant: 'destructive',
@@ -141,20 +132,6 @@ export default function SignupPage() {
       </div>
       <div className={cn('lg:p-8', locale === 'ar' && 'lg:order-1')}>
         <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[450px]">
-          {isVerificationSent ? (
-            <Card>
-                <CardHeader className="items-center text-center">
-                    <CheckCircle className="size-16 text-green-500" />
-                    <CardTitle className="text-2xl">{t('auth.signup_success_title')}</CardTitle>
-                    <CardDescription>{t('auth.signup_success_description')}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <Button asChild className="w-full">
-                        <Link href="/login">{t('auth.login_cta')}</Link>
-                    </Button>
-                </CardContent>
-            </Card>
-          ) : (
             <>
               <div className="flex flex-col space-y-2 text-center">
                 <h1 className="text-2xl font-semibold tracking-tight">
@@ -239,7 +216,6 @@ export default function SignupPage() {
                 </Link>
               </p>
             </>
-          )}
         </div>
       </div>
     </div>

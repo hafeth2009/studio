@@ -700,7 +700,23 @@
         "table_quantity": "الكمية",
         "table_price": "السعر",
         "table_total": "الاجمالي",
-        "no_items": "لا توجد بنود."
+        "no_items": "لا توجد بنود.",
+        "add_page": {
+            "title": "اضافة عهدة",
+            "breadcrumb": "اضافة عهدة",
+            "form": {
+                "code": "الكود",
+                "name": "اسم العهدة",
+                "quantity": "الكمية",
+                "unit": "الوحدة",
+                "price": "السعر",
+                "save_button": "حفظ التغيرات"
+            },
+            "toast": {
+                "success_title": "تمت إضافة العهدة",
+                "success_description": "تمت إضافة صنف العهدة الجديد بنجاح."
+            }
+        }
     },
     "company_vehicles_page": {
         "title": "مركبات الشركة",

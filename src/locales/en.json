@@ -700,7 +700,23 @@
         "table_quantity": "Quantity",
         "table_price": "Price",
         "table_total": "Total",
-        "no_items": "No items."
+        "no_items": "No items.",
+        "add_page": {
+            "title": "Add Covenant",
+            "breadcrumb": "Add Covenant",
+            "form": {
+                "code": "Code",
+                "name": "Covenant Name",
+                "quantity": "Quantity",
+                "unit": "Unit",
+                "price": "Price",
+                "save_button": "Save Changes"
+            },
+            "toast": {
+                "success_title": "Covenant Added",
+                "success_description": "The new covenant item has been successfully added."
+            }
+        }
     },
     "company_vehicles_page": {
         "title": "Company Vehicles",

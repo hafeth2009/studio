@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/table';
 import { useLocale } from '@/hooks/use-locale';
 import { Plus, Printer } from 'lucide-react';
+import Link from 'next/link';
 
 export default function CovenantsPage() {
   const { t } = useLocale();
@@ -43,9 +44,11 @@ export default function CovenantsPage() {
           <Button variant="secondary">
             {t('covenants_page.covenants_by_employee')}
           </Button>
-          <Button className="bg-green-600 text-white hover:bg-green-700">
-            <Plus className="me-2" />
-            {t('covenants_page.add_covenant')}
+          <Button asChild className="bg-green-600 text-white hover:bg-green-700">
+            <Link href="/covenants/add">
+              <Plus className="me-2" />
+              {t('covenants_page.add_covenant')}
+            </Link>
           </Button>
         </div>
       </header>

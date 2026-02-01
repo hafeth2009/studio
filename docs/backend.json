@@ -925,6 +925,40 @@
         "customer",
         "saleDate"
       ]
+    },
+    "Covenant": {
+      "title": "Covenant",
+      "type": "object",
+      "description": "Represents an item that can be held in custody by an employee.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "The unique code for the covenant item."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the covenant item."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The total available quantity."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit of measurement."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price per unit."
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "quantity",
+        "unit",
+        "price"
+      ]
     }
   },
   "auth": {
@@ -1299,6 +1333,22 @@
             {
               "name": "saleId",
               "description": "The unique ID of the sale."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/covenants/{covenantId}",
+        "definition": {
+          "entityName": "Covenant",
+          "schema": {
+            "$ref": "#/backend/entities/Covenant"
+          },
+          "description": "Stores covenant items that can be assigned to employees.",
+          "params": [
+            {
+              "name": "covenantId",
+              "description": "The unique ID of the covenant item."
             }
           ]
         }

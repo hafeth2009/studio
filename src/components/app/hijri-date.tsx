@@ -34,7 +34,7 @@ export function HijriDateDisplay() {
   const hijriDate = hijriDateFormatter.format(date);
 
   return (
-    <div className="hidden text-sm text-primary-foreground md:block">
+    <div className="hidden text-sm text-muted-foreground md:block">
       <span>{hijriDate}</span>
       <span className="mx-2">::</span>
       <span>{gregorianDate}</span>

@@ -91,10 +91,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           <Sidebar side={dir === 'rtl' ? 'right' : 'left'} collapsible="icon">
             <SidebarHeader>
               <div className="flex items-center gap-2">
-                <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <Briefcase className="size-5" />
                 </div>
-                <h1 className="font-headline text-xl font-semibold">ERB</h1>
+                <h1 className="font-headline text-xl font-semibold text-foreground">
+                  ERB
+                </h1>
               </div>
             </SidebarHeader>
             <SidebarContent>

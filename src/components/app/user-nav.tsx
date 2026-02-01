@@ -52,7 +52,7 @@ export function UserNav() {
 
   return (
     <div className='flex items-center gap-2'>
-        <Button variant="ghost" size="icon" className="relative text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground">
+        <Button variant="ghost" size="icon" className="relative">
             <Bell className="h-5 w-5" />
             <Badge variant="destructive" className="absolute top-1 right-1 h-4 w-4 justify-center rounded-full p-0 text-xs">0</Badge>
             <span className="sr-only">Notifications</span>

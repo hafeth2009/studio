@@ -665,6 +665,12 @@
         }
     },
     "settings_page": {
+        "title": "Settings",
+        "description": "Manage application settings and user preferences.",
+        "tabs": {
+            "preferences": "Preferences",
+            "users": "User Management"
+        },
         "profile": {
             "title": "Profile",
             "description": "View your account information.",

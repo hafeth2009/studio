@@ -90,11 +90,7 @@ const navItems = [
   { href: '/covenants', labelKey: 'covenants_properties', icon: Package },
   { href: '/company-vehicles', labelKey: 'company_vehicles', icon: Car },
   { href: '/company-branches', labelKey: 'company_branches', icon: Building },
-  {
-    labelKey: 'settings',
-    icon: Settings,
-    subItems: [{ href: '/settings', labelKey: 'settings' }],
-  },
+  { href: '/settings', labelKey: 'settings', icon: Settings },
 ];
 
 export function Nav() {
@@ -171,19 +167,6 @@ export function Nav() {
           </SidebarMenuItem>
         );
       })}
-      {!isAdminLoading && isAdmin && (
-        <SidebarMenuItem isActive={pathname.startsWith('/admin')}>
-          <SidebarMenuButton
-            asChild
-            isActive={pathname.startsWith('/admin')}
-          >
-            <Link href="/admin">
-              <ShieldCheck />
-              <span>{t('nav.admin')}</span>
-            </Link>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
-      )}
     </SidebarMenu>
   );
 }

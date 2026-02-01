@@ -10,7 +10,7 @@ import {
   ClipboardCheck,
   GanttChartSquare,
   LayoutDashboard,
-  RefreshCw,
+  Zap,
   Settings,
   Shield,
   ShieldCheck,
@@ -26,7 +26,7 @@ import {
   SidebarMenuItem,
   SidebarMenuSub,
   SidebarMenuSubButton,
-} from '../ui/sidebar';
+} from '../components/ui/sidebar';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLocale } from '@/hooks/use-locale';
@@ -34,7 +34,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from '../ui/collapsible';
+} from '../components/ui/collapsible';
 import { useAdmin } from '@/hooks/use-admin';
 
 const navItems = [
@@ -61,7 +61,7 @@ const navItems = [
   },
   {
     labelKey: 'emergency_failures',
-    icon: RefreshCw,
+    icon: Zap,
     subItems: [
       { href: '/emergency-failures', labelKey: 'emergency_failures_main' },
       { href: '#', labelKey: 'emergency_failures_programs' },
@@ -73,7 +73,7 @@ const navItems = [
     labelKey: 'inventory',
     icon: Warehouse,
     subItems: [
-        { href: '/inventory', labelKey: 'items' },
+        { href: '/inventory', labelKey: 'inventory_dashboard' },
         { href: '/stock-movements', labelKey: 'stock_movements' },
         { href: '/inventory/issue-item', labelKey: 'issue_item' },
         { href: '/inventory/return-to-warehouse', labelKey: 'return_to_warehouse' },

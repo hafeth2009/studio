@@ -19,17 +19,11 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-  expiredResidences,
-  expiredPassports,
-  expiredDrivingLicenses,
-} from '@/lib/data';
 import { useLocale } from '@/hooks/use-locale';
 import { useAdmin } from '@/hooks/use-admin';
 import { CompanyProfileDialog, type CompanyProfile } from '@/components/app/dashboard/company-profile-dialog';
 import { useDoc, useFirestore, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
-import { TutorialVideoPlayer } from '@/components/app/dashboard/tutorial-video-player';
 
 export default function DashboardPage() {
   const { t } = useLocale();
@@ -177,63 +171,29 @@ export default function DashboardPage() {
               <h3 className="mb-2 border-b pb-1 font-semibold">
                 {t('dashboard.alerts.expired_residence')}
               </h3>
-              {expiredResidences.length > 0 ? (
-                <ul className="space-y-1 text-sm">
-                  {expiredResidences.map((item, index) => (
-                    <li key={index} className="flex justify-between">
-                      <span>{item.name}</span>
-                      <span className="text-muted-foreground">{`[${item.date}]`}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                   {t('dashboard.alerts.no_alerts')}
-                </p>
-              )}
+              </p>
             </div>
             <div>
               <h3 className="mb-2 border-b pb-1 font-semibold">
                 {t('dashboard.alerts.expired_passport')}
               </h3>
-              {expiredPassports.length > 0 ? (
-                <ul className="space-y-1 text-sm">
-                  {expiredPassports.map((item, index) => (
-                    <li key={index} className="flex justify-between">
-                      <span>{item.name}</span>
-                      <span className="text-muted-foreground">{`[${item.date}]`}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-sm text-muted-foreground">
+               <p className="text-sm text-muted-foreground">
                   {t('dashboard.alerts.no_alerts')}
                 </p>
-              )}
             </div>
             <div>
               <h3 className="mb-2 border-b pb-1 font-semibold">
                 {t('dashboard.alerts.expired_license')}
               </h3>
-              {expiredDrivingLicenses.length > 0 ? (
-                <ul className="space-y-1 text-sm">
-                  {expiredDrivingLicenses.map((item, index) => (
-                    <li key={index} className="flex justify-between">
-                      <span>{item.name}</span>
-                      <span className="text-muted-foreground">{`[${item.date}]`}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                   {t('dashboard.alerts.no_alerts')}
                 </p>
-              )}
             </div>
           </CardContent>
         </Card>
       </div>
-      {/* <TutorialVideoPlayer /> */}
     </div>
   );
 }

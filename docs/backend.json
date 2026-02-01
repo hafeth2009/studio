@@ -959,6 +959,74 @@
         "unit",
         "price"
       ]
+    },
+    "Branch": {
+        "title": "Branch",
+        "type": "object",
+        "description": "Represents a company branch.",
+        "properties": {
+            "name": {
+                "type": "string",
+                "description": "The name of the branch."
+            },
+            "city": {
+                "type": "string",
+                "description": "The city where the branch is located."
+            }
+        },
+        "required": ["name", "city"]
+    },
+    "Vehicle": {
+        "title": "Vehicle",
+        "type": "object",
+        "description": "Represents a company vehicle.",
+        "properties": {
+            "vehicleCode": { "type": "string" },
+            "plateNumber": { "type": "string" },
+            "vehicleStatus": { "type": "string" },
+            "brand": { "type": "string" },
+            "model": { "type": "string" },
+            "description": { "type": "string" },
+            "manufacturingYear": { "type": "string" },
+            "endDate": { "type": "string", "format": "date" },
+            "serialNumber": { "type": "string" },
+            "inspectionCertNumber": { "type": "string" },
+            "chassisNumber": { "type": "string" },
+            "color": { "type": "string" },
+            "vehicleType": { "type": "string" },
+            "registration": { "type": "string" }
+        },
+        "required": ["vehicleCode", "description"]
+    },
+    "AttendanceRecord": {
+        "title": "Attendance Record",
+        "type": "object",
+        "description": "Represents an employee's attendance record for a day.",
+        "properties": {
+            "employeeId": { "type": "string" },
+            "date": { "type": "string", "format": "date" },
+            "checkIn": { "type": "string", "format": "time" },
+            "checkOut": { "type": "string", "format": "time" },
+            "status": { "type": "string", "enum": ["Present", "Absent", "Late", "On Leave"] },
+            "notes": { "type": "string" }
+        },
+        "required": ["employeeId", "date", "status"]
+    },
+    "EmergencyFailure": {
+        "title": "Emergency Failure",
+        "type": "object",
+        "description": "Represents an emergency failure report.",
+        "properties": {
+            "contractName": { "type": "string" },
+            "measurementType": { "type": "string" },
+            "measurementCategory": { "type": "string" },
+            "failureNumber": { "type": "string" },
+            "failureDate": { "type": "string", "format": "date" },
+            "warehouse": { "type": "string" },
+            "workOrderNumber": { "type": "string" },
+            "teamId": { "type": "string" }
+        },
+        "required": ["contractName", "failureNumber", "failureDate", "teamId"]
     }
   },
   "auth": {
@@ -1351,6 +1419,38 @@
               "description": "The unique ID of the covenant item."
             }
           ]
+        }
+      },
+      {
+        "path": "/branches/{branchId}",
+        "definition": {
+          "entityName": "Branch",
+          "schema": { "$ref": "#/backend/entities/Branch" },
+          "description": "Stores company branch information."
+        }
+      },
+      {
+        "path": "/vehicles/{vehicleId}",
+        "definition": {
+          "entityName": "Vehicle",
+          "schema": { "$ref": "#/backend/entities/Vehicle" },
+          "description": "Stores company vehicle information."
+        }
+      },
+      {
+        "path": "/attendance/{attendanceId}",
+        "definition": {
+          "entityName": "AttendanceRecord",
+          "schema": { "$ref": "#/backend/entities/AttendanceRecord" },
+          "description": "Stores daily employee attendance records."
+        }
+      },
+      {
+        "path": "/emergencyFailures/{failureId}",
+        "definition": {
+          "entityName": "EmergencyFailure",
+          "schema": { "$ref": "#/backend/entities/EmergencyFailure" },
+          "description": "Stores emergency failure reports."
         }
       }
     ],

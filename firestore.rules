@@ -399,6 +399,50 @@ service cloud.firestore {
         allow create, update, delete: if isSignedIn() || isAdmin();
     }
 
+    /**
+     * @description Stores company branch data.
+     * @path /branches/{branchId}
+     * @allow (get, list) Any user can read branch data.
+     * @allow (write) Any authenticated user can manage branches.
+     */
+    match /branches/{branchId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn() || isAdmin();
+    }
+
+    /**
+     * @description Stores company vehicle data.
+     * @path /vehicles/{vehicleId}
+     * @allow (get, list) Any user can read vehicle data.
+     * @allow (write) Any authenticated user can manage vehicles.
+     */
+    match /vehicles/{vehicleId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn() || isAdmin();
+    }
+    
+    /**
+     * @description Stores employee attendance records.
+     * @path /attendance/{attendanceId}
+     * @allow (get, list) Any user can read attendance data.
+     * @allow (write) Any authenticated user can manage attendance records.
+     */
+    match /attendance/{attendanceId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn() || isAdmin();
+    }
+
+    /**
+     * @description Stores emergency failure reports.
+     * @path /emergencyFailures/{failureId}
+     * @allow (get, list) Any user can read failure reports.
+     * @allow (write) Any authenticated user can manage failure reports.
+     */
+    match /emergencyFailures/{failureId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn() || isAdmin();
+    }
+
     // -------------------------------------------------------------------------
     // User-Specific and Admin Collections
     // -------------------------------------------------------------------------

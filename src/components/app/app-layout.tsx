@@ -12,7 +12,7 @@ import {
   SidebarProvider,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { Nav } from '@/components/app/nav';
+import { Nav } from '@/app/nav';
 import { AppHeader } from '@/components/app/header';
 import {
   Briefcase,
@@ -89,7 +89,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       {showLayout ? (
         <SidebarProvider>
           <Sidebar side={dir === 'rtl' ? 'right' : 'left'} collapsible="icon">
-            <SidebarHeader className="p-4">
+            <SidebarHeader>
               <div className="flex items-center gap-2">
                 <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                   <Briefcase className="size-5" />

@@ -249,6 +249,7 @@
             "delete_button": "حذف",
             "job_info_title": "معلومات الوظيفة",
             "contact_info_title": "معلومات التواصل",
+            "address_info_title": "معلومات العنوان",
             "identity_info_title": "معلومات الهوية",
             "ai_summary_title": "ملخص بالذكاء الاصطناعي",
             "generate_summary": "تلخيص المؤهلات",

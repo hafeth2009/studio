@@ -249,6 +249,7 @@
             "delete_button": "Delete",
             "job_info_title": "Job Information",
             "contact_info_title": "Contact Information",
+            "address_info_title": "Address Information",
             "identity_info_title": "Identity Information",
             "ai_summary_title": "AI-Powered Summary",
             "generate_summary": "Summarize Qualifications",

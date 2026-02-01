@@ -25,13 +25,11 @@ import { useLocale } from '@/hooks/use-locale';
 
 const PROFILE_DOC_ID = 'main';
 
-const profileSchema = z.object({
-  companyName: z.string().min(1, 'Company name is required'),
-  crNumber: z.string().min(1, 'CR number is required'),
-  contractorNumber: z.string().min(1, 'Contractor number is required'),
-});
-
-export type CompanyProfile = z.infer<typeof profileSchema>;
+export type CompanyProfile = {
+  companyName: string;
+  crNumber: string;
+  contractorNumber: string;
+};
 
 interface CompanyProfileDialogProps {
   children: React.ReactNode;
@@ -42,6 +40,12 @@ export function CompanyProfileDialog({ children }: CompanyProfileDialogProps) {
   const { t } = useLocale();
   const firestore = useFirestore();
   const { toast } = useToast();
+
+  const profileSchema = z.object({
+    companyName: z.string().min(1, t('dashboard.company_profile.validation.companyName_required')),
+    crNumber: z.string().min(1, t('dashboard.company_profile.validation.crNumber_required')),
+    contractorNumber: z.string().min(1, t('dashboard.company_profile.validation.contractorNumber_required')),
+  });
 
   const profileDocRef = useMemoFirebase(
     () => (firestore ? doc(firestore, 'companyProfile', PROFILE_DOC_ID) : null),

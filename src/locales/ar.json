@@ -102,6 +102,11 @@
             "toast": {
                 "success_title": "تم تحديث الملف الشخصي",
                 "success_description": "تم تحديث ملف شركتك بنجاح."
+            },
+            "validation": {
+                "companyName_required": "اسم الشركة مطلوب",
+                "crNumber_required": "رقم السجل التجاري مطلوب",
+                "contractorNumber_required": "رقم المقاول مطلوب"
             }
         },
         "tutorial": {

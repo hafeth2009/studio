@@ -102,6 +102,11 @@
             "toast": {
                 "success_title": "Profile Updated",
                 "success_description": "Your company profile has been updated successfully."
+            },
+            "validation": {
+                "companyName_required": "Company name is required",
+                "crNumber_required": "CR number is required",
+                "contractorNumber_required": "Contractor number is required"
             }
         },
         "tutorial": {

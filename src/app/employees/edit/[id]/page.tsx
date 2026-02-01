@@ -424,7 +424,6 @@ export default function EditEmployeePage() {
                                 </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                <SelectItem value="">{t('employees_page.add_page.contact.city_placeholder')}</SelectItem>
                                 <SelectItem value="riyadh">Riyadh</SelectItem>
                                 <SelectItem value="jeddah">Jeddah</SelectItem>
                                 </SelectContent>

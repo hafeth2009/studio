@@ -20,12 +20,17 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useLocale } from '@/hooks/use-locale';
-import { employees } from '@/lib/data';
 import { Home, Image as ImageIcon } from 'lucide-react';
 import Link from 'next/link';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
 export default function AddWorkPermitPage() {
   const { t } = useLocale();
+  const firestore = useFirestore();
+  const employeesQuery = useMemoFirebase(() => (firestore ? collection(firestore, 'employees') : null), [firestore]);
+  const { data: employees, isLoading: isLoadingEmployees } = useCollection(employeesQuery);
+
 
   return (
     <div className="flex flex-col gap-6">
@@ -73,12 +78,12 @@ export default function AddWorkPermitPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="permit-issuer">{t('hse_page.work_permits.add_page.issuer')}</Label>
-                <Select dir="rtl">
+                <Select dir="rtl" disabled={isLoadingEmployees}>
                   <SelectTrigger id="permit-issuer">
                     <SelectValue placeholder={t('hse_page.work_permits.add_page.select_employee_placeholder')} />
                   </SelectTrigger>
                   <SelectContent>
-                    {employees.map((employee) => (
+                    {employees?.map((employee) => (
                       <SelectItem key={employee.id} value={employee.id}>
                         {employee.nameAr}
                       </SelectItem>
@@ -88,12 +93,12 @@ export default function AddWorkPermitPage() {
               </div>
                <div className="space-y-2">
                 <Label htmlFor="permit-receiver">{t('hse_page.work_permits.add_page.receiver')}</Label>
-                <Select dir="rtl">
+                <Select dir="rtl" disabled={isLoadingEmployees}>
                   <SelectTrigger id="permit-receiver">
                     <SelectValue placeholder={t('hse_page.work_permits.add_page.select_employee_placeholder')} />
                   </SelectTrigger>
                   <SelectContent>
-                    {employees.map((employee) => (
+                    {employees?.map((employee) => (
                       <SelectItem key={employee.id} value={employee.id}>
                         {employee.nameAr}
                       </SelectItem>

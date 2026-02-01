@@ -9,8 +9,22 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from '@/components/ui/chart';
-import { monthlyOverviewData } from '@/lib/data';
 import { useLocale } from '@/hooks/use-locale';
+
+const monthlyOverviewData = [
+  { month: 'Jan', incidents: 1, reports: 5 },
+  { month: 'Feb', incidents: 2, reports: 7 },
+  { month: 'Mar', incidents: 1, reports: 6 },
+  { month: 'Apr', incidents: 3, reports: 8 },
+  { month: 'May', incidents: 2, reports: 7 },
+  { month: 'Jun', incidents: 1, reports: 5 },
+  { month: 'Jul', incidents: 4, reports: 9 },
+  { month: 'Aug', incidents: 2, reports: 6 },
+  { month: 'Sep', incidents: 3, reports: 8 },
+  { month: 'Oct', incidents: 1, reports: 5 },
+  { month: 'Nov', incidents: 2, reports: 7 },
+  { month: 'Dec', incidents: 3, reports: 9 },
+];
 
 export function OverviewChart() {
   const { t } = useLocale();

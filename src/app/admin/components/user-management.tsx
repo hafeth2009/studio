@@ -1,7 +1,6 @@
 'use client';
 import { useCollection, useFirestore, WithId, setDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase';
 import { collection, doc } from 'firebase/firestore';
-import type { Employee } from '@/lib/data';
 import { useMemoFirebase } from '@/firebase/provider';
 import { useLocale } from '@/hooks/use-locale';
 import {
@@ -19,6 +18,26 @@ import React from 'react';
 
 // A simple type for the role document. The document can be empty.
 type AdminRole = {};
+
+export type Employee = {
+    nameAr: string;
+    nameEn: string;
+    branch: string;
+    department: string;
+    jobTitle: string;
+    team: string;
+    nationality: string;
+    email?: string;
+    phone?: string;
+    status: string;
+    photoUrl?: string;
+    mobile?: string;
+    city?: string;
+    neighborhood?: string;
+    street?: string;
+    address?: string;
+    identityNumber?: string;
+  };
 
 export function UserManagement() {
   const { t } = useLocale();

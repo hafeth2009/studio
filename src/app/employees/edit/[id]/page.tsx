@@ -51,7 +51,26 @@ import {
   FilePen,
 } from 'lucide-react';
 import Link from 'next/link';
-import type { Employee } from '@/lib/data';
+
+export type Employee = {
+    nameAr: string;
+    nameEn: string;
+    branch: string;
+    department: string;
+    jobTitle: string;
+    team: string;
+    nationality: string;
+    email?: string;
+    phone?: string;
+    status: string;
+    photoUrl?: string;
+    mobile?: string;
+    city?: string;
+    neighborhood?: string;
+    street?: string;
+    address?: string;
+    identityNumber?: string;
+  };
 
 const employeeFormSchema = z.object({
   nameAr: z.string().min(1, { message: 'الاسم بالعربي مطلوب' }),

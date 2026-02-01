@@ -37,9 +37,29 @@ import {
 import Link from 'next/link';
 import { useFirestore, useCollection, useMemoFirebase, WithId, deleteDocumentNonBlocking } from '@/firebase';
 import { collection, query, orderBy, doc } from 'firebase/firestore';
-import type { Employee } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { EmployeeDetailsDialog } from '@/app/employees/components/employee-details-dialog';
+
+export type Employee = {
+    id: string;
+    nameAr: string;
+    nameEn: string;
+    branch: string;
+    department: string;
+    jobTitle: string;
+    team: string;
+    nationality: string;
+    email?: string;
+    phone?: string;
+    status: string;
+    photoUrl?: string;
+    mobile?: string;
+    city?: string;
+    neighborhood?: string;
+    street?: string;
+    address?: string;
+    identityNumber?: string;
+  };
 
 export default function EmployeesPage() {
   const { t } = useLocale();

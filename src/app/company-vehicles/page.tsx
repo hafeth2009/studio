@@ -20,12 +20,36 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useLocale } from '@/hooks/use-locale';
-import { vehicles } from '@/lib/data';
-import { FilePen, Image as ImageIcon, Plus, Printer, ChevronDown } from 'lucide-react';
+import { FilePen, Image as ImageIcon, Plus, Printer, ChevronDown, LoaderCircle } from 'lucide-react';
 import Link from 'next/link';
+import {
+  useFirestore,
+  useCollection,
+  useMemoFirebase,
+} from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
+
+export type Vehicle = {
+  vehicleCode: string;
+  plateNumber: string;
+  brand: string;
+  description: string;
+  model: string;
+  endDate: string;
+}
 
 export default function CompanyVehiclesPage() {
   const { t } = useLocale();
+  const firestore = useFirestore();
+  const vehiclesQuery = useMemoFirebase(
+    () =>
+      firestore
+        ? query(collection(firestore, 'vehicles'), orderBy('vehicleCode', 'asc'))
+        : null,
+    [firestore]
+  );
+  const { data: vehicles, isLoading } = useCollection<Vehicle>(vehiclesQuery);
+
 
   return (
     <div className="flex flex-col gap-6">
@@ -72,7 +96,17 @@ export default function CompanyVehiclesPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-                {vehicles.map((vehicle) => (
+                {isLoading ? (
+                <TableRow>
+                  <TableCell
+                    colSpan={8}
+                    className="h-60 text-center text-muted-foreground"
+                  >
+                    <LoaderCircle className="mx-auto animate-spin" />
+                  </TableCell>
+                </TableRow>
+              ) : vehicles && vehicles.length > 0 ? (
+                vehicles.map((vehicle) => (
                     <TableRow key={vehicle.id}>
                         <TableCell>
                             <Button variant="ghost" size="icon">
@@ -96,7 +130,17 @@ export default function CompanyVehiclesPage() {
                             </div>
                         </TableCell>
                     </TableRow>
-                ))}
+                ))
+                ) : (
+                <TableRow>
+                  <TableCell
+                    colSpan={8}
+                    className="h-60 text-center text-muted-foreground"
+                  >
+                    {t('projects_page.no_data')}
+                  </TableCell>
+                </TableRow>
+                )}
             </TableBody>
           </Table>
         </CardContent>

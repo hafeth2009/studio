@@ -1,10 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-} from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -14,12 +11,31 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useLocale } from '@/hooks/use-locale';
-import { branches } from '@/lib/data';
-import { FilePen, PlusCircle, Trash2 } from 'lucide-react';
+import { FilePen, PlusCircle, Trash2, LoaderCircle } from 'lucide-react';
 import Link from 'next/link';
+import {
+  useFirestore,
+  useCollection,
+  useMemoFirebase,
+} from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
+
+export type Branch = {
+  name: string;
+  city: string;
+};
 
 export default function CompanyBranchesPage() {
   const { t } = useLocale();
+  const firestore = useFirestore();
+  const branchesQuery = useMemoFirebase(
+    () =>
+      firestore
+        ? query(collection(firestore, 'branches'), orderBy('name', 'asc'))
+        : null,
+    [firestore]
+  );
+  const { data: branches, isLoading } = useCollection<Branch>(branchesQuery);
 
   return (
     <div className="flex flex-col gap-6">
@@ -46,22 +62,42 @@ export default function CompanyBranchesPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {branches.map((branch) => (
-                <TableRow key={branch.id}>
-                  <TableCell>{branch.name}</TableCell>
-                  <TableCell>{branch.city}</TableCell>
-                  <TableCell>
-                    <div className="flex justify-center gap-2">
-                        <Button variant="ghost" size="icon">
-                            <FilePen className="h-4 w-4 text-blue-500" />
-                        </Button>
-                        <Button variant="ghost" size="icon">
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                        </Button>
-                    </div>
+              {isLoading ? (
+                <TableRow>
+                  <TableCell
+                    colSpan={3}
+                    className="h-60 text-center text-muted-foreground"
+                  >
+                    <LoaderCircle className="mx-auto animate-spin" />
                   </TableCell>
                 </TableRow>
-              ))}
+              ) : branches && branches.length > 0 ? (
+                branches.map((branch) => (
+                  <TableRow key={branch.id}>
+                    <TableCell>{branch.name}</TableCell>
+                    <TableCell>{branch.city}</TableCell>
+                    <TableCell>
+                      <div className="flex justify-center gap-2">
+                          <Button variant="ghost" size="icon">
+                              <FilePen className="h-4 w-4 text-blue-500" />
+                          </Button>
+                          <Button variant="ghost" size="icon">
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell
+                    colSpan={3}
+                    className="h-60 text-center text-muted-foreground"
+                  >
+                    {t('projects_page.no_data')}
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
         </CardContent>

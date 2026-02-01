@@ -17,7 +17,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { qualityReports, nonConformanceReports } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { PlusCircle, FilePen, Trash2, LoaderCircle } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -28,7 +27,6 @@ import {
   useMemoFirebase,
   WithId,
   deleteDocumentNonBlocking,
-  useUser,
 } from '@/firebase';
 import { collection, query, orderBy, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
@@ -48,9 +46,24 @@ export type WorkSpecification = {
   title: string;
   description?: string;
   type: 'Electrical' | 'Civil';
-  fileUrl?: string;
   createdAt: any; // Firestore timestamp
 };
+
+export type QualityReport = {
+    projectId: string;
+    inspectionDate: any;
+    inspectorId: string;
+    // Assuming status is part of the data. If not, this needs adjustment.
+    status: 'Passed' | 'Failed';
+};
+
+export type NonConformanceReport = {
+    ncrNumber: string;
+    projectId: string;
+    raisedDate: any;
+    status: 'Open' | 'Closed';
+};
+
 
 // Main page component
 export default function QualityPage() {
@@ -89,6 +102,16 @@ export default function QualityPage() {
 // Tab Components
 function InspectionReportsTab() {
   const { t } = useLocale();
+  const firestore = useFirestore();
+  const reportsQuery = useMemoFirebase(
+    () =>
+      firestore
+        ? query(collection(firestore, 'qualityReports'), orderBy('inspectionDate', 'desc'))
+        : null,
+    [firestore]
+  );
+  const { data: qualityReports, isLoading } = useCollection<QualityReport>(reportsQuery);
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
@@ -119,11 +142,18 @@ function InspectionReportsTab() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {qualityReports.map((report) => (
+          {isLoading ? (
+             <TableRow>
+                <TableCell colSpan={5} className="h-60 text-center">
+                    <LoaderCircle className="mx-auto animate-spin" />
+                </TableCell>
+              </TableRow>
+          ) : qualityReports && qualityReports.length > 0 ? (
+            qualityReports.map((report) => (
               <TableRow key={report.id}>
-                <TableCell className="font-medium">{report.project}</TableCell>
-                <TableCell>{report.date}</TableCell>
-                <TableCell>{report.inspector}</TableCell>
+                <TableCell className="font-medium">{report.projectId}</TableCell>
+                <TableCell>{dayjs(report.inspectionDate.toDate()).format('YYYY-MM-DD')}</TableCell>
+                <TableCell>{report.inspectorId}</TableCell>
                 <TableCell>
                   <Badge
                     variant={
@@ -155,7 +185,14 @@ function InspectionReportsTab() {
                   </div>
                 </TableCell>
               </TableRow>
-            ))}
+            ))
+            ) : (
+                <TableRow>
+                    <TableCell colSpan={5} className="h-60 text-center text-muted-foreground">
+                        {t('projects_page.no_data')}
+                    </TableCell>
+                </TableRow>
+            )}
           </TableBody>
         </Table>
       </CardContent>
@@ -165,6 +202,16 @@ function InspectionReportsTab() {
 
 function NcrTab() {
   const { t } = useLocale();
+  const firestore = useFirestore();
+  const ncrQuery = useMemoFirebase(
+    () =>
+      firestore
+        ? query(collection(firestore, 'nonConformanceReports'), orderBy('raisedDate', 'desc'))
+        : null,
+    [firestore]
+  );
+  const { data: nonConformanceReports, isLoading } = useCollection<NonConformanceReport>(ncrQuery);
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
@@ -193,38 +240,52 @@ function NcrTab() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {nonConformanceReports.map((report) => (
-              <TableRow key={report.id}>
-                <TableCell className="font-medium">{report.id}</TableCell>
-                <TableCell>{report.project}</TableCell>
-                <TableCell>{report.date}</TableCell>
-                <TableCell>
-                  <Badge
-                    variant={
-                      report.status === 'Open' ? 'destructive' : 'secondary'
-                    }
-                  >
-                    {t(
-                      `quality_page.ncr.status.${report.status.toLowerCase()}`
-                    )}
-                  </Badge>
-                </TableCell>
-                <TableCell className="text-right">
-                  <div className="flex justify-end gap-2">
-                    <Button variant="ghost" size="icon">
-                      <FilePen className="h-4 w-4" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="text-destructive hover:text-destructive"
+            {isLoading ? (
+                <TableRow>
+                    <TableCell colSpan={5} className="h-60 text-center">
+                        <LoaderCircle className="mx-auto animate-spin" />
+                    </TableCell>
+                </TableRow>
+            ) : nonConformanceReports && nonConformanceReports.length > 0 ? (
+                nonConformanceReports.map((report) => (
+                <TableRow key={report.id}>
+                    <TableCell className="font-medium">{report.ncrNumber}</TableCell>
+                    <TableCell>{report.projectId}</TableCell>
+                    <TableCell>{dayjs(report.raisedDate.toDate()).format('YYYY-MM-DD')}</TableCell>
+                    <TableCell>
+                    <Badge
+                        variant={
+                        report.status === 'Open' ? 'destructive' : 'secondary'
+                        }
                     >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </TableCell>
-              </TableRow>
-            ))}
+                        {t(
+                        `quality_page.ncr.status.${report.status.toLowerCase()}`
+                        )}
+                    </Badge>
+                    </TableCell>
+                    <TableCell className="text-right">
+                    <div className="flex justify-end gap-2">
+                        <Button variant="ghost" size="icon">
+                        <FilePen className="h-4 w-4" />
+                        </Button>
+                        <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-destructive hover:text-destructive"
+                        >
+                        <Trash2 className="h-4 w-4" />
+                        </Button>
+                    </div>
+                    </TableCell>
+                </TableRow>
+                ))
+            ) : (
+                <TableRow>
+                    <TableCell colSpan={5} className="h-60 text-center text-muted-foreground">
+                        {t('projects_page.no_data')}
+                    </TableCell>
+                </TableRow>
+            )}
           </TableBody>
         </Table>
       </CardContent>

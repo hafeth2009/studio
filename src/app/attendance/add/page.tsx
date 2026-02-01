@@ -21,12 +21,16 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useLocale } from '@/hooks/use-locale';
-import { employees } from '@/lib/data';
 import { Home } from 'lucide-react';
 import Link from 'next/link';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
 export default function AddAttendancePage() {
   const { t } = useLocale();
+  const firestore = useFirestore();
+  const employeesQuery = useMemoFirebase(() => firestore ? collection(firestore, 'employees') : null, [firestore]);
+  const { data: employees, isLoading: isLoadingEmployees } = useCollection(employeesQuery);
 
   return (
     <div className="flex flex-col gap-6">
@@ -65,12 +69,12 @@ export default function AddAttendancePage() {
           <form className="grid max-w-lg gap-6">
              <div className="grid gap-2">
                 <Label htmlFor="employee">{t('attendance_page.add_page.form.employee')}</Label>
-                <Select dir="rtl">
+                <Select dir="rtl" disabled={isLoadingEmployees}>
                   <SelectTrigger id="employee">
                     <SelectValue placeholder={t('attendance_page.add_page.form.employee_placeholder')} />
                   </SelectTrigger>
                   <SelectContent>
-                    {employees.map((employee) => (
+                    {employees?.map((employee) => (
                       <SelectItem key={employee.id} value={employee.id}>
                         {employee.nameAr}
                       </SelectItem>

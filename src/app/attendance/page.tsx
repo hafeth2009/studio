@@ -4,7 +4,6 @@ import {
   Card,
   CardContent,
   CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 import {
   Table,
@@ -25,12 +24,50 @@ import {
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { useLocale } from '@/hooks/use-locale';
-import { attendanceRecords } from '@/lib/data';
-import { FilePen, PlusCircle, Printer, Trash2 } from 'lucide-react';
+import { FilePen, PlusCircle, Printer, Trash2, LoaderCircle } from 'lucide-react';
 import Link from 'next/link';
+import {
+  useFirestore,
+  useCollection,
+  useMemoFirebase,
+  WithId,
+} from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
+import React from 'react';
+
+
+export type AttendanceRecord = {
+    employeeId: string;
+    date: string;
+    checkIn?: string;
+    checkOut?: string;
+    status: 'Present' | 'Absent' | 'Late' | 'On Leave';
+    notes?: string;
+};
+
+export type Employee = {
+    nameAr: string;
+    nameEn: string;
+};
+
 
 export default function AttendancePage() {
   const { t, locale } = useLocale();
+  const firestore = useFirestore();
+
+  const attendanceQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'attendance'), orderBy('date', 'desc')) : null, [firestore]);
+  const { data: attendance, isLoading: isLoadingAttendance } = useCollection<AttendanceRecord>(attendanceQuery);
+
+  const employeesQuery = useMemoFirebase(() => firestore ? collection(firestore, 'employees') : null, [firestore]);
+  const { data: employees, isLoading: isLoadingEmployees } = useCollection<Employee>(employeesQuery);
+
+  const employeeMap = React.useMemo(() => {
+    if (!employees) return new Map<string, Employee>();
+    return new Map(employees.map(e => [e.id, e]));
+  }, [employees]);
+
+  const isLoading = isLoadingAttendance || isLoadingEmployees;
+
 
   const getStatusVariant = (status: string): 'default' | 'secondary' | 'destructive' | 'outline' => {
     switch (status) {
@@ -110,36 +147,56 @@ export default function AttendancePage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {attendanceRecords.map((record) => (
-                <TableRow key={record.id}>
-                  <TableCell className="font-medium">
-                    {locale === 'ar' ? record.employeeNameAr : record.employeeNameEn}
-                  </TableCell>
-                  <TableCell>{record.date}</TableCell>
-                  <TableCell>{record.checkIn || '---'}</TableCell>
-                  <TableCell>{record.checkOut || '---'}</TableCell>
-                  <TableCell>
-                    <Badge variant={getStatusVariant(record.status)}>
-                      {t(`attendance_page.statuses.${record.status.toLowerCase().replace(' ', '_')}` as any)}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>{record.notes || ''}</TableCell>
-                  <TableCell className="text-right">
-                     <div className="flex justify-end gap-2">
-                        <Button variant="ghost" size="icon">
-                          <FilePen className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="text-destructive hover:text-destructive"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </div>
+              {isLoading ? (
+                <TableRow>
+                  <TableCell colSpan={7} className="h-60 text-center">
+                    <LoaderCircle className="mx-auto animate-spin" />
                   </TableCell>
                 </TableRow>
-              ))}
+              ) : attendance && attendance.length > 0 ? (
+                attendance.map((record) => {
+                  const employee = employeeMap.get(record.employeeId);
+                  return (
+                    <TableRow key={record.id}>
+                      <TableCell className="font-medium">
+                        {employee ? (locale === 'ar' ? employee.nameAr : employee.nameEn) : '...'}
+                      </TableCell>
+                      <TableCell>{record.date}</TableCell>
+                      <TableCell>{record.checkIn || '---'}</TableCell>
+                      <TableCell>{record.checkOut || '---'}</TableCell>
+                      <TableCell>
+                        <Badge variant={getStatusVariant(record.status)}>
+                          {t(`attendance_page.statuses.${record.status.toLowerCase().replace(' ', '_')}` as any)}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>{record.notes || ''}</TableCell>
+                      <TableCell className="text-right">
+                         <div className="flex justify-end gap-2">
+                            <Button variant="ghost" size="icon">
+                              <FilePen className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="text-destructive hover:text-destructive"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })
+              ) : (
+                <TableRow>
+                    <TableCell
+                    colSpan={7}
+                    className="h-60 text-center text-muted-foreground"
+                  >
+                    {t('projects_page.no_data')}
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
         </CardContent>

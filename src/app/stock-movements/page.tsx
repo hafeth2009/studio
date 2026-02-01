@@ -26,12 +26,37 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { useLocale } from '@/hooks/use-locale';
-import { stockMovements } from '@/lib/data';
-import { Home, Printer } from 'lucide-react';
+import { Home, LoaderCircle, Printer } from 'lucide-react';
 import Link from 'next/link';
+import {
+  useFirestore,
+  useCollection,
+  useMemoFirebase,
+  WithId,
+} from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
+
+// This data structure matches the 'Project'/'Measurement' entity
+export type StockMeasurement = {
+  measurementNumber: string;
+  name: string;
+  district: string;
+  receiptDate: string;
+  duration: number;
+  itemsCount: number;
+};
 
 export default function StockMovementsPage() {
   const { t } = useLocale();
+  const firestore = useFirestore();
+  const projectsQuery = useMemoFirebase(
+    () =>
+      firestore
+        ? query(collection(firestore, 'projects'), orderBy('receiptDate', 'desc'))
+        : null,
+    [firestore]
+  );
+  const { data: projects, isLoading } = useCollection<StockMeasurement>(projectsQuery);
 
   return (
     <div className="flex flex-col gap-6">
@@ -71,7 +96,7 @@ export default function StockMovementsPage() {
               <span className="whitespace-nowrap text-sm font-medium">
                 {t('stock_movements_page.measurements_count')}
               </span>
-              <span className="font-bold">1008</span>
+              <span className="font-bold">{projects?.length || 0}</span>
             </div>
             <div className="flex items-center justify-end gap-2 md:col-span-2">
               <Button variant="ghost" size="icon">
@@ -101,7 +126,20 @@ export default function StockMovementsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {stockMovements.map((item, index) => (
+              {isLoading ? (
+                <TableRow>
+                  <TableCell
+                    colSpan={7}
+                    className="h-60 text-center text-muted-foreground"
+                  >
+                    <div className="flex items-center justify-center gap-2">
+                      <LoaderCircle className="h-5 w-5 animate-spin" />
+                      <span>{t('projects_page.loading')}</span>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ) : projects && projects.length > 0 ? (
+                projects.map((item, index) => (
                 <TableRow key={item.id}>
                    <TableCell className="text-center">{index + 1}</TableCell>
                   <TableCell>
@@ -117,11 +155,21 @@ export default function StockMovementsPage() {
                   </TableCell>
                   <TableCell className="text-center">
                     <Badge className="bg-green-600 text-white hover:bg-green-700">
-                      {item.quantity}
+                      {item.itemsCount}
                     </Badge>
                   </TableCell>
                 </TableRow>
-              ))}
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell
+                    colSpan={7}
+                    className="h-60 text-center text-muted-foreground"
+                  >
+                    {t('projects_page.no_data')}
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
         </CardContent>

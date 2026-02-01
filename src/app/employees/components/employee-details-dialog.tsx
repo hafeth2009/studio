@@ -10,12 +10,32 @@ import {
   DialogTrigger,
   DialogFooter,
 } from '@/components/ui/dialog';
-import type { Employee } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { getQualificationSummary } from '@/app/actions';
 import { LoaderCircle, Sparkles } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+
+export type Employee = {
+    id: string;
+    nameAr: string;
+    nameEn: string;
+    branch: string;
+    department: string;
+    jobTitle: string;
+    team: string;
+    nationality: string;
+    email?: string;
+    phone?: string;
+    status: string;
+    photoUrl?: string;
+    mobile?: string;
+    city?: string;
+    neighborhood?: string;
+    street?: string;
+    address?: string;
+    identityNumber?: string;
+  };
 
 interface EmployeeDetailsDialogProps {
   employee: Employee;

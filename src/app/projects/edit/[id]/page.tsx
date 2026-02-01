@@ -80,22 +80,14 @@ export default function EditMeasurementPage() {
     }
   }, [project, form]);
 
-  const onSubmit = async (values: FormData) => {
+  const onSubmit = (values: FormData) => {
     if (!projectDocRef) return;
-    try {
-      await setDocumentNonBlocking(projectDocRef, values, { merge: true });
-      toast({
-        title: t('projects_page.edit_page.toast.success_title'),
-        description: t('projects_page.edit_page.toast.success_description'),
-      });
-      router.push('/projects');
-    } catch (error: any) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: error.message,
-      });
-    }
+    setDocumentNonBlocking(projectDocRef, values, { merge: true });
+    toast({
+      title: t('projects_page.edit_page.toast.success_title'),
+      description: t('projects_page.edit_page.toast.success_description'),
+    });
+    router.push('/projects');
   };
 
   if (isLoading) {

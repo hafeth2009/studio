@@ -75,18 +75,14 @@ export default function EmployeesPage() {
   );
   const { data: employees, isLoading } = useCollection<Employee>(employeesQuery);
 
-  const handleDelete = async (employeeId: string) => {
+  const handleDelete = (employeeId: string) => {
     if (!firestore) return;
     if (window.confirm(t('employees_page.delete_confirm'))) {
-      try {
-        await deleteDocumentNonBlocking(doc(firestore, 'employees', employeeId));
-        toast({
-          title: t('employees_page.delete_toast.success_title'),
-          description: t('employees_page.delete_toast.success_description'),
-        });
-      } catch (error) {
-        // Error is handled globally by FirebaseErrorListener
-      }
+      deleteDocumentNonBlocking(doc(firestore, 'employees', employeeId));
+      toast({
+        title: t('employees_page.delete_toast.success_title'),
+        description: t('employees_page.delete_toast.success_description'),
+      });
     }
   };
 

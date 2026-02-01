@@ -68,9 +68,9 @@ export function CompanyProfileDialog({ children }: CompanyProfileDialogProps) {
     }
   }, [profile, form]);
 
-  const onSubmit = async (values: CompanyProfile) => {
+  const onSubmit = (values: CompanyProfile) => {
     if (!profileDocRef) return;
-    await setDocumentNonBlocking(profileDocRef, values, { merge: true });
+    setDocumentNonBlocking(profileDocRef, values, { merge: true });
     toast({
       title: t('dashboard.company_profile.toast.success_title'),
       description: t('dashboard.company_profile.toast.success_description'),

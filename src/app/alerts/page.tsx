@@ -56,18 +56,14 @@ export default function AlertsPage() {
   );
   const { data: alerts, isLoading } = useCollection<Alert>(alertsQuery);
 
-  const handleDelete = async (alertId: string) => {
+  const handleDelete = (alertId: string) => {
     if (!firestore) return;
     if (window.confirm(t('alerts_page.delete_confirm'))) {
-      try {
-        await deleteDocumentNonBlocking(doc(firestore, 'alerts', alertId));
-        toast({
-          title: t('alerts_page.delete_toast.success_title'),
-          description: t('alerts_page.delete_toast.success_description'),
-        });
-      } catch (error) {
-        // Error is handled globally by FirebaseErrorListener
-      }
+      deleteDocumentNonBlocking(doc(firestore, 'alerts', alertId));
+      toast({
+        title: t('alerts_page.delete_toast.success_title'),
+        description: t('alerts_page.delete_toast.success_description'),
+      });
     }
   };
 

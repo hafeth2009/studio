@@ -151,18 +151,14 @@ export default function EditEmployeePage() {
     }
   };
 
-  const onSubmit = async (values: EmployeeFormData) => {
+  const onSubmit = (values: EmployeeFormData) => {
     if (!employeeDocRef) return;
-    try {
-      await setDocumentNonBlocking(employeeDocRef, { ...values, photoUrl }, { merge: true });
-      toast({
-        title: t('employees_page.edit_page.toast.success_title'),
-        description: t('employees_page.edit_page.toast.success_description'),
-      });
-      router.push(`/employees/view/${employeeId}`);
-    } catch (error: any) {
-      // Error is handled globally by FirebaseErrorListener
-    }
+    setDocumentNonBlocking(employeeDocRef, { ...values, photoUrl }, { merge: true });
+    toast({
+      title: t('employees_page.edit_page.toast.success_title'),
+      description: t('employees_page.edit_page.toast.success_description'),
+    });
+    router.push(`/employees/view/${employeeId}`);
   };
 
   if (isLoading) {

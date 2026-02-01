@@ -1105,5 +1105,22 @@
                 "success_description": "The new sale has been recorded."
             }
         }
+    },
+    "company_returns_page": {
+        "title": "Company Returns",
+        "item_movements_link": "Item Movements",
+        "measurements_count": "Measurements Count",
+        "print_button": "Print",
+        "measurement_number": "Measurement No.",
+        "name": "Name",
+        "district": "District",
+        "description": "Description",
+        "receipt_date": "Receipt Date",
+        "duration": "Duration",
+        "quantity": "Quantity",
+        "table_header_quantity": "Quantity",
+        "table_header_unit": "Unit",
+        "table_header_item_name": "Item Name",
+        "table_header_company_code": "Company Code"
     }
 }

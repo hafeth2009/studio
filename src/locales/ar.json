@@ -1088,5 +1088,22 @@
                 "success_description": "تم تسجيل عملية البيع الجديدة."
             }
         }
+    },
+    "company_returns_page": {
+        "title": "ارجاعات الشركة",
+        "item_movements_link": "حركة الاصناف",
+        "measurements_count": "عدد المقايسات",
+        "print_button": "طباعة",
+        "measurement_number": "رقم المقايسة",
+        "name": "الاسم",
+        "district": "الحي",
+        "description": "المسمي",
+        "receipt_date": "تاريخ استلام المقايسة",
+        "duration": "المدة",
+        "quantity": "الكمية",
+        "table_header_quantity": "الكمية",
+        "table_header_unit": "الوحدة",
+        "table_header_item_name": "اسم الصنف",
+        "table_header_company_code": "كود الشركة"
     }
 }

@@ -442,6 +442,17 @@ service cloud.firestore {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn() || isAdmin();
     }
+    
+    /**
+     * @description Stores stocktaking event records.
+     * @path /stocktakes/{stocktakeId}
+     * @allow (get, list) Any user can read stocktake data.
+     * @allow (write) Any authenticated user can manage stocktakes.
+     */
+    match /stocktakes/{stocktakeId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn() || isAdmin();
+    }
 
     // -------------------------------------------------------------------------
     // User-Specific and Admin Collections

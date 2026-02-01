@@ -1027,6 +1027,27 @@
             "teamId": { "type": "string" }
         },
         "required": ["contractName", "failureNumber", "failureDate", "teamId"]
+    },
+    "Stocktake": {
+      "title": "Stocktake",
+      "type": "object",
+      "description": "Represents a stocktaking or inventory count event.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title or description of the stocktake event."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "The date the stocktake was performed."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "The ID of the user who created the stocktake."
+        }
+      },
+      "required": ["title", "date", "authorId"]
     }
   },
   "auth": {
@@ -1451,6 +1472,16 @@
           "entityName": "EmergencyFailure",
           "schema": { "$ref": "#/backend/entities/EmergencyFailure" },
           "description": "Stores emergency failure reports."
+        }
+      },
+      {
+        "path": "/stocktakes/{stocktakeId}",
+        "definition": {
+          "entityName": "Stocktake",
+          "schema": {
+            "$ref": "#/backend/entities/Stocktake"
+          },
+          "description": "Stores stocktaking event records."
         }
       }
     ],

@@ -1158,5 +1158,48 @@
         "table_header_unit": "الوحدة",
         "table_header_item_name": "اسم الصنف",
         "table_header_company_code": "كود الشركة"
+    },
+    "stocktaking_page": {
+        "title": "الجرد",
+        "add_button": "اضافة جرد جديد",
+        "table": {
+            "title": "العنوان",
+            "date": "التاريخ",
+            "actions": "الإجراءات"
+        },
+        "loading": "جاري تحميل سجلات الجرد...",
+        "no_data": "لم يتم العثور على سجلات جرد.",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف سجل الجرد هذا؟",
+        "delete_toast": {
+            "success_title": "تم حذف الجرد",
+            "success_description": "تم حذف سجل الجرد بنجاح."
+        },
+        "add_page": {
+            "title": "إضافة جرد جديد",
+            "breadcrumb": "إضافة جرد",
+            "form": {
+                "title": "العنوان",
+                "title_placeholder": "مثال: جرد نهاية العام",
+                "date": "التاريخ",
+                "save_button": "حفظ الجرد",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة الجرد",
+                "success_description": "تمت إضافة سجل الجرد الجديد."
+            }
+        },
+        "edit_page": {
+            "title": "تعديل الجرد",
+            "breadcrumb": "تعديل",
+            "loading": "جاري تحميل الجرد...",
+            "form": {
+                "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث الجرد",
+                "success_description": "تم تحديث سجل الجرد."
+            }
+        }
     }
 }

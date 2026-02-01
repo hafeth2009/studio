@@ -353,6 +353,30 @@ service cloud.firestore {
     }
 
     /**
+     * @description Stores material purchase records.
+     * @path /purchases/{purchaseId}
+     * @allow (get, list) Any user can read purchase history.
+     * @allow (create, update, delete) Any authenticated user can manage purchases. Admins also have full access.
+     */
+    match /purchases/{purchaseId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
+     * @description Stores material sale records.
+     * @path /sales/{saleId}
+     * @allow (get, list) Any user can read sale history.
+     * @allow (create, update, delete) Any authenticated user can manage sales. Admins also have full access.
+     */
+    match /sales/{saleId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    }
+
+    /**
      * @description Stores the main company profile.
      * @path /companyProfile/{profileId}
      * @allow (get, list) Any user can read the company profile.

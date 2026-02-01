@@ -822,6 +822,94 @@
         "crNumber",
         "contractorNumber"
       ]
+    },
+    "Purchase": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Purchase",
+      "type": "object",
+      "description": "Represents a purchase of materials.",
+      "properties": {
+        "materialId": {
+          "type": "string",
+          "description": "Reference to the purchased material."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Quantity of the material purchased."
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "Price per unit of the material."
+        },
+        "supplier": {
+          "type": "string",
+          "description": "Name of the supplier."
+        },
+        "purchaseDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date of the purchase."
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "description": "The invoice number for the purchase."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes about the purchase."
+        }
+      },
+      "required": [
+        "materialId",
+        "quantity",
+        "unitPrice",
+        "supplier",
+        "purchaseDate"
+      ]
+    },
+    "Sale": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Sale",
+      "type": "object",
+      "description": "Represents a sale of materials.",
+      "properties": {
+        "materialId": {
+          "type": "string",
+          "description": "Reference to the sold material."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Quantity of the material sold."
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "Price per unit of the material."
+        },
+        "customer": {
+          "type": "string",
+          "description": "Name of the customer."
+        },
+        "saleDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date of the sale."
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "description": "The invoice number for the sale."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes about the sale."
+        }
+      },
+      "required": [
+        "materialId",
+        "quantity",
+        "unitPrice",
+        "customer",
+        "saleDate"
+      ]
     }
   },
   "auth": {
@@ -1164,6 +1252,38 @@
             {
               "name": "profileId",
               "description": "The unique ID for the company profile document (e.g., 'main')."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/purchases/{purchaseId}",
+        "definition": {
+          "entityName": "Purchase",
+          "schema": {
+            "$ref": "#/backend/entities/Purchase"
+          },
+          "description": "Stores material purchase records.",
+          "params": [
+            {
+              "name": "purchaseId",
+              "description": "The unique ID of the purchase."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/sales/{saleId}",
+        "definition": {
+          "entityName": "Sale",
+          "schema": {
+            "$ref": "#/backend/entities/Sale"
+          },
+          "description": "Stores material sale records.",
+          "params": [
+            {
+              "name": "saleId",
+              "description": "The unique ID of the sale."
             }
           ]
         }

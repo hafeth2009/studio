@@ -36,7 +36,9 @@
         "measurements_not_received": "مقايسات لم تستلم",
         "warehouse_balance": "رصيد المستودع",
         "stocktaking": "الجرد",
-        "items": "الاصناف"
+        "items": "الاصناف",
+        "purchases": "المشتريات",
+        "sales": "المبيعات"
     },
     "header": {
         "search_placeholder": "بحث...",
@@ -364,34 +366,24 @@
         },
         "add_movement_button": "حركة مخزون جديدة",
         "add_material_button": "إضافة مادة",
+        "add_warehouse_button": "إضافة مستودع",
         "materials": {
             "title": "المواد",
-            "description": "عرض وإدارة جميع المواد في مخزونك.",
-            "table": {
-                "name": "الاسم",
-                "warehouse": "المستودع",
-                "stock": "المخزون الحالي",
-                "min_stock": "أدنى مخزون",
-                "actions": "إجراءات",
-                "toggle_menu": "تبديل القائمة",
-                "edit": "تعديل",
-                "view_movements": "عرض الحركات"
-            }
+            "description": "عرض وإدارة جميع المواد في مخزونك."
         },
         "warehouses": {
             "title": "المستودعات",
-            "description": "إدارة جميع مستودعاتك ومواقعها.",
-            "table": {
-                "name": "الاسم",
-                "location": "الموقع",
-                "manager": "المدير",
-                "actions": "إجراءات",
-                "toggle_menu": "تبديل القائمة"
-            }
+            "description": "إدارة جميع مستودعاتك ومواقعها."
         },
         "movements": {
             "title": "حركات المخزون",
             "description": "تتبع جميع حركات المخزون (توريد، صرف، إرجاع)."
+        },
+        "purchases": {
+            "description": "تسجيل وتتبع جميع مشتريات المواد."
+        },
+        "sales": {
+            "description": "تسجيل وتتبع جميع مبيعات المواد."
         }
     },
     "hse_page": {
@@ -1005,6 +997,94 @@
             "status": "الحالة",
             "actions": "إجراءات",
             "days": "{count} يوم"
+        }
+    },
+    "purchases_page": {
+        "title": "المشتريات",
+        "breadcrumb": "المشتريات",
+        "add_button": "إضافة عملية شراء",
+        "table": {
+            "material": "المادة",
+            "quantity": "الكمية",
+            "unit_price": "سعر الوحدة",
+            "total_price": "السعر الإجمالي",
+            "supplier": "المورد",
+            "purchase_date": "تاريخ الشراء",
+            "actions": "إجراءات"
+        },
+        "loading": "جاري تحميل المشتريات...",
+        "no_data": "لم يتم العثور على مشتريات.",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف سجل الشراء هذا؟",
+        "delete_toast": {
+            "success_title": "تم حذف الشراء",
+            "success_description": "تم حذف سجل الشراء."
+        },
+        "add_page": {
+            "title": "إضافة عملية شراء جديدة",
+            "breadcrumb": "إضافة شراء",
+            "form": {
+                "material": "المادة",
+                "material_placeholder": "اختر مادة",
+                "quantity": "الكمية",
+                "unit_price": "سعر الوحدة",
+                "supplier": "المورد",
+                "supplier_placeholder": "أدخل اسم المورد",
+                "purchase_date": "تاريخ الشراء",
+                "invoice_number": "رقم الفاتورة (اختياري)",
+                "invoice_number_placeholder": "أدخل رقم الفاتورة",
+                "notes": "ملاحظات (اختياري)",
+                "notes_placeholder": "أدخل أي ملاحظات",
+                "save_button": "حفظ الشراء",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة الشراء",
+                "success_description": "تم تسجيل عملية الشراء الجديدة."
+            }
+        }
+    },
+    "sales_page": {
+        "title": "المبيعات",
+        "breadcrumb": "المبيعات",
+        "add_button": "إضافة عملية بيع",
+        "table": {
+            "material": "المادة",
+            "quantity": "الكمية",
+            "unit_price": "سعر الوحدة",
+            "total_price": "السعر الإجمالي",
+            "customer": "العميل",
+            "sale_date": "تاريخ البيع",
+            "actions": "إجراءات"
+        },
+        "loading": "جاري تحميل المبيعات...",
+        "no_data": "لم يتم العثور على مبيعات.",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف سجل البيع هذا؟",
+        "delete_toast": {
+            "success_title": "تم حذف البيع",
+            "success_description": "تم حذف سجل البيع."
+        },
+        "add_page": {
+            "title": "إضافة عملية بيع جديدة",
+            "breadcrumb": "إضافة بيع",
+            "form": {
+                "material": "المادة",
+                "material_placeholder": "اختر مادة",
+                "quantity": "الكمية",
+                "unit_price": "سعر الوحدة",
+                "customer": "العميل",
+                "customer_placeholder": "أدخل اسم العميل",
+                "sale_date": "تاريخ البيع",
+                "invoice_number": "رقم الفاتورة (اختياري)",
+                "invoice_number_placeholder": "أدخل رقم الفاتورة",
+                "notes": "ملاحظات (اختياري)",
+                "notes_placeholder": "أدخل أي ملاحظات",
+                "save_button": "حفظ البيع",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة البيع",
+                "success_description": "تم تسجيل عملية البيع الجديدة."
+            }
         }
     }
 }

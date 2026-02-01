@@ -933,7 +933,8 @@
             "description": "Description",
             "actions": "Actions",
             "supervisor": "Supervisor",
-            "vehicle": "Vehicle"
+            "vehicle": "Vehicle",
+            "members_count": "Members"
         },
         "loading": "Loading teams...",
         "no_data": "No teams found.",
@@ -973,6 +974,13 @@
                 "success_description": "The team has been updated successfully."
             },
             "loading": "Loading team data..."
+        },
+        "details": {
+            "no_description": "No description provided for this team.",
+            "team_members": "Team Members",
+            "no_members": "No members assigned to this team.",
+            "close_button": "Close",
+            "supervisor": "Supervisor"
         }
     },
     "job_titles_page": {

@@ -933,7 +933,8 @@
             "description": "الوصف",
             "actions": "الإجراءات",
             "supervisor": "المشرف",
-            "vehicle": "السيارة"
+            "vehicle": "السيارة",
+            "members_count": "الأعضاء"
         },
         "loading": "جاري تحميل الفرق...",
         "no_data": "لم يتم العثور على فرق.",
@@ -973,6 +974,13 @@
                 "success_description": "تم تحديث الفريق بنجاح."
             },
             "loading": "جاري تحميل بيانات الفريق..."
+        },
+        "details": {
+            "no_description": "لا يوجد وصف لهذا الفريق.",
+            "team_members": "أعضاء الفريق",
+            "no_members": "لا يوجد أعضاء معينون لهذا الفريق.",
+            "close_button": "إغلاق",
+            "supervisor": "المشرف"
         }
     },
     "job_titles_page": {

@@ -1,6 +1,6 @@
 'use client';
 
-import { FilePen, LoaderCircle, PlusCircle, Trash2 } from 'lucide-react';
+import { Eye, FilePen, LoaderCircle, PlusCircle, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -22,6 +22,7 @@ import {
 import { collection, query, orderBy, doc, deleteDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import React from 'react';
+import { TeamDetailsDialog } from './components/team-details-dialog';
 
 export type Employee = {
   nameAr: string;
@@ -32,6 +33,7 @@ export type Team = {
   description?: string;
   supervisorId?: string;
   vehiclePlateNumber?: string;
+  employeeIds?: string[];
 };
 
 export default function TeamsPage() {
@@ -102,6 +104,7 @@ export default function TeamsPage() {
                 <TableHead>{t('teams_page.table.name')}</TableHead>
                 <TableHead>{t('teams_page.table.supervisor')}</TableHead>
                 <TableHead>{t('teams_page.table.vehicle')}</TableHead>
+                <TableHead className="text-center">{t('teams_page.table.members_count')}</TableHead>
                 <TableHead>{t('teams_page.table.description')}</TableHead>
                 <TableHead className="w-32 text-center">
                   {t('teams_page.table.actions')}
@@ -112,7 +115,7 @@ export default function TeamsPage() {
               {isLoading ? (
                 <TableRow>
                   <TableCell
-                    colSpan={5}
+                    colSpan={6}
                     className="h-60 text-center text-muted-foreground"
                   >
                     <div className="flex items-center justify-center gap-2">
@@ -133,9 +136,17 @@ export default function TeamsPage() {
                      <TableCell>
                       {team.vehiclePlateNumber || 'N/A'}
                     </TableCell>
+                    <TableCell className="text-center">
+                      {team.employeeIds?.length || 0}
+                    </TableCell>
                     <TableCell>{team.description || 'N/A'}</TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex items-center justify-center gap-2">
+                    <TableCell className="text-center">
+                      <div className="flex items-center justify-center gap-1">
+                        <TeamDetailsDialog team={team}>
+                            <Button size="icon" variant="ghost">
+                                <Eye className="h-4 w-4" />
+                            </Button>
+                        </TeamDetailsDialog>
                         <Button asChild size="icon" variant="ghost">
                           <Link href={`/teams/edit/${team.id}`}>
                             <FilePen className="h-4 w-4 text-blue-500" />
@@ -156,7 +167,7 @@ export default function TeamsPage() {
               ) : (
                 <TableRow>
                   <TableCell
-                    colSpan={5}
+                    colSpan={6}
                     className="h-60 text-center text-muted-foreground"
                   >
                     {t('teams_page.no_data')}

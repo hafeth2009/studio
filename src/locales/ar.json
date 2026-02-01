@@ -52,8 +52,8 @@
         "logout": "تسجيل الخروج"
     },
     "sidebar": {
-        "collapse": "طي",
-        "expand": "توسيع"
+        "collapse": "طي الشريط",
+        "expand": "توسيع الشريط"
     },
     "dashboard": {
         "main_screen_title": "الشاشة الرئيسية",
@@ -372,11 +372,28 @@
         "add_warehouse_button": "إضافة مستودع",
         "materials": {
             "title": "المواد",
-            "description": "عرض وإدارة جميع المواد في مخزونك."
+            "description": "عرض وإدارة جميع المواد في مخزونك.",
+            "table": {
+                "name": "الاسم",
+                "warehouse": "المستودع",
+                "stock": "المخزون الحالي",
+                "min_stock": "أدنى مخزون",
+                "actions": "الإجراءات",
+                "toggle_menu": "تبديل القائمة",
+                "edit": "تعديل",
+                "view_movements": "عرض الحركات"
+            }
         },
         "warehouses": {
             "title": "المستودعات",
-            "description": "إدارة جميع مستودعاتك ومواقعها."
+            "description": "إدارة جميع مستودعاتك ومواقعها.",
+            "table": {
+                "name": "الاسم",
+                "location": "الموقع",
+                "manager": "المدير",
+                "actions": "الإجراءات",
+                "toggle_menu": "تبديل القائمة"
+            }
         },
         "movements": {
             "title": "حركات المخزون",
@@ -751,16 +768,22 @@
             "urgent": "عاجل"
         },
         "add_page": {
-            "title": "إضافة تنبيه جديد",
+            "title": "اضافة تنبيه",
             "breadcrumb": "إضافة تنبيه",
             "form": {
-                "title": "العنوان/المحتوى",
-                "title_placeholder": "أدخل محتوى التنبيه",
-                "type": "النوع",
+                "title": "عنوان التنويه",
+                "title_placeholder": "ادخل عنوان التنويه",
+                "description": "الوصف",
+                "description_placeholder": "أدخل الوصف الكامل للتنبيه",
+                "type": "نوع التنبيه",
                 "type_placeholder": "اختر النوع",
                 "start_date": "تاريخ البداية",
                 "end_date": "تاريخ النهاية (اختياري)",
-                "save_button": "حفظ التنبيه",
+                "show_to_departments": "عرض للاقسام",
+                "all_departments": "جميع الاقسام",
+                "show_to_employees": "عرض للموظفين",
+                "all_employees": "جميع الموظفين",
+                "save_button": "حفظ التغيرات",
                 "cancel_button": "إلغاء"
             },
             "toast": {

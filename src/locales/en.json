@@ -768,16 +768,22 @@
             "urgent": "Urgent"
         },
         "add_page": {
-            "title": "Add New Alert",
+            "title": "Add Alert",
             "breadcrumb": "Add Alert",
             "form": {
-                "title": "Title/Content",
-                "title_placeholder": "Enter the alert content",
-                "type": "Type",
+                "title": "Alert Title",
+                "title_placeholder": "Enter the alert title",
+                "description": "Description",
+                "description_placeholder": "Enter the full alert description",
+                "type": "Alert Type",
                 "type_placeholder": "Select a type",
                 "start_date": "Start Date",
                 "end_date": "End Date (Optional)",
-                "save_button": "Save Alert",
+                "show_to_departments": "Show to Departments",
+                "all_departments": "All Departments",
+                "show_to_employees": "Show to Employees",
+                "all_employees": "All Employees",
+                "save_button": "Save Changes",
                 "cancel_button": "Cancel"
             },
             "toast": {

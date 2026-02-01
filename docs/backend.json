@@ -18,6 +18,18 @@
           "type": "string",
           "description": "The title/content of the alert."
         },
+        "description": {
+          "type": "string",
+          "description": "The full description of the alert."
+        },
+        "showToDepartments": {
+          "type": "string",
+          "description": "Which departments to show the alert to."
+        },
+        "showToEmployees": {
+          "type": "string",
+          "description": "Which employees to show the alert to."
+        },
         "authorId": {
           "type": "string",
           "description": "The ID of the user who created the alert."
@@ -45,6 +57,9 @@
       "required": [
         "type",
         "title",
+        "description",
+        "showToDepartments",
+        "showToEmployees",
         "authorId",
         "authorName",
         "createdAt",

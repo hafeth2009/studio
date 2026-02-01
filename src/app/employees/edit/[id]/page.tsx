@@ -135,6 +135,17 @@ export default function EditEmployeePage() {
     }
   }, [employee, form]);
 
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setPhotoUrl(event.target?.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const onSubmit = async (values: EmployeeFormData) => {
     if (!employeeDocRef) return;
     try {
@@ -216,16 +227,10 @@ export default function EditEmployeePage() {
                       <ImageIcon className="size-16 text-muted-foreground" />
                     )}
                   </div>
-                   <Button
-                    type="button"
-                    onClick={() =>
-                      setPhotoUrl(
-                        `https://picsum.photos/seed/${Math.random()}/400`
-                      )
-                    }
-                  >
-                    {t('employees_page.add_page.form.choose_photo')}
-                  </Button>
+                  <div className="grid w-full max-w-xs items-center gap-1.5">
+                    <Label htmlFor="picture">{t('employees_page.add_page.form.choose_photo')}</Label>
+                    <Input id="picture" type="file" accept="image/*" onChange={handlePhotoChange} />
+                  </div>
                 </div>
                 <div className="grid grid-cols-1 gap-6 md:col-span-2 md:order-2">
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">

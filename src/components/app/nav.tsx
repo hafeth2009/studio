@@ -71,6 +71,7 @@ const navItems = [
     labelKey: 'inventory',
     icon: Warehouse,
     subItems: [
+        { href: '/inventory', labelKey: 'inventory_dashboard' },
         { href: '/stock-movements', labelKey: 'stock_movements' },
         { href: '/inventory/issue-item', labelKey: 'issue_item' },
         { href: '/inventory/return-to-warehouse', labelKey: 'return_to_warehouse' },
@@ -80,7 +81,6 @@ const navItems = [
         { href: '/inventory/measurements-not-received', labelKey: 'measurements_not_received' },
         { href: '/inventory/warehouse-balance', labelKey: 'warehouse_balance' },
         { href: '/inventory/stocktaking', labelKey: 'stocktaking' },
-        { href: '/inventory', labelKey: 'items' },
     ],
   },
   { href: '#', labelKey: 'daily_program', icon: CalendarDays },

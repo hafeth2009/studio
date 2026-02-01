@@ -185,6 +185,10 @@
                 "team": "Team Name",
                 "team_placeholder": "Select team",
                 "choose_photo": "Choose Photo",
+                "identity_number": "Identity Number",
+                "identity_number_placeholder": "Enter identity number",
+                "nationality": "Nationality",
+                "nationality_placeholder": "Enter nationality",
                 "save_button": "Save Changes"
             },
             "tabs": {
@@ -239,6 +243,7 @@
             "delete_button": "Delete",
             "job_info_title": "Job Information",
             "contact_info_title": "Contact Information",
+            "identity_info_title": "Identity Information",
             "ai_summary_title": "AI-Powered Summary",
             "generate_summary": "Summarize Qualifications",
             "generating_summary": "Generating...",

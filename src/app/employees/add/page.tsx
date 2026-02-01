@@ -69,6 +69,9 @@ const employeeFormSchema = z.object({
   neighborhood: z.string().optional(),
   street: z.string().optional(),
   address: z.string().optional(),
+  // Residence/ID Tab
+  identityNumber: z.string().min(1, { message: 'Identity number is required'}),
+  nationality: z.string().min(1, { message: 'Nationality is required'}),
 });
 
 type EmployeeFormData = z.infer<typeof employeeFormSchema>;
@@ -96,6 +99,8 @@ export default function AddEmployeePage() {
       neighborhood: '',
       street: '',
       address: '',
+      identityNumber: '',
+      nationality: 'سعودي',
     },
   });
 
@@ -117,7 +122,6 @@ export default function AddEmployeePage() {
       await addDocumentNonBlocking(employeesCollection, {
         ...values,
         status: 'Active', // Default status
-        nationality: 'سعودي', // Default nationality for now
         photoUrl: photoUrl,
       });
       toast({
@@ -450,6 +454,40 @@ export default function AddEmployeePage() {
                             </FormItem>
                         )}
                         />
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            <TabsContent value="residence">
+              <Card>
+                <CardContent className="p-6">
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+                  <FormField
+                      control={form.control}
+                      name="identityNumber"
+                      render={({ field }) => (
+                          <FormItem>
+                          <FormLabel>{t('employees_page.add_page.form.identity_number')}</FormLabel>
+                          <FormControl>
+                              <Input placeholder={t('employees_page.add_page.form.identity_number_placeholder')} {...field} />
+                          </FormControl>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                      />
+                  <FormField
+                      control={form.control}
+                      name="nationality"
+                      render={({ field }) => (
+                          <FormItem>
+                          <FormLabel>{t('employees_page.add_page.form.nationality')}</FormLabel>
+                          <FormControl>
+                              <Input placeholder={t('employees_page.add_page.form.nationality_placeholder')} {...field} />
+                          </FormControl>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                      />
                   </div>
                 </CardContent>
               </Card>

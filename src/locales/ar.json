@@ -185,6 +185,10 @@
                 "team": "اسم الفرقة",
                 "team_placeholder": "اختر الفرقة",
                 "choose_photo": "اختار الصورة",
+                "identity_number": "رقم الهوية / الإقامة",
+                "identity_number_placeholder": "أدخل رقم الهوية",
+                "nationality": "الجنسية",
+                "nationality_placeholder": "أدخل الجنسية",
                 "save_button": "حفظ التغيرات"
             },
             "tabs": {
@@ -239,6 +243,7 @@
             "delete_button": "حذف",
             "job_info_title": "معلومات الوظيفة",
             "contact_info_title": "معلومات التواصل",
+            "identity_info_title": "معلومات الهوية",
             "ai_summary_title": "ملخص بالذكاء الاصطناعي",
             "generate_summary": "تلخيص المؤهلات",
             "generating_summary": "جاري الإنشاء...",

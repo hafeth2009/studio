@@ -150,7 +150,9 @@
         "department",
         "jobTitle",
         "team",
-        "status"
+        "status",
+        "identityNumber",
+        "nationality"
       ]
     },
     "Project": {

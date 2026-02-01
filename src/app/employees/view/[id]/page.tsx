@@ -26,7 +26,8 @@ import {
   User,
   FilePen,
   Trash2,
-  Sparkles
+  Sparkles,
+  Fingerprint
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -38,6 +39,7 @@ import { Separator } from '@/components/ui/separator';
 
 function DetailItem({ label, value, icon }: { label: string; value?: string | null; icon: React.ElementType }) {
     const Icon = icon;
+    if (!value) return null;
     return (
       <div className="flex items-start gap-4">
         <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
@@ -183,14 +185,22 @@ export default function ViewEmployeePage() {
             </div>
         </CardHeader>
         <CardContent className="space-y-8 pt-6">
-            
+            <div className="space-y-4">
+                <h3 className="font-headline text-xl font-semibold">{t('employees_page.view_page.identity_info_title')}</h3>
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    <DetailItem label={t('employees_page.add_page.form.identity_number')} value={employee.identityNumber} icon={Fingerprint} />
+                    <DetailItem label={t('employees_page.add_page.form.nationality')} value={employee.nationality} icon={User} />
+                </div>
+            </div>
+
+            <Separator />
+
             <div className="space-y-4">
                 <h3 className="font-headline text-xl font-semibold">{t('employees_page.view_page.job_info_title')}</h3>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                     <DetailItem label={t('employees_page.add_page.form.branch')} value={employee.branch} icon={Briefcase} />
                     <DetailItem label={t('employees_page.add_page.form.department')} value={employee.department} icon={Briefcase} />
                     <DetailItem label={t('employees_page.add_page.form.team')} value={employee.team} icon={Users} />
-                    <DetailItem label={t('employees_page.table.nationality')} value={employee.nationality} icon={User} />
                 </div>
             </div>
 

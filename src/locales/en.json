@@ -362,7 +362,9 @@
         "tabs": {
             "materials": "Materials",
             "warehouses": "Warehouses",
-            "movements": "Stock Movements"
+            "movements": "Stock Movements",
+            "purchases": "Purchases",
+            "sales": "Sales"
         },
         "add_movement_button": "New Movement",
         "add_material_button": "Add Material",

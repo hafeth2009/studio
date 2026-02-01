@@ -362,7 +362,9 @@
         "tabs": {
             "materials": "المواد",
             "warehouses": "المستودعات",
-            "movements": "حركات المخزون"
+            "movements": "حركات المخزون",
+            "purchases": "المشتريات",
+            "sales": "المبيعات"
         },
         "add_movement_button": "حركة مخزون جديدة",
         "add_material_button": "إضافة مادة",

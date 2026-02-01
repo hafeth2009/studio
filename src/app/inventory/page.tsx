@@ -48,6 +48,7 @@ import {
 import { collection, doc, query, orderBy } from 'firebase/firestore';
 import React from 'react';
 import dayjs from 'dayjs';
+import { useToast } from '@/hooks/use-toast';
 
 // Section-specific types
 export type Material = {
@@ -84,7 +85,7 @@ export type Sale = {
 
 export type MaterialInfo = {
   name: string;
-  unit: string;
+  unitOfMeasure: string;
 };
 
 export default function InventoryPage() {
@@ -433,7 +434,7 @@ function PurchasesTab() {
                   </TableCell>
                   <TableCell>
                     {purchase.quantity}{' '}
-                    {materialMap.get(purchase.materialId)?.unit || ''}
+                    {materialMap.get(purchase.materialId)?.unitOfMeasure || ''}
                   </TableCell>
                   <TableCell>{purchase.unitPrice.toFixed(2)}</TableCell>
                   <TableCell>
@@ -566,7 +567,7 @@ function SalesTab() {
                     </TableCell>
                     <TableCell>
                       {sale.quantity}{' '}
-                      {materialMap.get(sale.materialId)?.unit || ''}
+                      {materialMap.get(sale.materialId)?.unitOfMeasure || ''}
                     </TableCell>
                     <TableCell>{sale.unitPrice.toFixed(2)}</TableCell>
                     <TableCell>

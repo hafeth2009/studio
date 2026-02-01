@@ -27,7 +27,13 @@ import {
   FilePen,
   Trash2,
   Sparkles,
-  Fingerprint
+  Fingerprint,
+  Landmark,
+  FileText as FileTextIcon,
+  Shield,
+  Car,
+  CircleDollarSign,
+  Contact,
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -35,7 +41,7 @@ import type { Employee } from '@/app/employees/page';
 import { getQualificationSummary } from '@/app/actions';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import * as React from 'react';
-import { Separator } from '@/components/ui/separator';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 function DetailItem({ label, value, icon }: { label: string; value?: string | null; icon: React.ElementType }) {
     const Icon = icon;
@@ -54,7 +60,7 @@ function DetailItem({ label, value, icon }: { label: string; value?: string | nu
   }
 
 export default function ViewEmployeePage() {
-  const { t } = useLocale();
+  const { t, dir } = useLocale();
   const firestore = useFirestore();
   const router = useRouter();
   const params = useParams();
@@ -184,48 +190,85 @@ export default function ViewEmployeePage() {
                 </Button>
             </div>
         </CardHeader>
-        <CardContent className="space-y-8 pt-6">
-            <div className="space-y-4">
-                <h3 className="font-headline text-xl font-semibold">{t('employees_page.view_page.identity_info_title')}</h3>
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    <DetailItem label={t('employees_page.add_page.form.identity_number')} value={employee.identityNumber} icon={Fingerprint} />
-                    <DetailItem label={t('employees_page.add_page.form.nationality')} value={employee.nationality} icon={User} />
-                </div>
-            </div>
+      </Card>
+      
+      <Tabs defaultValue="job" dir={dir}>
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9">
+            <TabsTrigger value="job"><Briefcase className="me-2" />{t('employees_page.add_page.tabs.job_data')}</TabsTrigger>
+            <TabsTrigger value="contact"><Contact className="me-2" />{t('employees_page.add_page.tabs.contact')}</TabsTrigger>
+            <TabsTrigger value="residence"><Fingerprint className="me-2" />{t('employees_page.add_page.tabs.residence_id')}</TabsTrigger>
+            <TabsTrigger value="passport"><Landmark className="me-2" />{t('employees_page.add_page.tabs.passport')}</TabsTrigger>
+            <TabsTrigger value="insurance"><FileTextIcon className="me-2" />{t('employees_page.add_page.tabs.insurance')}</TabsTrigger>
+            <TabsTrigger value="security"><Shield className="me-2" />{t('employees_page.add_page.tabs.security_card')}</TabsTrigger>
+            <TabsTrigger value="license"><Car className="me-2" />{t('employees_page.add_page.tabs.license')}</TabsTrigger>
+            <TabsTrigger value="personal"><User className="me-2" />{t('employees_page.add_page.tabs.personal_info')}</TabsTrigger>
+            <TabsTrigger value="financial"><CircleDollarSign className="me-2" />{t('employees_page.add_page.tabs.financial_info')}</TabsTrigger>
+        </TabsList>
 
-            <Separator />
+        <TabsContent value="job">
+            <Card>
+                <CardHeader>
+                    <CardTitle>{t('employees_page.view_page.job_info_title')}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        <DetailItem label={t('employees_page.add_page.form.branch')} value={employee.branch} icon={Briefcase} />
+                        <DetailItem label={t('employees_page.add_page.form.department')} value={employee.department} icon={Briefcase} />
+                        <DetailItem label={t('employees_page.add_page.form.team')} value={employee.team} icon={Users} />
+                        <DetailItem label={t('employees_page.filters.status')} value={employee.status} icon={User} />
+                    </div>
+                </CardContent>
+            </Card>
+        </TabsContent>
 
-            <div className="space-y-4">
-                <h3 className="font-headline text-xl font-semibold">{t('employees_page.view_page.job_info_title')}</h3>
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    <DetailItem label={t('employees_page.add_page.form.branch')} value={employee.branch} icon={Briefcase} />
-                    <DetailItem label={t('employees_page.add_page.form.department')} value={employee.department} icon={Briefcase} />
-                    <DetailItem label={t('employees_page.add_page.form.team')} value={employee.team} icon={Users} />
-                </div>
-            </div>
+        <TabsContent value="contact">
+            <Card>
+                <CardHeader>
+                    <CardTitle>{t('employees_page.view_page.contact_info_title')}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        <DetailItem label={t('employees_page.add_page.contact.mobile')} value={employee.mobile} icon={Phone} />
+                        <DetailItem label={t('employees_page.add_page.contact.phone')} value={employee.phone} icon={Phone} />
+                        <DetailItem label={t('employees_page.add_page.contact.email')} value={employee.email} icon={Mail} />
+                    </div>
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        <DetailItem label={t('employees_page.add_page.contact.city')} value={employee.city} icon={MapPin} />
+                        <DetailItem label={t('employees_page.add_page.contact.neighborhood')} value={employee.neighborhood} icon={MapPin} />
+                        <DetailItem label={t('employees_page.add_page.contact.street')} value={employee.street} icon={MapPin} />
+                        <DetailItem label={t('employees_page.add_page.contact.address')} value={employee.address} icon={MapPin} />
+                    </div>
+                </CardContent>
+            </Card>
+        </TabsContent>
 
-            <Separator />
-            
-            <div className="space-y-4">
-                <h3 className="font-headline text-xl font-semibold">{t('employees_page.view_page.contact_info_title')}</h3>
-                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    <DetailItem label={t('employees_page.add_page.contact.mobile')} value={employee.mobile} icon={Phone} />
-                    <DetailItem label={t('employees_page.add_page.contact.phone')} value={employee.phone} icon={Phone} />
-                    <DetailItem label={t('employees_page.add_page.contact.email')} value={employee.email} icon={Mail} />
-                </div>
-                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    <DetailItem label={t('employees_page.add_page.contact.city')} value={employee.city} icon={MapPin} />
-                    <DetailItem label={t('employees_page.add_page.contact.neighborhood')} value={employee.neighborhood} icon={MapPin} />
-                    <DetailItem label={t('employees_page.add_page.contact.street')} value={employee.street} icon={MapPin} />
-                    <DetailItem label={t('employees_page.add_page.contact.address')} value={employee.address} icon={MapPin} />
-                </div>
-            </div>
+        <TabsContent value="residence">
+            <Card>
+                <CardHeader>
+                    <CardTitle>{t('employees_page.view_page.identity_info_title')}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        <DetailItem label={t('employees_page.add_page.form.identity_number')} value={employee.identityNumber} icon={Fingerprint} />
+                        <DetailItem label={t('employees_page.add_page.form.nationality')} value={employee.nationality} icon={User} />
+                    </div>
+                </CardContent>
+            </Card>
+        </TabsContent>
+        <TabsContent value="passport"><Card><CardHeader><CardTitle>{t('employees_page.add_page.tabs.passport')}</CardTitle></CardHeader><CardContent><p className="text-muted-foreground">{t('coming_soon.description')}</p></CardContent></Card></TabsContent>
+        <TabsContent value="insurance"><Card><CardHeader><CardTitle>{t('employees_page.add_page.tabs.insurance')}</CardTitle></CardHeader><CardContent><p className="text-muted-foreground">{t('coming_soon.description')}</p></CardContent></Card></TabsContent>
+        <TabsContent value="security"><Card><CardHeader><CardTitle>{t('employees_page.add_page.tabs.security_card')}</CardTitle></CardHeader><CardContent><p className="text-muted-foreground">{t('coming_soon.description')}</p></CardContent></Card></TabsContent>
+        <TabsContent value="license"><Card><CardHeader><CardTitle>{t('employees_page.add_page.tabs.license')}</CardTitle></CardHeader><CardContent><p className="text-muted-foreground">{t('coming_soon.description')}</p></CardContent></Card></TabsContent>
+        <TabsContent value="personal"><Card><CardHeader><CardTitle>{t('employees_page.add_page.tabs.personal_info')}</CardTitle></CardHeader><CardContent><p className="text-muted-foreground">{t('coming_soon.description')}</p></CardContent></Card></TabsContent>
+        <TabsContent value="financial"><Card><CardHeader><CardTitle>{t('employees_page.add_page.tabs.financial_info')}</CardTitle></CardHeader><CardContent><p className="text-muted-foreground">{t('coming_soon.description')}</p></CardContent></Card></TabsContent>
+      </Tabs>
 
-             <Separator />
-
-             <div className="space-y-4">
-                <h3 className="font-headline text-xl font-semibold">{t('employees_page.view_page.ai_summary_title')}</h3>
-                <Button onClick={handleGenerateSummary} disabled={isLoadingSummary}>
+      <Card>
+        <CardHeader>
+            <CardTitle className="font-headline">{t('employees_page.view_page.ai_summary_title')}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+             <Button onClick={handleGenerateSummary} disabled={isLoadingSummary}>
                 {isLoadingSummary ? (
                     <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
                 ) : (
@@ -243,8 +286,6 @@ export default function ViewEmployeePage() {
                     </AlertDescription>
                 </Alert>
                 )}
-            </div>
-
         </CardContent>
       </Card>
     </div>

@@ -10,9 +10,22 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { LogOut, Settings, User as UserIcon, Bell, LoaderCircle } from 'lucide-react';
-import { useUser, useAuth, useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query, orderBy, limit } from 'firebase/firestore';
+import {
+  LogOut,
+  Settings,
+  User as UserIcon,
+  Bell,
+  LoaderCircle,
+} from 'lucide-react';
+import {
+  useUser,
+  useAuth,
+  useCollection,
+  useFirestore,
+  useMemoFirebase,
+  useDoc,
+} from '@/firebase';
+import { collection, query, orderBy, limit, doc } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { useLocale } from '@/hooks/use-locale';
@@ -33,64 +46,88 @@ function Notifications() {
     [firestore]
   );
   const { data: alerts, isLoading } = useCollection<AlertType>(alertsQuery);
-  
+
   const formatDate = (date: any) => {
     if (!date) return '';
     if (date.seconds) return dayjs.unix(date.seconds).fromNow();
     if (typeof date === 'string') return dayjs(date).fromNow();
     return '';
   };
-  
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="relative">
-            <Bell className="h-5 w-5" />
-            {!isLoading && alerts && alerts.length > 0 && (
-                <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 justify-center rounded-full p-0 text-xs">
-                    {alerts.length}
-                </Badge>
-            )}
-            <span className="sr-only">Notifications</span>
+          <Bell className="h-5 w-5" />
+          {!isLoading && alerts && alerts.length > 0 && (
+            <Badge
+              variant="destructive"
+              className="absolute -top-1 -right-1 h-5 w-5 justify-center rounded-full p-0 text-xs"
+            >
+              {alerts.length}
+            </Badge>
+          )}
+          <span className="sr-only">Notifications</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-80" align="end">
         <DropdownMenuLabel>{t('user_menu.notifications')}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {isLoading ? (
-            <div className="flex items-center justify-center p-4">
-                <LoaderCircle className="animate-spin" />
-            </div>
+          <div className="flex items-center justify-center p-4">
+            <LoaderCircle className="animate-spin" />
+          </div>
         ) : alerts && alerts.length > 0 ? (
-            <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1">
             {alerts.map((alert) => (
-                <DropdownMenuItem key={alert.id} asChild className="h-auto">
-                    <Link href="/alerts" className="flex flex-col items-start gap-1 whitespace-normal">
-                        <p className="font-medium">{alert.title}</p>
-                        <p className="text-xs text-muted-foreground">{formatDate(alert.createdAt)}</p>
-                    </Link>
-                </DropdownMenuItem>
+              <DropdownMenuItem key={alert.id} asChild className="h-auto">
+                <Link
+                  href="/alerts"
+                  className="flex flex-col items-start gap-1 whitespace-normal"
+                >
+                  <p className="font-medium">{alert.title}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {formatDate(alert.createdAt)}
+                  </p>
+                </Link>
+              </DropdownMenuItem>
             ))}
-            </div>
+          </div>
         ) : (
-            <div className="px-2 py-4 text-center text-sm text-muted-foreground">{t('dashboard.alerts.no_alerts')}</div>
+          <div className="px-2 py-4 text-center text-sm text-muted-foreground">
+            {t('dashboard.alerts.no_alerts')}
+          </div>
         )}
-         <DropdownMenuSeparator />
-         <DropdownMenuItem asChild>
-            <Link href="/alerts" className="flex justify-center">
-                {t('user_menu.view_all_notifications')}
-            </Link>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link href="/alerts" className="flex justify-center">
+            {t('user_menu.view_all_notifications')}
+          </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  )
+  );
 }
+
+type UserProfile = {
+  photoUrl?: string;
+  nameEn?: string;
+  nameAr?: string;
+};
 
 export function UserNav() {
   const { user } = useUser();
   const auth = useAuth();
   const router = useRouter();
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const firestore = useFirestore();
+
+  const employeeDocRef = useMemoFirebase(
+    () => (firestore && user ? doc(firestore, 'employees', user.uid) : null),
+    [firestore, user]
+  );
+  const { data: employeeProfile, isLoading: isLoadingProfile } =
+    useDoc<UserProfile>(employeeDocRef);
 
   const handleLogout = async () => {
     try {
@@ -118,49 +155,62 @@ export function UserNav() {
     return name[0];
   };
 
+  const displayName =
+    locale === 'ar'
+      ? employeeProfile?.nameAr || user.displayName
+      : employeeProfile?.nameEn || user.displayName;
+
+  const photoURL = employeeProfile?.photoUrl || user.photoURL;
+
   return (
-    <div className='flex items-center gap-2'>
-        <Notifications />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-              <Avatar className="h-8 w-8">
-                <AvatarImage src={user.photoURL || ''} alt={user.displayName || 'User'} />
-                <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
-              </Avatar>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56" align="end" forceMount>
-            <DropdownMenuLabel className="font-normal">
-              <div className="flex flex-col space-y-1">
-                <p className="text-sm font-medium leading-none">
-                  {user.displayName || 'عبد العزيز'}
-                </p>
-                <p className="text-xs leading-none text-muted-foreground">
-                  {user.email}
-                </p>
-              </div>
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-              <Link href="/settings">
-                <UserIcon className="me-2 h-4 w-4" />
-                <span>{t('user_menu.profile')}</span>
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link href="/settings">
-                <Settings className="me-2 h-4 w-4" />
-                <span>{t('user_menu.settings')}</span>
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={handleLogout}>
-              <LogOut className="me-2 h-4 w-4" />
-              <span>{t('user_menu.logout')}</span>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+    <div className="flex items-center gap-2">
+      <Notifications />
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+            <Avatar className="h-8 w-8">
+              <AvatarImage src={photoURL || ''} alt={displayName || 'User'} />
+              <AvatarFallback>
+                {isLoadingProfile ? (
+                  <LoaderCircle className="size-4 animate-spin" />
+                ) : (
+                  getInitials(displayName)
+                )}
+              </AvatarFallback>
+            </Avatar>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-56" align="end" forceMount>
+          <DropdownMenuLabel className="font-normal">
+            <div className="flex flex-col space-y-1">
+              <p className="text-sm font-medium leading-none">
+                {displayName || 'عبد العزيز'}
+              </p>
+              <p className="text-xs leading-none text-muted-foreground">
+                {user.email}
+              </p>
+            </div>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem asChild>
+            <Link href="/settings">
+              <UserIcon className="me-2 h-4 w-4" />
+              <span>{t('user_menu.profile')}</span>
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link href="/settings">
+              <Settings className="me-2 h-4 w-4" />
+              <span>{t('user_menu.settings')}</span>
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={handleLogout}>
+            <LogOut className="me-2 h-4 w-4" />
+            <span>{t('user_menu.logout')}</span>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   );
 }

@@ -17,8 +17,10 @@ import {
   useFirestore,
   useCollection,
   useMemoFirebase,
+  deleteDocumentNonBlocking,
 } from '@/firebase';
-import { collection, query, orderBy } from 'firebase/firestore';
+import { collection, query, orderBy, doc } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
 
 export type Branch = {
   name: string;
@@ -28,6 +30,8 @@ export type Branch = {
 export default function CompanyBranchesPage() {
   const { t } = useLocale();
   const firestore = useFirestore();
+  const { toast } = useToast();
+
   const branchesQuery = useMemoFirebase(
     () =>
       firestore
@@ -36,6 +40,17 @@ export default function CompanyBranchesPage() {
     [firestore]
   );
   const { data: branches, isLoading } = useCollection<Branch>(branchesQuery);
+
+  const handleDelete = (id: string) => {
+    if (!firestore) return;
+    if (window.confirm(t('company_branches_page.delete_confirm'))) {
+      deleteDocumentNonBlocking(doc(firestore, 'branches', id));
+      toast({
+        title: t('company_branches_page.delete_toast.success_title'),
+        description: t('company_branches_page.delete_toast.success_description'),
+      });
+    }
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -78,10 +93,12 @@ export default function CompanyBranchesPage() {
                     <TableCell>{branch.city}</TableCell>
                     <TableCell>
                       <div className="flex justify-center gap-2">
-                          <Button variant="ghost" size="icon">
+                          <Button asChild variant="ghost" size="icon">
+                            <Link href={`/company-branches/edit/${branch.id}`}>
                               <FilePen className="h-4 w-4 text-blue-500" />
+                            </Link>
                           </Button>
-                          <Button variant="ghost" size="icon">
+                          <Button variant="ghost" size="icon" onClick={() => handleDelete(branch.id)}>
                               <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
                       </div>

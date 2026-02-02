@@ -32,6 +32,7 @@ import { collection, query, orderBy, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import dayjs from 'dayjs';
+import React from 'react';
 
 // Section-specific types
 export type QualityTeamMember = {
@@ -50,10 +51,10 @@ export type WorkSpecification = {
 };
 
 export type QualityReport = {
+    reportNumber: string;
     projectId: string;
     inspectionDate: any;
     inspectorId: string;
-    // Assuming status is part of the data. If not, this needs adjustment.
     status: 'Passed' | 'Failed';
 };
 
@@ -110,7 +111,18 @@ function InspectionReportsTab() {
         : null,
     [firestore]
   );
-  const { data: qualityReports, isLoading } = useCollection<QualityReport>(reportsQuery);
+  const { data: qualityReports, isLoading: isLoadingReports } = useCollection<QualityReport>(reportsQuery);
+
+  const employeesQuery = useMemoFirebase(() => (firestore ? collection(firestore, 'employees') : null), [firestore]);
+  const { data: employees, isLoading: isLoadingEmployees } = useCollection(employeesQuery);
+
+  const employeeMap = React.useMemo(() => {
+    if (!employees) return new Map();
+    return new Map(employees.map(e => [e.id, e.nameAr]));
+  }, [employees]);
+
+  const isLoading = isLoadingReports || isLoadingEmployees;
+
 
   return (
     <Card>
@@ -123,15 +135,18 @@ function InspectionReportsTab() {
             {t('quality_page.reports.description')}
           </CardDescription>
         </div>
-        <Button size="sm">
-          <PlusCircle className="me-2 h-4 w-4" />
-          {t('quality_page.reports.add_button')}
+        <Button size="sm" asChild>
+          <Link href="/quality/reports/add">
+            <PlusCircle className="me-2 h-4 w-4" />
+            {t('quality_page.reports.add_button')}
+          </Link>
         </Button>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead>{t('quality_page.reports.table.report_number')}</TableHead>
               <TableHead>{t('quality_page.reports.table.project')}</TableHead>
               <TableHead>{t('quality_page.reports.table.date')}</TableHead>
               <TableHead>{t('quality_page.reports.table.inspector')}</TableHead>
@@ -144,16 +159,17 @@ function InspectionReportsTab() {
           <TableBody>
           {isLoading ? (
              <TableRow>
-                <TableCell colSpan={5} className="h-60 text-center">
+                <TableCell colSpan={6} className="h-60 text-center">
                     <LoaderCircle className="mx-auto animate-spin" />
                 </TableCell>
               </TableRow>
           ) : qualityReports && qualityReports.length > 0 ? (
             qualityReports.map((report) => (
               <TableRow key={report.id}>
-                <TableCell className="font-medium">{report.projectId}</TableCell>
+                <TableCell className="font-medium">{report.reportNumber}</TableCell>
+                <TableCell>{report.projectId}</TableCell>
                 <TableCell>{dayjs(report.inspectionDate.toDate()).format('YYYY-MM-DD')}</TableCell>
-                <TableCell>{report.inspectorId}</TableCell>
+                <TableCell>{employeeMap.get(report.inspectorId) || report.inspectorId}</TableCell>
                 <TableCell>
                   <Badge
                     variant={
@@ -166,7 +182,7 @@ function InspectionReportsTab() {
                     }
                   >
                     {t(
-                      `quality_page.reports.status.${report.status.toLowerCase()}`
+                      `quality_page.reports.status.${report.status.toLowerCase()}` as any
                     )}
                   </Badge>
                 </TableCell>
@@ -188,7 +204,7 @@ function InspectionReportsTab() {
             ))
             ) : (
                 <TableRow>
-                    <TableCell colSpan={5} className="h-60 text-center text-muted-foreground">
+                    <TableCell colSpan={6} className="h-60 text-center text-muted-foreground">
                         {t('projects_page.no_data')}
                     </TableCell>
                 </TableRow>
@@ -259,7 +275,7 @@ function NcrTab() {
                         }
                     >
                         {t(
-                        `quality_page.ncr.status.${report.status.toLowerCase()}`
+                        `quality_page.ncr.status.${report.status.toLowerCase()}` as any
                         )}
                     </Badge>
                     </TableCell>

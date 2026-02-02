@@ -559,6 +559,7 @@
             "description": "Log and track all quality inspections.",
             "add_button": "Add Report",
             "table": {
+                "report_number": "Report No.",
                 "project": "Project",
                 "date": "Date",
                 "inspector": "Inspector",
@@ -567,6 +568,28 @@
             "status": {
                 "passed": "Passed",
                 "failed": "Failed"
+            }
+        },
+        "reports_add_page": {
+            "title": "Add Quality Report",
+            "breadcrumb": "Add Report",
+            "form": {
+                "report_number": "Report Number",
+                "report_number_placeholder": "Enter the report number",
+                "inspection_date": "Inspection Date",
+                "project": "Project",
+                "project_placeholder": "Select a project",
+                "inspector": "Inspector",
+                "inspector_placeholder": "Select an inspector",
+                "status": "Status",
+                "description": "Description & Findings",
+                "description_placeholder": "Describe the inspection findings",
+                "save_button": "Save Report",
+                "cancel_button": "Cancel"
+            },
+            "toast": {
+                "success_title": "Report Added",
+                "success_description": "The new quality report has been added."
             }
         },
         "ncr": {

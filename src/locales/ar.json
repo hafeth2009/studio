@@ -16,7 +16,7 @@
         "covenants_properties": "العهد والممتلكات",
         "company_vehicles": "مركبات الشركة",
         "company_branches": "فروع الشركة",
-        "attendance_absence": "الحضور والغياب",
+        "attendance_absence": "الحاضرين والغياب",
         "company_departments": "اقسام الشركة",
         "teams": "الفرق",
         "job_titles": "المسميات الوظيفية",
@@ -559,6 +559,7 @@
             "description": "تسجيل وتتبع جميع فحوصات الجودة.",
             "add_button": "إضافة تقرير",
             "table": {
+                "report_number": "رقم التقرير",
                 "project": "المشروع",
                 "date": "التاريخ",
                 "inspector": "المفتش",
@@ -567,6 +568,28 @@
             "status": {
                 "passed": "ناجح",
                 "failed": "فشل"
+            }
+        },
+        "reports_add_page": {
+            "title": "إضافة تقرير جودة",
+            "breadcrumb": "إضافة تقرير",
+            "form": {
+                "report_number": "رقم التقرير",
+                "report_number_placeholder": "أدخل رقم التقرير",
+                "inspection_date": "تاريخ الفحص",
+                "project": "المشروع",
+                "project_placeholder": "اختر مشروعًا",
+                "inspector": "المفتش",
+                "inspector_placeholder": "اختر مفتشًا",
+                "status": "الحالة",
+                "description": "الوصف والنتائج",
+                "description_placeholder": "صف نتائج الفحص",
+                "save_button": "حفظ التقرير",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة التقرير",
+                "success_description": "تمت إضافة تقرير الجودة الجديد."
             }
         },
         "ncr": {

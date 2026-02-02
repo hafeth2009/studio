@@ -16,7 +16,7 @@
         "covenants_properties": "العهد والممتلكات",
         "company_vehicles": "مركبات الشركة",
         "company_branches": "فروع الشركة",
-        "attendance_absence": "الحاضرين والغائبين",
+        "attendance_absence": "الحضور والغياب",
         "company_departments": "اقسام الشركة",
         "teams": "الفرق",
         "job_titles": "المسميات الوظيفية",
@@ -275,13 +275,9 @@
             },
             "status": "الحالة",
             "tabs": {
-                "passport": "جواز السفر",
-                "insurance": "بيانات التأمين",
-                "security_card": "بطاقة الامن الصناعي",
-                "license": "رخصة القيادة",
-                "personal_info": "معلومات شخصية",
-                "financial_info": "معلومات مالية",
-                "job_data": "بيانات الوظيفة"
+                "job_data": "بيانات الوظيفة",
+                "contact": "التواصل والعنوان",
+                "identity_docs": "الهوية والمستندات"
             }
         }
     },
@@ -309,7 +305,7 @@
             "present": "حاضر",
             "absent": "غائب",
             "late": "متأخر",
-            "on_leave": "إجازة"
+            "on_leave": "في إجازة"
         },
         "add_page": {
             "title": "إضافة سجل حضور",
@@ -331,20 +327,20 @@
     },
     "projects_page": {
         "title": "المقايسات",
-        "add_button": "اضافة مقايسة",
+        "add_button": "إضافة مقايسة",
         "print_button": "طباعة",
         "loading": "جاري التحميل...",
-        "no_data": "لم يتم العثور على مقايسات.",
-        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذه المقايسة؟",
+        "no_data": "لا توجد مقايسات.",
+        "delete_confirm": "هل أنت متأكد من حذف هذه المقايسة؟",
         "delete_toast": {
             "success_title": "تم حذف المقايسة",
             "success_description": "تم حذف المقايسة بنجاح."
         },
         "filters": {
             "measurement_number": "رقم المقايسة",
-            "item": "البند",
-            "categories": "الاصناف",
-            "receipt_date": "تاريخ استلام المقايسة",
+            "item": "بند",
+            "categories": "فئات",
+            "receipt_date": "تاريخ الاستلام",
             "measurement_type": "نوع المقايسة",
             "city": "المدينة",
             "district": "الحي",
@@ -352,7 +348,7 @@
             "status": "الحالة",
             "contract": "العقد",
             "smart_meters": "عدادات ذكية",
-            "current_release": "اطلاق تيار",
+            "current_release": "الإصدار الحالي",
             "measurements_count": "عدد المقايسات",
             "all": "الكل",
             "under_execution": "تحت التنفيذ"
@@ -363,19 +359,19 @@
             "name": "الاسم",
             "city": "المدينة",
             "district": "الحي",
-            "receipt_date": "تاريخ استلام المقايسة",
+            "receipt_date": "تاريخ الاستلام",
             "duration": "المدة",
-            "measurement_type": "نوع المقايسة",
+            "measurement_type": "النوع",
             "status": "الحالة",
-            "completion_percentage": "نسبة الانجاز",
+            "completion_percentage": "نسبة الإنجاز",
             "materials_percentage": "نسبة المواد",
             "items": "البنود",
-            "notes": "الملاحظات",
+            "notes": "ملاحظات",
             "actions": "إجراءات",
             "actions_construction": "إنشاءات",
             "actions_timeline": "الجدول الزمني",
             "actions_print": "طباعة",
-            "actions_program": "البرنامج"
+            "actions_program": "برنامج"
         },
         "status": {
             "under_execution": "تحت التنفيذ"
@@ -384,7 +380,7 @@
             "aerial": "هوائي",
             "ground": "أرضي"
         },
-        "measurement_category": "ض.ع.",
+        "measurement_category": "فئة",
         "add_page": {
             "title": "إضافة مقايسة جديدة",
             "breadcrumb": "إضافة مقايسة",
@@ -401,8 +397,8 @@
                 "duration": "المدة (بالأيام)",
                 "type": "نوع المقايسة",
                 "type_placeholder": "اختر النوع",
-                "category": "الصنف",
-                "category_placeholder": "أدخل الصنف",
+                "category": "الفئة",
+                "category_placeholder": "أدخل الفئة",
                 "status": "الحالة",
                 "status_placeholder": "أدخل الحالة",
                 "save_button": "حفظ المقايسة",
@@ -428,7 +424,7 @@
         "view_page": {
             "title": "عرض المقايسة",
             "loading": "جاري تحميل تفاصيل المقايسة...",
-            "not_found": "لم يتم العثور على المقايسة.",
+            "not_found": "المقايسة غير موجودة.",
             "back_to_projects": "العودة إلى قائمة المقايسات",
             "edit_button": "تعديل",
             "delete_button": "حذف",
@@ -439,22 +435,22 @@
         "tabs": {
             "materials": "المواد",
             "warehouses": "المستودعات",
-            "movements": "حركات المخزون",
+            "movements": "حركة المخزون",
             "purchases": "المشتريات",
             "sales": "المبيعات"
         },
-        "add_movement_button": "حركة مخزون جديدة",
+        "add_movement_button": "حركة جديدة",
         "add_material_button": "إضافة مادة",
         "add_warehouse_button": "إضافة مستودع",
         "materials": {
             "title": "المواد",
-            "description": "عرض وإدارة جميع المواد في مخزونك.",
+            "description": "عرض وإدارة جميع المواد في المخزون الخاص بك.",
             "table": {
                 "name": "الاسم",
                 "warehouse": "المستودع",
                 "stock": "المخزون الحالي",
                 "min_stock": "أدنى مخزون",
-                "actions": "الإجراءات",
+                "actions": "إجراءات",
                 "toggle_menu": "تبديل القائمة",
                 "edit": "تعديل",
                 "view_movements": "عرض الحركات"
@@ -462,18 +458,18 @@
         },
         "warehouses": {
             "title": "المستودعات",
-            "description": "إدارة جميع مستودعاتك ومواقعها.",
+            "description": "إدارة جميع المستودعات ومواقعها.",
             "table": {
                 "name": "الاسم",
                 "location": "الموقع",
                 "manager": "المدير",
-                "actions": "الإجراءات",
+                "actions": "إجراءات",
                 "toggle_menu": "تبديل القائمة"
             }
         },
         "movements": {
             "title": "حركات المخزون",
-            "description": "تتبع جميع حركات المخزون (توريد، صرف، إرجاع)."
+            "description": "تتبع جميع معاملات المخزون (توريد، صرف، إرجاع)."
         },
         "purchases": {
             "description": "تسجيل وتتبع جميع مشتريات المواد."
@@ -493,7 +489,7 @@
         },
         "accidents": {
             "title": "تقارير الحوادث",
-            "description": "تسجيل وتتبع جميع حوادث مكان العمل.",
+            "description": "تسجيل وتتبع جميع حوادث العمل.",
             "add_button": "إضافة حادث",
             "table": {
                 "project": "المشروع",
@@ -532,11 +528,11 @@
                 "title": "إضافة تصريح عمل جديد",
                 "permit_number": "رقم التصريح",
                 "permit_number_placeholder": "أدخل رقم التصريح",
-                "issuer": "مصدر التصريح",
+                "issuer": "صدر التصريح",
                 "receiver": "مستلم التصريح",
                 "select_employee_placeholder": "اختر موظف...",
-                "start_date": "تاريخ فتح التصريح",
-                "end_date": "تاريخ إغلاق التصريح",
+                "start_date": "تاريخ البدء",
+                "end_date": "تاريخ الانتهاء",
                 "upload_image": "تحميل صورة التصريح",
                 "save_button": "حفظ التصريح",
                 "cancel_button": "إلغاء"
@@ -560,7 +556,7 @@
         },
         "reports": {
             "title": "تقارير فحص الجودة",
-            "description": "تسجيل وتتبع جميع عمليات فحص الجودة.",
+            "description": "تسجيل وتتبع جميع فحوصات الجودة.",
             "add_button": "إضافة تقرير",
             "table": {
                 "project": "المشروع",
@@ -576,9 +572,9 @@
         "ncr": {
             "title": "تقارير عدم المطابقة (NCRs)",
             "description": "إدارة ومعالجة جميع تقارير عدم المطابقة.",
-            "add_button": "إضافة تقرير عدم مطابقة",
+            "add_button": "إضافة NCR",
             "table": {
-                "id": "المعرف",
+                "id": "الرقم",
                 "project": "المشروع",
                 "date": "التاريخ",
                 "status": "الحالة"
@@ -590,20 +586,20 @@
         },
         "team": {
             "title": "فريق الجودة",
-            "description": "إدارة أعضاء فريق ضمان الجودة الخاص بك.",
+            "description": "إدارة أعضاء فريق ضمان الجودة.",
             "add_button": "إضافة عضو",
             "table": {
                 "name": "الاسم",
                 "role": "الدور"
             },
-            "delete_confirm": "هل أنت متأكد أنك تريد إزالة هذا العضو من الفريق؟",
+            "delete_confirm": "هل أنت متأكد من إزالة هذا العضو من الفريق؟",
             "delete_toast_success_title": "تمت إزالة العضو",
             "delete_toast_success_description": "تمت إزالة عضو الفريق بنجاح.",
             "loading": "جاري تحميل أعضاء الفريق..."
         },
         "specifications": {
             "title": "مواصفات العمل",
-            "description": "إدارة مواصفات العمل للشركة السعودية للكهرباء للأعمال الكهربائية والمدنية.",
+            "description": "إدارة مواصفات العمل لشركة الكهرباء السعودية للأعمال الكهربائية والمدنية.",
             "add_button": "إضافة مواصفة",
             "table": {
                 "title": "العنوان",
@@ -612,10 +608,10 @@
                 "created_at": "تاريخ الإنشاء"
             },
             "types": {
-                "electrical": "كهربائية",
-                "civil": "مدنية"
+                "electrical": "كهربائي",
+                "civil": "مدني"
             },
-            "delete_confirm": "هل أنت متأكد أنك تريد حذف هذه المواصفة؟",
+            "delete_confirm": "هل أنت متأكد من حذف هذه المواصفة؟",
             "delete_toast_success_title": "تم حذف المواصفة",
             "delete_toast_success_description": "تم حذف مواصفة العمل بنجاح.",
             "loading": "جاري تحميل المواصفات..."
@@ -658,14 +654,14 @@
             "breadcrumb": "إضافة مواصفة",
             "form": {
                 "title": "عنوان المواصفة",
-                "title_placeholder": "مثال: تركيب الكابلات الأرضية",
+                "title_placeholder": "مثال: تركيب الكابلات تحت الأرض",
                 "description": "الوصف",
                 "description_placeholder": "ملخص موجز للمواصفة",
                 "type": "النوع",
                 "type_placeholder": "اختر النوع",
                 "types": {
-                    "electrical": "كهربائية",
-                    "civil": "مدنية"
+                    "electrical": "كهربائي",
+                    "civil": "مدني"
                 },
                 "save_button": "حفظ المواصفة",
                 "cancel_button": "إلغاء"
@@ -691,13 +687,13 @@
     "emergency_failures_page": {
         "title": "أعطال الطوارئ",
         "breadcrumb": "أعطال الطوارئ",
-        "add_failure_button": "اضافة عطل",
+        "add_failure_button": "إضافة عطل",
         "print_button": "طباعة",
         "filters": {
             "failure_number": "رقم العطل",
-            "work_order_number": "رقم امر العمل",
-            "item": "البند",
-            "categories": "الاصناف",
+            "work_order_number": "رقم أمر العمل",
+            "item": "بند",
+            "categories": "فئات",
             "failure_date": "تاريخ العطل",
             "failures_count": "عدد الأعطال",
             "failure_type": "نوع العطل",
@@ -710,45 +706,45 @@
         "table": {
             "select_all": "تحديد الكل",
             "failure_number": "رقم العطل",
-            "work_order_number": "رقم امر العمل",
+            "work_order_number": "رقم أمر العمل",
             "failure_date": "تاريخ العطل",
             "failure_type": "نوع العطل",
-            "category": "ض. م.",
+            "category": "الفئة",
             "status": "الحالة",
-            "completion_percentage": "نسبة الانجاز",
+            "completion_percentage": "نسبة الإنجاز",
             "materials_percentage": "نسبة المواد",
             "items": "البنود",
-            "notes": "الملاحظات",
+            "notes": "ملاحظات",
             "actions": "إجراءات"
         },
         "add_failure": {
-            "title": "اضافة عطل",
+            "title": "إضافة عطل",
             "contract_name": "اسم العقد",
             "contract_placeholder": "العقد",
-            "riyadh_contract": "إدارة كهرباء منطقة الرياض - لعام ١",
+            "riyadh_contract": "إدارة كهرباء منطقة الرياض - السنة الأولى",
             "measurement_type": "نوع المقايسة",
             "measurement_type_aerial": "هوائي",
-            "measurement_type_category": "ض.ع.",
+            "measurement_type_category": "فئة",
             "failure_number": "رقم العطل",
             "failure_number_placeholder": "رقم العطل",
             "failure_date": "تاريخ العطل",
             "failure_date_placeholder": "تاريخ العطل",
             "warehouse": "المستودع",
-            "warehouse_none": "بدون",
-            "work_order_number": "رقم امر العمل",
-            "work_order_number_placeholder": "رقم امر العمل",
+            "warehouse_none": "لا يوجد",
+            "work_order_number": "رقم أمر العمل",
+            "work_order_number_placeholder": "رقم أمر العمل",
             "team": "الفريق",
-            "team_admin": "اداري",
-            "team_ground_admin": "الارض اداري",
-            "team_ground": "الارضي",
-            "team_aerial": "الهوائي",
+            "team_admin": "إداري",
+            "team_ground_admin": "إداري أرضي",
+            "team_ground": "أرضي",
+            "team_aerial": "هوائي",
             "save_button": "حفظ التغييرات"
         }
     },
     "covenants_page": {
         "title": "العهد والممتلكات",
-        "add_covenant": "اضافة عهدة",
-        "covenants_by_employee": "العهد حسب الموظفين",
+        "add_covenant": "إضافة عهدة",
+        "covenants_by_employee": "عهد الموظفين",
         "print": "طباعة",
         "handover_covenant": "تسليم عهدة",
         "recipient_employee": "الموظف المستلم",
@@ -758,70 +754,70 @@
         "table_unit": "الوحدة",
         "table_quantity": "الكمية",
         "table_price": "السعر",
-        "table_total": "الاجمالي",
-        "no_items": "لا توجد بنود.",
+        "table_total": "الإجمالي",
+        "no_items": "لا توجد عناصر.",
         "add_page": {
-            "title": "اضافة عهدة",
-            "breadcrumb": "اضافة عهدة",
+            "title": "إضافة عهدة",
+            "breadcrumb": "إضافة عهدة",
             "form": {
                 "code": "الكود",
                 "name": "اسم العهدة",
                 "quantity": "الكمية",
                 "unit": "الوحدة",
                 "price": "السعر",
-                "save_button": "حفظ التغيرات"
+                "save_button": "حفظ التغييرات"
             },
             "toast": {
                 "success_title": "تمت إضافة العهدة",
-                "success_description": "تمت إضافة العهدة الجديدة بنجاح."
+                "success_description": "تمت إضافة عنصر العهدة الجديد بنجاح."
             }
         }
     },
     "company_vehicles_page": {
         "title": "مركبات الشركة",
-        "add_vehicle": "اضافة سيارة",
+        "add_vehicle": "إضافة مركبة",
         "print": "طباعة",
         "table": {
             "image": "صورة",
-            "vehicle_code": "كود السيارة",
+            "vehicle_code": "كود المركبة",
             "plate_number": "رقم اللوحة",
             "brand": "الماركة",
             "description": "الوصف",
             "model": "الموديل",
-            "end_date": "تاريخ النهاية",
+            "end_date": "تاريخ الانتهاء",
             "actions": "إجراءات"
         },
         "add_page": {
-            "title": "اضافة سيارة",
-            "breadcrumb": "اضافة سيارة",
+            "title": "إضافة مركبة",
+            "breadcrumb": "إضافة مركبة",
             "form": {
-                "vehicle_code": "كود السيارة",
+                "vehicle_code": "كود المركبة",
                 "plate_number": "رقم اللوحة",
-                "vehicle_status": "حالة السيارة",
+                "vehicle_status": "حالة المركبة",
                 "brand": "الماركة",
                 "model": "الموديل",
                 "description": "الوصف",
-                "manufacturing_year": "سنة التصنيع",
-                "end_date": "تاريخ النهاية",
+                "manufacturing_year": "سنة الصنع",
+                "end_date": "تاريخ الانتهاء",
                 "serial_number": "الرقم التسلسلي",
                 "inspection_cert_number": "رقم شهادة الفحص الدوري",
-                "chassis_number": "رقم الهيكل",
+                "chassis_number": "رقم الشاسيه",
                 "color": "اللون",
                 "vehicle_type": "نوع المركبة",
                 "registration": "التسجيل",
-                "choose_photo": "اختار الصورة",
-                "save_button": "حفظ التغيرات"
+                "choose_photo": "اختر صورة",
+                "save_button": "حفظ التغييرات"
             }
         }
     },
     "alerts_page": {
-        "title": "تنبيهات وأخبار",
+        "title": "التنبيهات والأخبار",
         "search_placeholder": "بحث",
         "search_button": "بحث",
-        "archive_button": "ارشيف التنبيهات",
-        "add_button": "اضافة تنبيه",
+        "archive_button": "أرشفة التنبيهات",
+        "add_button": "إضافة تنبيه",
         "no_data": "لا توجد تنبيهات.",
-        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذا التنبيه؟",
+        "delete_confirm": "هل أنت متأكد من حذف هذا التنبيه؟",
         "delete_toast": {
             "success_title": "تم حذف التنبيه",
             "success_description": "تم حذف التنبيه بنجاح.",
@@ -829,10 +825,10 @@
             "error_description": "حدثت مشكلة أثناء حذف التنبيه."
         },
         "table": {
-            "title": "عنوان التنويه",
-            "start_date": "تاريخ البداية",
-            "end_date": "تاريخ النهاية",
-            "added_by": "اضيف بواسطة: {author} [{time} {date}]",
+            "title": "عنوان التنبيه",
+            "start_date": "تاريخ البدء",
+            "end_date": "تاريخ الانتهاء",
+            "added_by": "أضيف بواسطة: {author} [{time} {date}]",
             "author_and_date": "بواسطة {author} في {date}",
             "program": "برنامج",
             "undefined": "غير محدد",
@@ -843,22 +839,22 @@
             "urgent": "عاجل"
         },
         "add_page": {
-            "title": "اضافة تنبيه",
+            "title": "إضافة تنبيه",
             "breadcrumb": "إضافة تنبيه",
             "form": {
-                "title": "عنوان التنويه",
-                "title_placeholder": "ادخل عنوان التنويه",
+                "title": "عنوان التنبيه",
+                "title_placeholder": "أدخل عنوان التنبيه",
                 "description": "الوصف",
-                "description_placeholder": "أدخل الوصف الكامل للتنبيه",
+                "description_placeholder": "أدخل وصف التنبيه الكامل",
                 "type": "نوع التنبيه",
-                "type_placeholder": "اختر النوع",
-                "start_date": "تاريخ البداية",
-                "end_date": "تاريخ النهاية (اختياري)",
-                "show_to_departments": "عرض للاقسام",
-                "all_departments": "جميع الاقسام",
+                "type_placeholder": "اختر نوعًا",
+                "start_date": "تاريخ البدء",
+                "end_date": "تاريخ الانتهاء (اختياري)",
+                "show_to_departments": "عرض للأقسام",
+                "all_departments": "جميع الأقسام",
                 "show_to_employees": "عرض للموظفين",
                 "all_employees": "جميع الموظفين",
-                "save_button": "حفظ التغيرات",
+                "save_button": "حفظ التغييرات",
                 "cancel_button": "إلغاء"
             },
             "toast": {
@@ -868,31 +864,31 @@
         },
         "view": {
             "comments": "التعليقات",
-            "add_comment_placeholder": "اكتب تعليقاً...",
+            "add_comment_placeholder": "اكتب تعليقًا...",
             "post_comment": "نشر التعليق",
             "no_comments": "لا توجد تعليقات حتى الآن. كن أول من يرد.",
             "not_found": "التنبيه غير موجود",
             "back_to_alerts": "العودة إلى التنبيهات",
-            "comment_error_title": "لم يتمكن من نشر التعليق"
+            "comment_error_title": "تعذر نشر التعليق"
         },
         "unread_indicator": "غير مقروء"
     },
     "company_branches_page": {
         "title": "فروع الشركة",
-        "add_branch_button": "اضافة فرع",
+        "add_branch_button": "إضافة فرع",
         "table": {
             "branch_name": "اسم الفرع",
             "city": "المدينة",
-            "actions": "الإجراءات"
+            "actions": "إجراءات"
         },
         "add_page": {
-            "title": "اضافة فرع جديد",
-            "breadcrumb": "اضافة فرع",
+            "title": "إضافة فرع جديد",
+            "breadcrumb": "إضافة فرع",
             "form": {
                 "branch_name": "اسم الفرع",
-                "branch_name_placeholder": "ادخل اسم الفرع",
+                "branch_name_placeholder": "أدخل اسم الفرع",
                 "city": "المدينة",
-                "city_placeholder": "ادخل اسم المدينة",
+                "city_placeholder": "أدخل المدينة",
                 "save_button": "حفظ التغييرات",
                 "cancel_button": "إلغاء"
             }
@@ -903,7 +899,7 @@
         "description": "إدارة إعدادات النظام والمستخدمين والأمان.",
         "user_management": {
             "title": "إدارة المستخدمين",
-            "description": "منح أو إلغاء امتيازات المسؤول للمستخدمين.",
+            "description": "منح أو إلغاء صلاحيات المسؤول للمستخدمين.",
             "table": {
                 "name": "الاسم",
                 "email": "البريد الإلكتروني",
@@ -911,34 +907,34 @@
                 "admin": "مسؤول"
             },
             "toast": {
-                "grant_success_title": "تم منح الامتيازات",
+                "grant_success_title": "تم منح الصلاحيات",
                 "grant_success_description": "{name} هو الآن مسؤول.",
-                "revoke_success_title": "تم إلغاء الامتيازات",
+                "revoke_success_title": "تم إلغاء الصلاحيات",
                 "revoke_success_description": "تم إلغاء حقوق المسؤول لـ {name}.",
                 "error_title": "حدث خطأ"
             }
         },
         "system_settings": {
             "title": "إعدادات النظام",
-            "description": "تكوين الإعدادات العامة للتطبيق.",
-            "coming_soon": "سيتم هنا عرض خيارات لإدارة أنواع الأعطال، فئات المقايسات، والمزيد."
+            "description": "تكوين إعدادات التطبيق العامة.",
+            "coming_soon": "ستكون هنا خيارات لإدارة أنواع الأعطال وفئات المقايسات والمزيد."
         },
         "security_log": {
             "title": "سجل الأمان",
-            "description": "مراجعة الإجراءات الهامة التي تمت في النظام.",
-            "coming_soon": "سيتم هنا عرض سجل بالتغييرات الهامة مثل منح الصلاحيات وحذف البيانات."
+            "description": "مراجعة الإجراءات الهامة المتخذة في النظام.",
+            "coming_soon": "سيكون هنا سجل للتغييرات الهامة مثل منح الأذونات وحذف البيانات."
         },
         "bootstrap": {
             "title": "إعداد المسؤول الأول",
-            "description": "لا يوجد مسؤولون في النظام. قم بإعداد حسابك كأول مسؤول للبدء.",
-            "cta_button": "اجعلني المسؤول",
+            "description": "لا يوجد مسؤولون في النظام. قم بإعداد حسابك كمسؤول أول للبدء.",
+            "cta_button": "اجعلني مسؤولاً",
             "default_name_ar": "المسؤول الأول",
             "default_name_en": "First Admin",
             "toast": {
-                "success_title": "تم إعداد المسؤول بنجاح",
+                "success_title": "نجاح إعداد المسؤول",
                 "success_description": "أنت الآن المسؤول الأول للنظام.",
                 "error_title": "حدث خطأ",
-                "error_description": "لم نتمكن من إعداد حساب المسؤول. يرجى المحاولة مرة أخرى."
+                "error_description": "لم نتمكن من إعداد حساب المسؤول الخاص بك. يرجى المحاولة مرة أخرى."
             }
         }
     },
@@ -952,7 +948,7 @@
             "measurement_number": "رقم المقايسة",
             "name": "الاسم",
             "district": "الحي",
-            "receipt_date": "تاريخ استلام المقايسة",
+            "receipt_date": "تاريخ الاستلام",
             "duration": "المدة",
             "quantity": "الكمية"
         },
@@ -960,37 +956,37 @@
         "search": "بحث..."
     },
     "return_to_warehouse_page": {
-        "title": "اعادة للمستودع",
-        "breadcrumb": "اعادة للمستودع",
+        "title": "إعادة للمستودع",
+        "breadcrumb": "إعادة للمستودع",
         "main": "الرئيسية",
         "by_program": "حسب البرنامج",
         "daily_program": "البرنامج اليومي",
-        "no_items_available": "لايتوفر بنود ملغية"
+        "no_items_available": "لا توجد أصناف ملغاة متاحة"
     },
     "issue_item_page": {
         "title": "حركة الاصناف",
         "breadcrumb": "اخراج صنف",
         "subtitle": "اخراج صنف",
-        "team_name": "اسم الفرقة",
+        "team_name": "اسم الفريق",
         "by_measurement": {
-            "title": "حسب المقايسة",
+            "title": "بالمقايسة",
             "measurement_number": "رقم المقايسة",
-            "search_placeholder": "ابحث عن مقايسة"
+            "search_placeholder": "بحث عن مقايسة"
         },
         "by_material": {
-            "title": "حسب المادة",
+            "title": "بالمادة",
             "company_code": "كود الشركة",
-            "search_placeholder": "ابحث عن مادة"
+            "search_placeholder": "بحث عن مادة"
         },
         "by_program": {
-            "title": "حسب البرنامج",
+            "title": "بالبرنامج",
             "daily_program": "البرنامج اليومي"
         }
     },
     "teams_page": {
         "title": "الفرق",
         "add_team_button": "إضافة فريق",
-        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذا الفريق؟",
+        "delete_confirm": "هل أنت متأكد من حذف هذا الفريق؟",
         "delete_toast": {
             "success_title": "تم حذف الفريق",
             "success_description": "تم حذف الفريق بنجاح.",
@@ -1000,13 +996,13 @@
         "table": {
             "name": "الاسم",
             "description": "الوصف",
-            "actions": "الإجراءات",
+            "actions": "إجراءات",
             "supervisor": "المشرف",
-            "vehicle": "السيارة",
+            "vehicle": "المركبة",
             "members_count": "الأعضاء"
         },
         "loading": "جاري تحميل الفرق...",
-        "no_data": "لم يتم العثور على فرق.",
+        "no_data": "لا توجد فرق.",
         "add_page": {
             "title": "إضافة فريق جديد",
             "breadcrumb": "إضافة فريق",
@@ -1015,13 +1011,13 @@
                 "name_placeholder": "أدخل اسم الفريق",
                 "description": "الوصف (اختياري)",
                 "description_placeholder": "أدخل وصفًا موجزًا",
-                "supervisor": "مشرف الفرقة",
+                "supervisor": "مشرف الفريق",
                 "supervisor_placeholder": "اختر مشرفًا",
                 "site_engineer": "مهندس الموقع",
                 "site_engineer_placeholder": "اختر مهندسًا",
-                "driver": "سائق السيارة",
+                "driver": "سائق المركبة",
                 "driver_placeholder": "اختر سائقًا",
-                "vehicle_plate": "رقم لوحة السيارة",
+                "vehicle_plate": "رقم لوحة المركبة",
                 "vehicle_plate_placeholder": "أدخل رقم اللوحة",
                 "team_members": "أعضاء الفريق",
                 "save_button": "حفظ الفريق",
@@ -1055,7 +1051,7 @@
     "job_titles_page": {
         "title": "المسميات الوظيفية",
         "add_job_title_button": "إضافة مسمى وظيفي",
-        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذا المسمى الوظيفي؟",
+        "delete_confirm": "هل أنت متأكد من حذف هذا المسمى الوظيفي؟",
         "delete_toast": {
             "success_title": "تم حذف المسمى الوظيفي",
             "success_description": "تم حذف المسمى الوظيفي بنجاح.",
@@ -1065,10 +1061,10 @@
         "table": {
             "name": "الاسم",
             "description": "الوصف",
-            "actions": "الإجراءات"
+            "actions": "إجراءات"
         },
         "loading": "جاري تحميل المسميات الوظيفية...",
-        "no_data": "لم يتم العثور على مسميات وظيفية.",
+        "no_data": "لا توجد مسميات وظيفية.",
         "add_page": {
             "title": "إضافة مسمى وظيفي جديد",
             "breadcrumb": "إضافة مسمى وظيفي",
@@ -1099,23 +1095,23 @@
         }
     },
     "material_distribution_plan_page": {
-        "title": "مخطط توزيع المواد",
+        "title": "خطة توزيع المواد",
         "filters": {
             "placeholder1": "بحث...",
             "status": "الحالة",
-            "not_distributed": "لم يتم توزيعها",
-            "distributed": "تم توزيعها",
+            "not_distributed": "لم توزع",
+            "distributed": "وزعت",
             "all": "الكل",
-            "sort_by_date": "تاريخ الاضافة"
+            "sort_by_date": "ترتيب حسب التاريخ"
         },
         "table": {
             "measurement_number": "رقم المقايسة",
             "name": "الاسم",
-            "receipt_date": "تاريخ استلام المقايسة",
+            "receipt_date": "تاريخ الاستلام",
             "duration": "المدة",
             "status": "الحالة",
             "actions": "إجراءات",
-            "days": "{count} يوم"
+            "days": "{count} أيام"
         }
     },
     "purchases_page": {
@@ -1132,15 +1128,15 @@
             "actions": "إجراءات"
         },
         "loading": "جاري تحميل المشتريات...",
-        "no_data": "لم يتم العثور على مشتريات.",
-        "delete_confirm": "هل أنت متأكد أنك تريد حذف سجل الشراء هذا؟",
+        "no_data": "لا توجد مشتريات.",
+        "delete_confirm": "هل أنت متأكد من حذف سجل الشراء هذا؟",
         "delete_toast": {
             "success_title": "تم حذف الشراء",
             "success_description": "تم حذف سجل الشراء."
         },
         "add_page": {
             "title": "إضافة عملية شراء جديدة",
-            "breadcrumb": "إضافة شراء",
+            "breadcrumb": "إضافة عملية شراء",
             "form": {
                 "material": "المادة",
                 "material_placeholder": "اختر مادة",
@@ -1176,15 +1172,15 @@
             "actions": "إجراءات"
         },
         "loading": "جاري تحميل المبيعات...",
-        "no_data": "لم يتم العثور على مبيعات.",
-        "delete_confirm": "هل أنت متأكد أنك تريد حذف سجل البيع هذا؟",
+        "no_data": "لا توجد مبيعات.",
+        "delete_confirm": "هل أنت متأكد من حذف سجل البيع هذا؟",
         "delete_toast": {
             "success_title": "تم حذف البيع",
             "success_description": "تم حذف سجل البيع."
         },
         "add_page": {
             "title": "إضافة عملية بيع جديدة",
-            "breadcrumb": "إضافة بيع",
+            "breadcrumb": "إضافة عملية بيع",
             "form": {
                 "material": "المادة",
                 "material_placeholder": "اختر مادة",
@@ -1214,8 +1210,8 @@
         "measurement_number": "رقم المقايسة",
         "name": "الاسم",
         "district": "الحي",
-        "description": "المسمي",
-        "receipt_date": "تاريخ استلام المقايسة",
+        "description": "الوصف",
+        "receipt_date": "تاريخ الاستلام",
         "duration": "المدة",
         "quantity": "الكمية",
         "table_header_quantity": "الكمية",
@@ -1225,18 +1221,18 @@
     },
     "stocktaking_page": {
         "title": "الجرد",
-        "add_button": "اضافة جرد جديد",
+        "add_button": "إضافة جرد جديد",
         "table": {
             "title": "العنوان",
             "date": "التاريخ",
-            "actions": "الإجراءات"
+            "actions": "إجراءات"
         },
-        "loading": "جاري تحميل سجلات الجرد...",
-        "no_data": "لم يتم العثور على سجلات جرد.",
-        "delete_confirm": "هل أنت متأكد أنك تريد حذف سجل الجرد هذا؟",
+        "loading": "جاري تحميل الجرود...",
+        "no_data": "لا توجد جرود.",
+        "delete_confirm": "هل أنت متأكد من حذف سجل الجرد هذا؟",
         "delete_toast": {
             "success_title": "تم حذف الجرد",
-            "success_description": "تم حذف سجل الجرد بنجاح."
+            "success_description": "تم حذف سجل الجرد."
         },
         "add_page": {
             "title": "إضافة جرد جديد",
@@ -1281,7 +1277,7 @@
         },
         "preferences": {
             "title": "التفضيلات",
-            "description": "إدارة لغة وسمة التطبيق.",
+            "description": "إدارة لغة التطبيق والسمة.",
             "language": "اللغة",
             "theme": "السمة",
             "light": "فاتح",

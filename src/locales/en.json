@@ -275,13 +275,9 @@
             },
             "status": "Status",
             "tabs": {
-                "passport": "Passport",
-                "insurance": "Insurance Data",
-                "security_card": "Industrial Security Card",
-                "license": "Driving License",
-                "personal_info": "Personal Info",
-                "financial_info": "Financial Info",
-                "job_data": "Job Data"
+                "job_data": "Job Information",
+                "contact": "Contact & Address",
+                "identity_docs": "Identity & Documents"
             }
         }
     },

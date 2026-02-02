@@ -52,6 +52,13 @@
           "type": "string",
           "format": "date",
           "description": "The end date for the alert's relevance. Can be empty."
+        },
+        "readBy": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of user IDs who have read the alert."
         }
       },
       "required": [
@@ -1059,6 +1066,41 @@
         }
       },
       "required": ["title", "date", "authorId"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "type": "object",
+      "description": "Represents a comment on an alert.",
+      "properties": {
+        "alertId": {
+          "type": "string",
+          "description": "The ID of the alert this comment belongs to."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "The ID of the user who wrote the comment."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "The display name of the user who wrote the comment."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content of the comment."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the comment was created."
+        }
+      },
+      "required": [
+        "alertId",
+        "authorId",
+        "authorName",
+        "content",
+        "createdAt"
+      ]
     }
   },
   "auth": {
@@ -1355,6 +1397,16 @@
               "description": "The unique ID of the alert."
             }
           ]
+        }
+      },
+      {
+        "path": "/alerts/{alertId}/comments/{commentId}",
+        "definition": {
+          "entityName": "Comment",
+          "schema": {
+            "$ref": "#/backend/entities/Comment"
+          },
+          "description": "Stores comments for a specific alert."
         }
       },
       {

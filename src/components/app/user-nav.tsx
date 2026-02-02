@@ -31,12 +31,23 @@ import { useRouter } from 'next/navigation';
 import { useLocale } from '@/hooks/use-locale';
 import { Badge } from '../ui/badge';
 import Link from 'next/link';
-import type { Alert as AlertType } from '@/app/alerts/page';
 import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import { useMemo } from 'react';
+
+dayjs.extend(relativeTime);
+
+type AlertType = {
+  id: string;
+  title: string;
+  createdAt: any;
+  readBy?: string[];
+};
 
 function Notifications() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const firestore = useFirestore();
+  const { user } = useUser();
 
   const alertsQuery = useMemoFirebase(
     () =>
@@ -47,11 +58,16 @@ function Notifications() {
   );
   const { data: alerts, isLoading } = useCollection<AlertType>(alertsQuery);
 
+  const unreadAlerts = useMemo(() => {
+    if (!alerts || !user) return [];
+    return alerts.filter(alert => !alert.readBy?.includes(user.uid));
+  }, [alerts, user]);
+
+
   const formatDate = (date: any) => {
     if (!date) return '';
-    if (date.seconds) return dayjs.unix(date.seconds).fromNow();
-    if (typeof date === 'string') return dayjs(date).fromNow();
-    return '';
+    const d = date.seconds ? dayjs.unix(date.seconds) : dayjs(date);
+    return d.locale(locale).fromNow();
   };
 
   return (
@@ -59,12 +75,12 @@ function Notifications() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="relative">
           <Bell className="h-5 w-5" />
-          {!isLoading && alerts && alerts.length > 0 && (
+          {!isLoading && unreadAlerts && unreadAlerts.length > 0 && (
             <Badge
               variant="destructive"
               className="absolute -top-1 -right-1 h-5 w-5 justify-center rounded-full p-0 text-xs"
             >
-              {alerts.length}
+              {unreadAlerts.length}
             </Badge>
           )}
           <span className="sr-only">Notifications</span>
@@ -77,12 +93,12 @@ function Notifications() {
           <div className="flex items-center justify-center p-4">
             <LoaderCircle className="animate-spin" />
           </div>
-        ) : alerts && alerts.length > 0 ? (
+        ) : unreadAlerts && unreadAlerts.length > 0 ? (
           <div className="flex flex-col gap-1">
-            {alerts.map((alert) => (
+            {unreadAlerts.map((alert) => (
               <DropdownMenuItem key={alert.id} asChild className="h-auto">
                 <Link
-                  href="/alerts"
+                  href={`/alerts/view/${alert.id}`}
                   className="flex flex-col items-start gap-1 whitespace-normal"
                 >
                   <p className="font-medium">{alert.title}</p>

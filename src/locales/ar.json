@@ -865,7 +865,17 @@
                 "success_title": "تمت إضافة التنبيه",
                 "success_description": "تمت إضافة التنبيه الجديد بنجاح."
             }
-        }
+        },
+        "view": {
+            "comments": "التعليقات",
+            "add_comment_placeholder": "اكتب تعليقاً...",
+            "post_comment": "نشر التعليق",
+            "no_comments": "لا توجد تعليقات حتى الآن. كن أول من يرد.",
+            "not_found": "التنبيه غير موجود",
+            "back_to_alerts": "العودة إلى التنبيهات",
+            "comment_error_title": "لم يتمكن من نشر التعليق"
+        },
+        "unread_indicator": "غير مقروء"
     },
     "company_branches_page": {
         "title": "فروع الشركة",

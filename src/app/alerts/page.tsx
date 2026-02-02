@@ -17,18 +17,20 @@ import {
   Plus,
   Trash2,
   Search,
+  Circle,
 } from 'lucide-react';
 import {
   useFirestore,
   useCollection,
   useMemoFirebase,
-  WithId,
   deleteDocumentNonBlocking,
+  useUser,
 } from '@/firebase';
 import { collection, doc, query, orderBy } from 'firebase/firestore';
 import dayjs from 'dayjs';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 export type Alert = {
   type: 'Alert' | 'Urgent';
@@ -40,12 +42,14 @@ export type Alert = {
   } | string;
   startDate: string;
   endDate?: string;
+  readBy?: string[];
 };
 
 export default function AlertsPage() {
   const { t } = useLocale();
   const firestore = useFirestore();
   const { toast } = useToast();
+  const { user } = useUser();
 
   const alertsQuery = useMemoFirebase(
     () =>
@@ -135,9 +139,14 @@ export default function AlertsPage() {
               </TableRow>
             ) : alerts && alerts.length > 0 ? (
               alerts.map((alert) => (
-                <TableRow key={alert.id}>
+                <TableRow key={alert.id} className={cn(!alert.readBy?.includes(user?.uid || '') && "bg-primary/5 dark:bg-primary/10")}>
                   <TableCell>
-                    <p className="font-medium text-foreground">{alert.title}</p>
+                     <Link href={`/alerts/view/${alert.id}`} className="flex items-center gap-2 font-medium text-foreground hover:underline">
+                        {!alert.readBy?.includes(user?.uid || '') && (
+                            <Circle className="size-2.5 fill-current text-primary" aria-label={t('alerts_page.unread_indicator')} />
+                        )}
+                        <p className="flex-1">{alert.title}</p>
+                    </Link>
                   </TableCell>
                   <TableCell>
                     {dayjs(alert.startDate).format('YYYY-MM-DD')}

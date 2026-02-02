@@ -865,7 +865,17 @@
                 "success_title": "Alert Added",
                 "success_description": "The new alert has been successfully added."
             }
-        }
+        },
+        "view": {
+            "comments": "Comments",
+            "add_comment_placeholder": "Write a comment...",
+            "post_comment": "Post Comment",
+            "no_comments": "No comments yet. Be the first to reply.",
+            "not_found": "Alert Not Found",
+            "back_to_alerts": "Back to Alerts",
+            "comment_error_title": "Could not post comment"
+        },
+        "unread_indicator": "Unread"
     },
     "company_branches_page": {
         "title": "Company Branches",

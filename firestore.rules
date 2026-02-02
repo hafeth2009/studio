@@ -326,6 +326,16 @@ service cloud.firestore {
       allow get, list: if true;
       allow create: if isSignedIn() || isAdmin();
       allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+
+      /**
+       * @description Stores comments for a specific alert.
+       * @path /alerts/{alertId}/comments/{commentId}
+       * @allow (read, write) Any signed-in user can read and write comments.
+       * @principle Allows authenticated users to interact with comments on public alerts.
+       */
+      match /comments/{commentId} {
+        allow read, write: if isSignedIn();
+      }
     }
 
     /**

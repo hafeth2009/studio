@@ -672,7 +672,10 @@ export default function EditEmployeePage() {
                 </Card>
             </TabsContent>
           </Tabs>
-          <div className="flex justify-start">
+          <div className="flex justify-start gap-2">
+            <Button type="button" variant="outline" onClick={() => router.back()}>
+              {t('edit_page.form.cancel_button')}
+            </Button>
             <Button type="submit" disabled={form.formState.isSubmitting}>
               {form.formState.isSubmitting && <LoaderCircle className="me-2 size-4 animate-spin" />}
               {t('employees_page.edit_page.form.save_button')}

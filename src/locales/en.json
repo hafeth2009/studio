@@ -1,4 +1,10 @@
 {
+    "edit_page": {
+        "form": {
+            "save_button": "Save Changes",
+            "cancel_button": "Cancel"
+        }
+    },
     "nav": {
         "dashboard": "Dashboard",
         "employees": "Employees",
@@ -1326,5 +1332,3 @@
         }
     }
 }
-
-    

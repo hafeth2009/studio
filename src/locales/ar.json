@@ -1,4 +1,10 @@
 {
+    "edit_page": {
+        "form": {
+            "save_button": "حفظ التغييرات",
+            "cancel_button": "إلغاء"
+        }
+    },
     "nav": {
         "dashboard": "لوحة التحكم",
         "employees": "الموظفين",
@@ -1326,5 +1332,3 @@
         }
     }
 }
-
-    

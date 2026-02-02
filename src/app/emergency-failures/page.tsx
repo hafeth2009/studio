@@ -14,12 +14,6 @@ import {
   CardContent,
   CardHeader,
 } from '@/components/ui/card';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -37,7 +31,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useLocale } from '@/hooks/use-locale';
-import { emergencyFailures } from '@/lib/data';
 import {
   Eye,
   FilePen,
@@ -46,13 +39,44 @@ import {
   PlusCircle,
   Printer,
   Trash2,
+  LoaderCircle,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ProgressCircle } from '@/components/ui/progress-circle';
+import {
+  useFirestore,
+  useCollection,
+  WithId,
+  useMemoFirebase,
+} from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
+
+export type EmergencyFailure = {
+  failureNumber: string;
+  workOrderNumber?: string;
+  failureDate: string;
+  failureType: string;
+  category: string;
+  status: string;
+  completionPercentage?: number;
+  materialsPercentage?: number;
+  itemsCount: number;
+};
+
 
 export default function EmergencyFailuresPage() {
   const { t, dir } = useLocale();
+  const firestore = useFirestore();
+  const failuresQuery = useMemoFirebase(
+    () =>
+      firestore
+        ? query(collection(firestore, 'emergencyFailures'), orderBy('failureDate', 'desc'))
+        : null,
+    [firestore]
+  );
+  const { data: emergencyFailures, isLoading } = useCollection<EmergencyFailure>(failuresQuery);
+
 
   return (
     <div className="flex flex-col gap-6">
@@ -116,7 +140,7 @@ export default function EmergencyFailuresPage() {
             />
              <div className="flex items-center gap-2 rounded-md border border-input bg-background px-3 text-sm text-muted-foreground">
                 <span>{t('emergency_failures_page.filters.failures_count')}:</span>
-                <span className="font-bold text-foreground">450</span>
+                <span className="font-bold text-foreground">{emergencyFailures?.length || 0}</span>
             </div>
             <Select>
               <SelectTrigger>
@@ -200,46 +224,63 @@ export default function EmergencyFailuresPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {emergencyFailures.map((failure) => (
-                <TableRow key={failure.id}>
-                  <TableCell>
-                    <Checkbox aria-label={`Select failure ${failure.failureNumber}`} />
-                  </TableCell>
-                  <TableCell>
-                    <Link href="#" className="font-medium text-primary hover:underline">
-                      {failure.failureNumber}
-                    </Link>
-                  </TableCell>
-                  <TableCell>{failure.workOrderNumber || 'N/A'}</TableCell>
-                  <TableCell>{failure.failureDate}</TableCell>
-                  <TableCell>{failure.failureType}</TableCell>
-                  <TableCell>{failure.category}</TableCell>
-                  <TableCell>{failure.status}</TableCell>
-                  <TableCell>
-                    <ProgressCircle percentage={failure.completionPercentage} size={40} strokeWidth={4} />
-                  </TableCell>
-                  <TableCell>
-                    <ProgressCircle percentage={failure.materialsPercentage} size={40} strokeWidth={4} />
-                  </TableCell>
-                  <TableCell>{failure.itemsCount}</TableCell>
-                  <TableCell>
-                    <div className="flex items-center justify-center gap-1">
-                      <Button variant="ghost" size="icon">
-                        <Pin className="size-4" />
-                      </Button>
-                      <Button variant="ghost" size="icon">
-                        <FilePen className="size-4" />
-                      </Button>
-                      <Button variant="ghost" size="icon">
-                        <Trash2 className="size-4 text-destructive" />
-                      </Button>
-                       <Button variant="ghost" size="icon">
-                        <Eye className="size-4" />
-                      </Button>
-                    </div>
+              {isLoading ? (
+                <TableRow>
+                    <TableCell colSpan={11} className="h-60 text-center">
+                        <LoaderCircle className="mx-auto animate-spin" />
+                    </TableCell>
+                </TableRow>
+              ) : emergencyFailures && emergencyFailures.length > 0 ? (
+                emergencyFailures.map((failure) => (
+                    <TableRow key={failure.id}>
+                    <TableCell>
+                        <Checkbox aria-label={`Select failure ${failure.failureNumber}`} />
+                    </TableCell>
+                    <TableCell>
+                        <Link href="#" className="font-medium text-primary hover:underline">
+                        {failure.failureNumber}
+                        </Link>
+                    </TableCell>
+                    <TableCell>{failure.workOrderNumber || 'N/A'}</TableCell>
+                    <TableCell>{failure.failureDate}</TableCell>
+                    <TableCell>{failure.failureType}</TableCell>
+                    <TableCell>{failure.category}</TableCell>
+                    <TableCell>{failure.status}</TableCell>
+                    <TableCell>
+                        <ProgressCircle percentage={failure.completionPercentage || 0} size={40} strokeWidth={4} />
+                    </TableCell>
+                    <TableCell>
+                        <ProgressCircle percentage={failure.materialsPercentage || 0} size={40} strokeWidth={4} />
+                    </TableCell>
+                    <TableCell>{failure.itemsCount}</TableCell>
+                    <TableCell>
+                        <div className="flex items-center justify-center gap-1">
+                        <Button variant="ghost" size="icon">
+                            <Pin className="size-4" />
+                        </Button>
+                        <Button variant="ghost" size="icon">
+                            <FilePen className="size-4" />
+                        </Button>
+                        <Button variant="ghost" size="icon">
+                            <Trash2 className="size-4 text-destructive" />
+                        </Button>
+                        <Button variant="ghost" size="icon">
+                            <Eye className="size-4" />
+                        </Button>
+                        </div>
+                    </TableCell>
+                    </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                    <TableCell
+                    colSpan={11}
+                    className="h-60 text-center text-muted-foreground"
+                  >
+                    {t('projects_page.no_data')}
                   </TableCell>
                 </TableRow>
-              ))}
+              )}
             </TableBody>
           </Table>
         </CardContent>

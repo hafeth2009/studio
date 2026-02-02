@@ -1031,20 +1031,24 @@
         "required": ["employeeId", "date", "status"]
     },
     "EmergencyFailure": {
-        "title": "Emergency Failure",
-        "type": "object",
-        "description": "Represents an emergency failure report.",
-        "properties": {
-            "contractName": { "type": "string" },
-            "measurementType": { "type": "string" },
-            "measurementCategory": { "type": "string" },
-            "failureNumber": { "type": "string" },
-            "failureDate": { "type": "string", "format": "date" },
-            "warehouse": { "type": "string" },
-            "workOrderNumber": { "type": "string" },
-            "teamId": { "type": "string" }
-        },
-        "required": ["contractName", "failureNumber", "failureDate", "teamId"]
+      "title": "Emergency Failure",
+      "type": "object",
+      "description": "Represents an emergency failure report.",
+      "properties": {
+        "contractName": { "type": "string" },
+        "failureType": { "type": "string", "description": "Type of failure." },
+        "category": { "type": "string", "description": "Category of the failure." },
+        "failureNumber": { "type": "string" },
+        "failureDate": { "type": "string", "format": "date" },
+        "warehouse": { "type": "string" },
+        "workOrderNumber": { "type": "string" },
+        "teamId": { "type": "string" },
+        "status": { "type": "string" },
+        "completionPercentage": { "type": "number" },
+        "materialsPercentage": { "type": "number" },
+        "itemsCount": { "type": "number" }
+      },
+      "required": ["contractName", "failureNumber", "failureDate", "teamId", "failureType", "category", "status"]
     },
     "Stocktake": {
       "title": "Stocktake",

@@ -30,19 +30,19 @@ import {
   Building,
   Globe,
   Contact,
+  Calendar,
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import type { Employee } from '@/app/employees/page';
 import { getQualificationSummary } from '@/app/actions';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import * as React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 
-function DetailItem({ label, value, icon }: { label: string; value?: string | null; icon: React.ElementType }) {
+function DetailItem({ label, value, icon }: { label: string; value?: string | number | null; icon: React.ElementType }) {
     const Icon = icon;
-    if (!value) return null;
+    if (!value && typeof value !== 'number') return null;
     return (
       <div className="flex items-start gap-4">
         <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
@@ -50,11 +50,33 @@ function DetailItem({ label, value, icon }: { label: string; value?: string | nu
         </div>
         <div>
           <p className="text-sm text-muted-foreground">{label}</p>
-          <p className="font-medium">{value || 'N/A'}</p>
+          <p className="font-semibold">{value}</p>
         </div>
       </div>
     );
   }
+
+export type Employee = {
+    nameAr: string;
+    nameEn: string;
+    employeeNumber?: string;
+    dateOfBirth?: string;
+    branch: string;
+    department: string;
+    jobTitle: string;
+    team: string;
+    nationality: string;
+    email?: string;
+    phone?: string;
+    status: string;
+    photoUrl?: string;
+    mobile?: string;
+    city?: string;
+    neighborhood?: string;
+    street?: string;
+    address?: string;
+    identityNumber?: string;
+  };
 
 export default function ViewEmployeePage() {
   const { t } = useLocale();
@@ -170,7 +192,8 @@ export default function ViewEmployeePage() {
                 <Badge variant={employee.status === 'Active' ? 'default' : 'secondary'} className="mb-2">{employee.status}</Badge>
                 <h1 className="text-3xl font-bold font-headline">{employee.nameAr}</h1>
                 <p className="text-lg text-muted-foreground">{employee.nameEn}</p>
-                <p className="text-primary font-medium">{employee.jobTitle}</p>
+                <p className="text-lg text-primary font-medium">{employee.jobTitle}</p>
+                {employee.employeeNumber && <p className="text-sm text-muted-foreground">#{employee.employeeNumber}</p>}
             </div>
              <div className="flex w-full shrink-0 flex-col gap-2 md:w-auto">
                 <Button asChild>
@@ -216,6 +239,7 @@ export default function ViewEmployeePage() {
                     <DetailItem label={t('employees_page.add_page.contact.email')} value={employee.email} icon={Mail} />
                     <DetailItem label={t('employees_page.add_page.contact.city')} value={employee.city} icon={MapPin} />
                     <DetailItem label={t('employees_page.add_page.contact.neighborhood')} value={employee.neighborhood} icon={MapPin} />
+                    <DetailItem label={t('employees_page.add_page.contact.street')} value={employee.street} icon={MapPin} />
                     <DetailItem label={t('employees_page.add_page.contact.address')} value={employee.address} icon={MapPin} />
                 </CardContent>
             </Card>
@@ -229,6 +253,7 @@ export default function ViewEmployeePage() {
                     <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                         <DetailItem label={t('employees_page.add_page.form.identity_number')} value={employee.identityNumber} icon={Fingerprint} />
                         <DetailItem label={t('employees_page.add_page.form.nationality')} value={employee.nationality} icon={Globe} />
+                        <DetailItem label={t('auth.dob_label')} value={employee.dateOfBirth} icon={Calendar} />
                     </CardContent>
                 </Card>
                  <Card>

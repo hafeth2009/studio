@@ -346,6 +346,26 @@
                 "notes_placeholder": "أدخل أي ملاحظات",
                 "save_button": "حفظ السجل",
                 "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة السجل",
+                "success_description": "تمت إضافة سجل الحضور الجديد بنجاح."
+            }
+        },
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذا السجل؟",
+        "delete_toast": {
+            "success_title": "تم حذف السجل",
+            "success_description": "تم حذف سجل الحضور بنجاح."
+        },
+        "edit_page": {
+            "title": "تعديل سجل الحضور",
+            "breadcrumb": "تعديل سجل",
+            "form": {
+                "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث السجل",
+                "success_description": "تم تحديث سجل الحضور بنجاح."
             }
         }
     },

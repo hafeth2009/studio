@@ -1,5 +1,13 @@
 'use client';
 
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { useFirestore, addDocumentNonBlocking, useCollection, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
+import { useRouter } from 'next/navigation';
+import { useLocale } from '@/hooks/use-locale';
+import { useToast } from '@/hooks/use-toast';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -10,8 +18,8 @@ import {
 } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import {
   Select,
@@ -20,17 +28,51 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { useLocale } from '@/hooks/use-locale';
-import { Home } from 'lucide-react';
+import { Home, LoaderCircle } from 'lucide-react';
 import Link from 'next/link';
-import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
+
+const formSchema = z.object({
+  employeeId: z.string().min(1, 'Employee is required'),
+  date: z.string().min(1, 'Date is required'),
+  checkIn: z.string().optional(),
+  checkOut: z.string().optional(),
+  status: z.enum(['Present', 'Absent', 'Late', 'On Leave']),
+  notes: z.string().optional(),
+});
+
+type FormData = z.infer<typeof formSchema>;
 
 export default function AddAttendancePage() {
-  const { t } = useLocale();
+  const { t, dir } = useLocale();
   const firestore = useFirestore();
+  const router = useRouter();
+  const { toast } = useToast();
+
   const employeesQuery = useMemoFirebase(() => firestore ? collection(firestore, 'employees') : null, [firestore]);
   const { data: employees, isLoading: isLoadingEmployees } = useCollection(employeesQuery);
+
+  const form = useForm<FormData>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      employeeId: '',
+      date: new Date().toISOString().split('T')[0],
+      checkIn: '',
+      checkOut: '',
+      status: 'Present',
+      notes: '',
+    },
+  });
+
+  const onSubmit = (values: FormData) => {
+    if (!firestore) return;
+    const attendanceCollection = collection(firestore, 'attendance');
+    addDocumentNonBlocking(attendanceCollection, values);
+    toast({
+      title: t('attendance_page.add_page.toast.success_title'),
+      description: t('attendance_page.add_page.toast.success_description'),
+    });
+    router.push('/attendance');
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -66,60 +108,111 @@ export default function AddAttendancePage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <form className="grid max-w-lg gap-6">
-             <div className="grid gap-2">
-                <Label htmlFor="employee">{t('attendance_page.add_page.form.employee')}</Label>
-                <Select dir="rtl" disabled={isLoadingEmployees}>
-                  <SelectTrigger id="employee">
-                    <SelectValue placeholder={t('attendance_page.add_page.form.employee_placeholder')} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {employees?.map((employee) => (
-                      <SelectItem key={employee.id} value={employee.id}>
-                        {employee.nameAr}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="date">{t('attendance_page.add_page.form.date')}</Label>
-              <Input id="date" type="date" />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-                <div className="grid gap-2">
-                    <Label htmlFor="check-in">{t('attendance_page.add_page.form.check_in')}</Label>
-                    <Input id="check-in" type="time" />
-                </div>
-                 <div className="grid gap-2">
-                    <Label htmlFor="check-out">{t('attendance_page.add_page.form.check_out')}</Label>
-                    <Input id="check-out" type="time" />
-                </div>
-            </div>
-             <div className="grid gap-2">
-                <Label htmlFor="status">{t('attendance_page.add_page.form.status')}</Label>
-                <Select dir="rtl">
-                  <SelectTrigger id="status">
-                    <SelectValue placeholder={t('attendance_page.add_page.form.status_placeholder')} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="present">{t('attendance_page.statuses.present')}</SelectItem>
-                    <SelectItem value="absent">{t('attendance_page.statuses.absent')}</SelectItem>
-                    <SelectItem value="late">{t('attendance_page.statuses.late')}</SelectItem>
-                    <SelectItem value="on_leave">{t('attendance_page.statuses.on_leave')}</SelectItem>
-                  </SelectContent>
-                </Select>
-            </div>
-             <div className="grid gap-2">
-              <Label htmlFor="notes">{t('attendance_page.add_page.form.notes')}</Label>
-              <Textarea id="notes" placeholder={t('attendance_page.add_page.form.notes_placeholder')} />
-            </div>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="grid max-w-lg gap-6">
+              <FormField
+                control={form.control}
+                name="employeeId"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('attendance_page.add_page.form.employee')}</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value} dir={dir} disabled={isLoadingEmployees}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder={t('attendance_page.add_page.form.employee_placeholder')} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {employees?.map((employee) => (
+                          <SelectItem key={employee.id} value={employee.id}>
+                            {employee.nameAr}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="date"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('attendance_page.add_page.form.date')}</FormLabel>
+                    <FormControl><Input type="date" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="checkIn"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('attendance_page.add_page.form.check_in')}</FormLabel>
+                      <FormControl><Input type="time" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="checkOut"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('attendance_page.add_page.form.check_out')}</FormLabel>
+                      <FormControl><Input type="time" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <FormField
+                control={form.control}
+                name="status"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('attendance_page.add_page.form.status')}</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value} dir={dir}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder={t('attendance_page.add_page.form.status_placeholder')} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="Present">{t('attendance_page.statuses.present')}</SelectItem>
+                        <SelectItem value="Absent">{t('attendance_page.statuses.absent')}</SelectItem>
+                        <SelectItem value="Late">{t('attendance_page.statuses.late')}</SelectItem>
+                        <SelectItem value="On Leave">{t('attendance_page.statuses.on_leave')}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="notes"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('attendance_page.add_page.form.notes')}</FormLabel>
+                    <FormControl><Textarea placeholder={t('attendance_page.add_page.form.notes_placeholder')} {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-            <div className="flex justify-end gap-2">
-                <Button type="button" variant="outline">{t('attendance_page.add_page.form.cancel_button')}</Button>
-                <Button type="submit">{t('attendance_page.add_page.form.save_button')}</Button>
-            </div>
-          </form>
+              <div className="flex justify-end gap-2">
+                  <Button type="button" variant="outline" onClick={() => router.back()}>{t('attendance_page.add_page.form.cancel_button')}</Button>
+                  <Button type="submit" disabled={form.formState.isSubmitting}>
+                    {form.formState.isSubmitting && <LoaderCircle className="me-2 size-4 animate-spin" />}
+                    {t('attendance_page.add_page.form.save_button')}
+                  </Button>
+              </div>
+            </form>
+          </Form>
         </CardContent>
       </Card>
     </div>

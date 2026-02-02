@@ -31,9 +31,11 @@ import {
   useCollection,
   useMemoFirebase,
   WithId,
+  deleteDocumentNonBlocking,
 } from '@/firebase';
-import { collection, query, orderBy } from 'firebase/firestore';
+import { collection, query, orderBy, doc } from 'firebase/firestore';
 import React from 'react';
+import { useToast } from '@/hooks/use-toast';
 
 
 export type AttendanceRecord = {
@@ -54,6 +56,7 @@ export type Employee = {
 export default function AttendancePage() {
   const { t, locale } = useLocale();
   const firestore = useFirestore();
+  const { toast } = useToast();
 
   const attendanceQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'attendance'), orderBy('date', 'desc')) : null, [firestore]);
   const { data: attendance, isLoading: isLoadingAttendance } = useCollection<AttendanceRecord>(attendanceQuery);
@@ -68,6 +71,16 @@ export default function AttendancePage() {
 
   const isLoading = isLoadingAttendance || isLoadingEmployees;
 
+  const handleDelete = (recordId: string) => {
+    if (!firestore) return;
+    if (window.confirm(t('attendance_page.delete_confirm'))) {
+      deleteDocumentNonBlocking(doc(firestore, 'attendance', recordId));
+      toast({
+        title: t('attendance_page.delete_toast.success_title'),
+        description: t('attendance_page.delete_toast.success_description'),
+      });
+    }
+  };
 
   const getStatusVariant = (status: string): 'default' | 'secondary' | 'destructive' | 'outline' => {
     switch (status) {
@@ -172,13 +185,16 @@ export default function AttendancePage() {
                       <TableCell>{record.notes || ''}</TableCell>
                       <TableCell className="text-right">
                          <div className="flex justify-end gap-2">
-                            <Button variant="ghost" size="icon">
-                              <FilePen className="h-4 w-4" />
+                            <Button asChild variant="ghost" size="icon">
+                              <Link href={`/attendance/edit/${record.id}`}>
+                                <FilePen className="h-4 w-4" />
+                              </Link>
                             </Button>
                             <Button
                               variant="ghost"
                               size="icon"
                               className="text-destructive hover:text-destructive"
+                              onClick={() => handleDelete(record.id)}
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>

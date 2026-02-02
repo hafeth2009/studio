@@ -16,7 +16,7 @@
         "covenants_properties": "العهد والممتلكات",
         "company_vehicles": "مركبات الشركة",
         "company_branches": "فروع الشركة",
-        "attendance_absence": "الحاضرين والغياب",
+        "attendance_absence": "الحضور والغياب",
         "company_departments": "اقسام الشركة",
         "teams": "الفرق",
         "job_titles": "المسميات الوظيفية",
@@ -237,6 +237,23 @@
                 "street_placeholder": "الشارع",
                 "address": "العنوان",
                 "address_placeholder": "العنوان"
+            },
+            "passport": {
+                "number": "رقم الجواز",
+                "number_placeholder": "أدخل رقم الجواز",
+                "expiry": "تاريخ الانتهاء"
+            },
+            "insurance": {
+                "provider": "شركة التأمين",
+                "provider_placeholder": "أدخل اسم شركة التأمين",
+                "policy_number": "رقم بوليصة التأمين",
+                "policy_number_placeholder": "أدخل رقم البوليصة"
+            },
+            "financial": {
+                "bank_name": "اسم البنك",
+                "bank_name_placeholder": "أدخل اسم البنك",
+                "iban": "رقم الآيبان",
+                "iban_placeholder": "أدخل رقم الآيبان"
             },
             "toast": {
                 "success_title": "تمت إضافة الموظف",
@@ -1309,3 +1326,5 @@
         }
     }
 }
+
+    

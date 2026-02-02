@@ -41,7 +41,9 @@ import {
   Car,
   CircleDollarSign,
   Contact,
+  CreditCard,
   Fingerprint,
+  HeartPulse,
   Home,
   ImageIcon,
   Landmark,
@@ -71,6 +73,12 @@ export type Employee = {
     street?: string;
     address?: string;
     identityNumber?: string;
+    passportNumber?: string;
+    passportExpiryDate?: string;
+    insuranceProvider?: string;
+    insurancePolicyNumber?: string;
+    bankName?: string;
+    iban?: string;
   };
 
 const employeeFormSchema = z.object({
@@ -91,6 +99,15 @@ const employeeFormSchema = z.object({
     // Residence/ID Tab
   identityNumber: z.string().min(1, { message: 'Identity number is required'}),
   nationality: z.string().min(1, { message: 'Nationality is required'}),
+    // Passport Tab
+  passportNumber: z.string().optional(),
+  passportExpiryDate: z.string().optional(),
+  // Insurance Tab
+  insuranceProvider: z.string().optional(),
+  insurancePolicyNumber: z.string().optional(),
+  // Financial Tab
+  bankName: z.string().optional(),
+  iban: z.string().optional(),
 });
 
 type EmployeeFormData = z.infer<typeof employeeFormSchema>;
@@ -128,6 +145,12 @@ export default function EditEmployeePage() {
       address: '',
       identityNumber: '',
       nationality: '',
+      passportNumber: '',
+      passportExpiryDate: '',
+      insuranceProvider: '',
+      insurancePolicyNumber: '',
+      bankName: '',
+      iban: '',
     }
   });
 
@@ -368,11 +391,11 @@ export default function EditEmployeePage() {
                 {t('employees_page.add_page.tabs.residence_id')}
               </TabsTrigger>
               <TabsTrigger value="passport">
-                <Landmark className="me-2" />
+                <CreditCard className="me-2" />
                 {t('employees_page.add_page.tabs.passport')}
               </TabsTrigger>
               <TabsTrigger value="insurance">
-                <FilePen className="me-2" />
+                <HeartPulse className="me-2" />
                 {t('employees_page.add_page.tabs.insurance')}
               </TabsTrigger>
               <TabsTrigger value="security">
@@ -537,6 +560,117 @@ export default function EditEmployeePage() {
                 </CardContent>
               </Card>
             </TabsContent>
+            <TabsContent value="passport">
+              <Card>
+                <CardHeader>
+                  <CardTitle>{t('employees_page.add_page.tabs.passport')}</CardTitle>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <FormField
+                      control={form.control}
+                      name="passportNumber"
+                      render={({ field }) => (
+                          <FormItem>
+                          <FormLabel>{t('employees_page.add_page.passport.number')}</FormLabel>
+                          <FormControl>
+                              <Input placeholder={t('employees_page.add_page.passport.number_placeholder')} {...field} />
+                          </FormControl>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="passportExpiryDate"
+                      render={({ field }) => (
+                          <FormItem>
+                          <FormLabel>{t('employees_page.add_page.passport.expiry')}</FormLabel>
+                          <FormControl>
+                              <Input type="date" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            <TabsContent value="insurance">
+              <Card>
+                <CardHeader>
+                  <CardTitle>{t('employees_page.add_page.tabs.insurance')}</CardTitle>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <FormField
+                      control={form.control}
+                      name="insuranceProvider"
+                      render={({ field }) => (
+                          <FormItem>
+                          <FormLabel>{t('employees_page.add_page.insurance.provider')}</FormLabel>
+                          <FormControl>
+                              <Input placeholder={t('employees_page.add_page.insurance.provider_placeholder')} {...field} />
+                          </FormControl>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="insurancePolicyNumber"
+                      render={({ field }) => (
+                          <FormItem>
+                          <FormLabel>{t('employees_page.add_page.insurance.policy_number')}</FormLabel>
+                          <FormControl>
+                              <Input placeholder={t('employees_page.add_page.insurance.policy_number_placeholder')} {...field} />
+                          </FormControl>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            <TabsContent value="financial">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>{t('employees_page.add_page.tabs.financial_info')}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-6">
+                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                             <FormField
+                                control={form.control}
+                                name="bankName"
+                                render={({ field }) => (
+                                    <FormItem>
+                                    <FormLabel>{t('employees_page.add_page.financial.bank_name')}</FormLabel>
+                                    <FormControl>
+                                        <Input placeholder={t('employees_page.add_page.financial.bank_name_placeholder')} {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                    </FormItem>
+                                )}
+                                />
+                             <FormField
+                                control={form.control}
+                                name="iban"
+                                render={({ field }) => (
+                                    <FormItem>
+                                    <FormLabel>{t('employees_page.add_page.financial.iban')}</FormLabel>
+                                    <FormControl>
+                                        <Input placeholder={t('employees_page.add_page.financial.iban_placeholder')} {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                    </FormItem>
+                                )}
+                                />
+                        </div>
+                    </CardContent>
+                </Card>
+            </TabsContent>
           </Tabs>
           <div className="flex justify-start">
             <Button type="submit" disabled={form.formState.isSubmitting}>
@@ -549,3 +683,5 @@ export default function EditEmployeePage() {
     </div>
   );
 }
+
+    

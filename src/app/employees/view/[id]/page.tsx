@@ -31,6 +31,9 @@ import {
   Globe,
   Contact,
   Calendar,
+  CreditCard,
+  HeartPulse,
+  CircleDollarSign,
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -76,6 +79,12 @@ export type Employee = {
     street?: string;
     address?: string;
     identityNumber?: string;
+    passportNumber?: string;
+    passportExpiryDate?: string;
+    insuranceProvider?: string;
+    insurancePolicyNumber?: string;
+    bankName?: string;
+    iban?: string;
   };
 
 export default function ViewEmployeePage() {
@@ -211,10 +220,12 @@ export default function ViewEmployeePage() {
       </Card>
       
       <Tabs defaultValue="job_info">
-        <TabsList className="grid w-full grid-cols-1 md:w-auto md:grid-cols-3">
+        <TabsList className="grid w-full grid-cols-1 md:w-auto md:grid-cols-5">
             <TabsTrigger value="job_info"><Briefcase className="me-2"/>{t('employees_page.view_page.tabs.job_data')}</TabsTrigger>
             <TabsTrigger value="contact"><Contact className="me-2"/>{t('employees_page.view_page.tabs.contact')}</TabsTrigger>
             <TabsTrigger value="identity"><Fingerprint className="me-2"/>{t('employees_page.view_page.tabs.identity_docs')}</TabsTrigger>
+            <TabsTrigger value="passport"><CreditCard className="me-2"/>{t('employees_page.add_page.tabs.passport')}</TabsTrigger>
+            <TabsTrigger value="financial"><CircleDollarSign className="me-2"/>{t('employees_page.add_page.tabs.financial_info')}</TabsTrigger>
         </TabsList>
         <TabsContent value="job_info">
             <Card>
@@ -254,6 +265,8 @@ export default function ViewEmployeePage() {
                         <DetailItem label={t('employees_page.add_page.form.identity_number')} value={employee.identityNumber} icon={Fingerprint} />
                         <DetailItem label={t('employees_page.add_page.form.nationality')} value={employee.nationality} icon={Globe} />
                         <DetailItem label={t('auth.dob_label')} value={employee.dateOfBirth} icon={Calendar} />
+                        <DetailItem label={t('employees_page.add_page.insurance.provider')} value={employee.insuranceProvider} icon={HeartPulse} />
+                        <DetailItem label={t('employees_page.add_page.insurance.policy_number')} value={employee.insurancePolicyNumber} icon={HeartPulse} />
                     </CardContent>
                 </Card>
                  <Card>
@@ -283,7 +296,31 @@ export default function ViewEmployeePage() {
                 </Card>
             </div>
         </TabsContent>
+         <TabsContent value="passport">
+            <Card>
+                <CardHeader>
+                    <CardTitle>{t('employees_page.add_page.tabs.passport')}</CardTitle>
+                </CardHeader>
+                <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <DetailItem label={t('employees_page.add_page.passport.number')} value={employee.passportNumber} icon={CreditCard} />
+                    <DetailItem label={t('employees_page.add_page.passport.expiry')} value={employee.passportExpiryDate} icon={Calendar} />
+                </CardContent>
+            </Card>
+        </TabsContent>
+         <TabsContent value="financial">
+            <Card>
+                <CardHeader>
+                    <CardTitle>{t('employees_page.add_page.tabs.financial_info')}</CardTitle>
+                </CardHeader>
+                <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <DetailItem label={t('employees_page.add_page.financial.bank_name')} value={employee.bankName} icon={Building} />
+                    <DetailItem label={t('employees_page.add_page.financial.iban')} value={employee.iban} icon={CreditCard} />
+                </CardContent>
+            </Card>
+        </TabsContent>
       </Tabs>
     </div>
   );
 }
+
+    

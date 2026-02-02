@@ -238,6 +238,23 @@
                 "address": "Address",
                 "address_placeholder": "Address"
             },
+            "passport": {
+                "number": "Passport Number",
+                "number_placeholder": "Enter passport number",
+                "expiry": "Expiry Date"
+            },
+            "insurance": {
+                "provider": "Insurance Provider",
+                "provider_placeholder": "Enter provider name",
+                "policy_number": "Policy Number",
+                "policy_number_placeholder": "Enter policy number"
+            },
+            "financial": {
+                "bank_name": "Bank Name",
+                "bank_name_placeholder": "Enter bank name",
+                "iban": "IBAN",
+                "iban_placeholder": "Enter IBAN"
+            },
             "toast": {
                 "success_title": "Employee Added",
                 "success_description": "The new employee has been added successfully."
@@ -1309,3 +1326,5 @@
         }
     }
 }
+
+    

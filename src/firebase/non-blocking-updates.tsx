@@ -8,16 +8,20 @@ import {
   CollectionReference,
   DocumentReference,
   SetOptions,
+  WithFieldValue,
+  DocumentData,
 } from 'firebase/firestore';
 import { errorEmitter } from '@/firebase/error-emitter';
-import {FirestorePermissionError} from '@/firebase/errors';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 /**
  * Initiates a setDoc operation for a document reference.
- * Does NOT await the write operation internally.
+ * It now returns a promise that resolves on success or rejects on error.
  */
-export function setDocumentNonBlocking(docRef: DocumentReference, data: any, options?: SetOptions) {
-  setDoc(docRef, data, options || {}).catch(error => {
+export function setDocument(docRef: DocumentReference, data: WithFieldValue<DocumentData>, options?: SetOptions): Promise<void> {
+  // The promise from setDoc is returned here.
+  return setDoc(docRef, data, options || {}).catch(error => {
+    // On failure, emit a specific permission error.
     errorEmitter.emit(
       'permission-error',
       new FirestorePermissionError({
@@ -26,18 +30,17 @@ export function setDocumentNonBlocking(docRef: DocumentReference, data: any, opt
         requestResourceData: data,
       })
     );
+    // Re-throw the original error to allow the caller to handle it (e.g., in a try/catch block).
+    throw error;
   });
 }
 
-
 /**
  * Initiates an addDoc operation for a collection reference.
- * Does NOT await the write operation internally.
- * Returns the Promise for the new doc ref, but typically not awaited by caller.
+ * It now returns a promise that resolves with the DocumentReference on success or rejects on error.
  */
-export function addDocumentNonBlocking(colRef: CollectionReference, data: any) {
-  addDoc(colRef, data)
-    .catch(error => {
+export function addDocument(colRef: CollectionReference, data: WithFieldValue<DocumentData>): Promise<DocumentReference> {
+  return addDoc(colRef, data).catch(error => {
       errorEmitter.emit(
         'permission-error',
         new FirestorePermissionError({
@@ -46,16 +49,16 @@ export function addDocumentNonBlocking(colRef: CollectionReference, data: any) {
           requestResourceData: data,
         })
       );
+      throw error;
     });
 }
 
-
 /**
  * Initiates an updateDoc operation for a document reference.
- * Does NOT await the write operation internally.
+ * It now returns a promise that resolves on success or rejects on error.
  */
-export function updateDocumentNonBlocking(docRef: DocumentReference, data: any) {
-  updateDoc(docRef, data)
+export function updateDocument(docRef: DocumentReference, data: Partial<unknown>): Promise<void> {
+  return updateDoc(docRef, data)
     .catch(error => {
       errorEmitter.emit(
         'permission-error',
@@ -65,16 +68,16 @@ export function updateDocumentNonBlocking(docRef: DocumentReference, data: any) 
           requestResourceData: data,
         })
       );
+      throw error;
     });
 }
 
-
 /**
  * Initiates a deleteDoc operation for a document reference.
- * Does NOT await the write operation internally.
+ * It now returns a promise that resolves on success or rejects on error.
  */
-export function deleteDocumentNonBlocking(docRef: DocumentReference) {
-  deleteDoc(docRef)
+export function deleteDocument(docRef: DocumentReference): Promise<void> {
+  return deleteDoc(docRef)
     .catch(error => {
       errorEmitter.emit(
         'permission-error',
@@ -83,5 +86,17 @@ export function deleteDocumentNonBlocking(docRef: DocumentReference) {
           operation: 'delete',
         })
       );
+      throw error;
     });
 }
+
+// Maintaining the old non-blocking functions for backward compatibility if needed,
+// but they are now deprecated in favor of the async versions.
+/** @deprecated Use `setDocument` instead. */
+export const setDocumentNonBlocking = setDocument;
+/** @deprecated Use `addDocument` instead. */
+export const addDocumentNonBlocking = addDocument;
+/** @deprecated Use `updateDocument` instead. */
+export const updateDocumentNonBlocking = updateDocument;
+/** @deprecated Use `deleteDocument` instead. */
+export const deleteDocumentNonBlocking = deleteDocument;

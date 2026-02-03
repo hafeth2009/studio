@@ -3,7 +3,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useFirestore, addDocumentNonBlocking, useUser } from '@/firebase';
+import { useFirestore, addDocument, useUser } from '@/firebase';
 import { collection } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { useLocale } from '@/hooks/use-locale';
@@ -75,20 +75,29 @@ export default function AddAlertPage() {
     },
   });
 
-  const onSubmit = (values: FormData) => {
+  const onSubmit = async (values: FormData) => {
     if (!firestore || !user) return;
     const alertsCollection = collection(firestore, 'alerts');
-    addDocumentNonBlocking(alertsCollection, {
-      ...values,
-      authorId: user.uid,
-      authorName: user.displayName || user.email,
-      createdAt: new Date(),
-    });
-    toast({
-      title: t('alerts_page.add_page.toast.success_title'),
-      description: t('alerts_page.add_page.toast.success_description'),
-    });
-    router.push('/alerts');
+    try {
+      await addDocument(alertsCollection, {
+        ...values,
+        authorId: user.uid,
+        authorName: user.displayName || user.email,
+        createdAt: new Date(),
+      });
+      toast({
+        title: t('alerts_page.add_page.toast.success_title'),
+        description: t('alerts_page.add_page.toast.success_description'),
+      });
+      router.push('/alerts');
+    } catch (error) {
+      console.error('Error adding document: ', error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'An error occurred while saving the data.',
+      });
+    }
   };
 
   return (

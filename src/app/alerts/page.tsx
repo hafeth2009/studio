@@ -23,7 +23,7 @@ import {
   useFirestore,
   useCollection,
   useMemoFirebase,
-  deleteDocumentNonBlocking,
+  deleteDocument,
   useUser,
 } from '@/firebase';
 import { collection, doc, query, orderBy } from 'firebase/firestore';
@@ -60,14 +60,23 @@ export default function AlertsPage() {
   );
   const { data: alerts, isLoading } = useCollection<Alert>(alertsQuery);
 
-  const handleDelete = (alertId: string) => {
+  const handleDelete = async (alertId: string) => {
     if (!firestore) return;
     if (window.confirm(t('alerts_page.delete_confirm'))) {
-      deleteDocumentNonBlocking(doc(firestore, 'alerts', alertId));
-      toast({
-        title: t('alerts_page.delete_toast.success_title'),
-        description: t('alerts_page.delete_toast.success_description'),
-      });
+      try {
+        await deleteDocument(doc(firestore, 'alerts', alertId));
+        toast({
+          title: t('alerts_page.delete_toast.success_title'),
+          description: t('alerts_page.delete_toast.success_description'),
+        });
+      } catch (error) {
+        console.error('Error deleting document:', error);
+        toast({
+          variant: 'destructive',
+          title: t('alerts_page.delete_toast.error_title'),
+          description: t('alerts_page.delete_toast.error_description'),
+        });
+      }
     }
   };
 

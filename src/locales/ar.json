@@ -196,6 +196,7 @@
         "add_page": {
             "title": "إضافة موظف",
             "breadcrumb": "إضافة موظف",
+            "photo_alt": "معاينة صورة الموظف",
             "form": {
                 "name_ar": "الاسم (بالعربية)",
                 "name_ar_placeholder": "الاسم باللغة العربية",
@@ -303,7 +304,9 @@
             "tabs": {
                 "job_data": "بيانات الوظيفة",
                 "contact": "التواصل والعنوان",
-                "identity_docs": "الهوية والمستندات"
+                "identity_docs": "الهوية والمستندات",
+                "passport": "جواز السفر",
+                "financial_info": "المعلومات المالية"
             }
         }
     },

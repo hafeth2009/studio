@@ -196,6 +196,7 @@
         "add_page": {
             "title": "Add Employee",
             "breadcrumb": "Add Employee",
+            "photo_alt": "Employee photo preview",
             "form": {
                 "name_ar": "Name (Arabic)",
                 "name_ar_placeholder": "Name in Arabic",
@@ -303,7 +304,9 @@
             "tabs": {
                 "job_data": "Job Information",
                 "contact": "Contact & Address",
-                "identity_docs": "Identity & Documents"
+                "identity_docs": "Identity & Documents",
+                "passport": "Passport",
+                "financial_info": "Financial Info"
             }
         }
     },

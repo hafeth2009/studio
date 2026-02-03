@@ -15,7 +15,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -54,6 +54,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
 
 export type Employee = {
     nameAr: string;
@@ -246,24 +247,38 @@ export default function EditEmployeePage() {
           <Card>
             <CardContent className="p-6">
               <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-                <div className="order-2 flex flex-col items-center gap-6 md:order-1">
-                  <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed bg-muted/50">
+                <div className="order-2 flex flex-col items-center gap-4 md:order-1">
+                  <div className="relative size-48 rounded-md border bg-muted/50">
                     {photoUrl ? (
                       <Image
                         src={photoUrl}
-                        alt="Employee photo preview"
-                        width={192}
-                        height={192}
-                        className="h-full w-full rounded-md object-cover"
+                        alt={t('employees_page.add_page.photo_alt')}
+                        fill
+                        className="rounded-md object-cover"
                       />
                     ) : (
-                      <ImageIcon className="size-16 text-muted-foreground" />
+                      <div className="flex size-full items-center justify-center">
+                        <ImageIcon className="size-16 text-muted-foreground" />
+                      </div>
                     )}
                   </div>
-                  <div className="grid w-full max-w-xs items-center gap-1.5">
-                    <Label htmlFor="picture">{t('employees_page.add_page.form.choose_photo')}</Label>
-                    <Input id="picture" type="file" accept="image/*" onChange={handlePhotoChange} />
-                  </div>
+                  <Label
+                    htmlFor="picture"
+                    className={cn(
+                      buttonVariants({ variant: 'outline' }),
+                      'cursor-pointer'
+                    )}
+                  >
+                    <FilePen className="me-2" />
+                    {t('employees_page.add_page.form.choose_photo')}
+                  </Label>
+                  <Input
+                    id="picture"
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhotoChange}
+                    className="sr-only"
+                  />
                 </div>
                 <div className="grid grid-cols-1 gap-6 md:col-span-2 md:order-2">
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">

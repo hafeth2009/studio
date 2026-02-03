@@ -275,7 +275,9 @@
             },
              "toast": {
                 "success_title": "Employee Updated",
-                "success_description": "The employee has been updated successfully."
+                "success_description": "The employee has been updated successfully.",
+                "error_title": "Update Failed",
+                "error_description": "There was a problem updating the employee's data."
             },
             "loading": "Loading employee data..."
         },

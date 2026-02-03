@@ -275,7 +275,9 @@
             },
             "toast": {
                 "success_title": "تم تحديث الموظف",
-                "success_description": "تم تحديث بيانات الموظف بنجاح."
+                "success_description": "تم تحديث بيانات الموظف بنجاح.",
+                "error_title": "فشل التحديث",
+                "error_description": "حدثت مشكلة أثناء تحديث بيانات الموظف."
             },
             "loading": "جاري تحميل بيانات الموظف..."
         },

@@ -2,7 +2,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useFirestore, useDoc, useMemoFirebase, WithId, setDocumentNonBlocking } from '@/firebase';
+import { useFirestore, useDoc, useMemoFirebase, WithId, setDocument } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { useParams, useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
@@ -174,14 +174,23 @@ export default function EditEmployeePage() {
     }
   };
 
-  const onSubmit = (values: EmployeeFormData) => {
+  const onSubmit = async (values: EmployeeFormData) => {
     if (!employeeDocRef) return;
-    setDocumentNonBlocking(employeeDocRef, { ...values, photoUrl }, { merge: true });
-    toast({
-      title: t('employees_page.edit_page.toast.success_title'),
-      description: t('employees_page.edit_page.toast.success_description'),
-    });
-    router.push(`/employees/view/${employeeId}`);
+    try {
+      await setDocument(employeeDocRef, { ...values, photoUrl }, { merge: true });
+      toast({
+        title: t('employees_page.edit_page.toast.success_title'),
+        description: t('employees_page.edit_page.toast.success_description'),
+      });
+      router.push(`/employees/view/${employeeId}`);
+    } catch (error) {
+        console.error("Error updating employee:", error);
+        toast({
+            variant: "destructive",
+            title: t('employees_page.edit_page.toast.error_title'),
+            description: t('employees_page.edit_page.toast.error_description'),
+        });
+    }
   };
 
   if (isLoading) {

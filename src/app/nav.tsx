@@ -19,6 +19,7 @@ import {
   Package,
   ShoppingCart,
   Tag,
+  Search,
 } from 'lucide-react';
 import {
   SidebarMenu,
@@ -35,6 +36,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '../components/ui/collapsible';
+import { Input } from '@/components/ui/input';
 
 const navItems = [
   { href: '/', labelKey: 'main_screen', icon: LayoutDashboard },
@@ -97,74 +99,89 @@ export function Nav() {
   const { t } = useLocale();
 
   return (
-    <SidebarMenu>
-      {navItems.map((item) => {
-        const isCollapsibleActive = !!item.subItems?.some(
-          (sub) => sub.href !== '#' && pathname.startsWith(sub.href)
-        );
-        const isLinkActive =
-          item.href !== '#' &&
-          (item.href === '/'
-            ? pathname === '/'
-            : pathname.startsWith(item.href!));
-        
-        const isActive = item.subItems ? isCollapsibleActive : isLinkActive;
+    <>
+      <div className="px-2 pb-2 group-data-[collapsible=icon]:hidden">
+        <form action="/projects" method="GET">
+          <div className="relative">
+            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground rtl:right-2.5 rtl:left-auto" />
+            <Input
+              type="search"
+              name="keyword"
+              placeholder={t('dashboard.search_placeholder')}
+              className="w-full ps-8"
+            />
+          </div>
+        </form>
+      </div>
+      <SidebarMenu>
+        {navItems.map((item) => {
+          const isCollapsibleActive = !!item.subItems?.some(
+            (sub) => sub.href !== '#' && pathname.startsWith(sub.href)
+          );
+          const isLinkActive =
+            item.href !== '#' &&
+            (item.href === '/'
+              ? pathname === '/'
+              : pathname.startsWith(item.href!));
 
-        return item.subItems ? (
-          <Collapsible
-            asChild
-            key={item.labelKey}
-            defaultOpen={isCollapsibleActive}
-          >
-            <SidebarMenuItem isActive={isActive}>
-              <CollapsibleTrigger asChild>
-                <SidebarMenuButton
-                  className="flex w-full justify-between"
-                  isActive={isActive}
-                >
-                  <div className="flex items-center gap-2">
-                    <item.icon />
-                    <span>{t(`nav.${item.labelKey}`)}</span>
-                  </div>
-                  <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:-rotate-180" />
-                </SidebarMenuButton>
-              </CollapsibleTrigger>
-              <CollapsibleContent>
-                <SidebarMenuSub>
-                  {item.subItems.map((subItem) => {
-                    const isSubItemActive =
-                      subItem.href !== '#' && pathname.startsWith(subItem.href);
-                    return (
-                      <SidebarMenuItem
-                        key={subItem.labelKey}
-                        isActive={isSubItemActive}
-                      >
-                        <SidebarMenuSubButton
-                          asChild
+          const isActive = item.subItems ? isCollapsibleActive : isLinkActive;
+
+          return item.subItems ? (
+            <Collapsible
+              asChild
+              key={item.labelKey}
+              defaultOpen={isCollapsibleActive}
+            >
+              <SidebarMenuItem isActive={isActive}>
+                <CollapsibleTrigger asChild>
+                  <SidebarMenuButton
+                    className="flex w-full justify-between"
+                    isActive={isActive}
+                  >
+                    <div className="flex items-center gap-2">
+                      <item.icon />
+                      <span>{t(`nav.${item.labelKey}`)}</span>
+                    </div>
+                    <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:-rotate-180" />
+                  </SidebarMenuButton>
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  <SidebarMenuSub>
+                    {item.subItems.map((subItem) => {
+                      const isSubItemActive =
+                        subItem.href !== '#' && pathname.startsWith(subItem.href);
+                      return (
+                        <SidebarMenuItem
+                          key={subItem.labelKey}
                           isActive={isSubItemActive}
                         >
-                          <Link href={subItem.href}>
-                            {t(`nav.${subItem.labelKey}`)}
-                          </Link>
-                        </SidebarMenuSubButton>
-                      </SidebarMenuItem>
-                    );
-                  })}
-                </SidebarMenuSub>
-              </CollapsibleContent>
+                          <SidebarMenuSubButton
+                            asChild
+                            isActive={isSubItemActive}
+                          >
+                            <Link href={subItem.href}>
+                              {t(`nav.${subItem.labelKey}`)}
+                            </Link>
+                          </SidebarMenuSubButton>
+                        </SidebarMenuItem>
+                      );
+                    })}
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </SidebarMenuItem>
+            </Collapsible>
+          ) : (
+            <SidebarMenuItem key={item.labelKey} isActive={isActive}>
+              <SidebarMenuButton asChild isActive={isActive}>
+                <Link href={item.href || '#'}>
+                  <item.icon />
+                  <span>{t(`nav.${item.labelKey}`)}</span>
+                </Link>
+              </SidebarMenuButton>
             </SidebarMenuItem>
-          </Collapsible>
-        ) : (
-          <SidebarMenuItem key={item.labelKey} isActive={isActive}>
-            <SidebarMenuButton asChild isActive={isActive}>
-              <Link href={item.href || '#'}>
-                <item.icon />
-                <span>{t(`nav.${item.labelKey}`)}</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        );
-      })}
-    </SidebarMenu>
+          );
+        })}
+      </SidebarMenu>
+    </>
   );
 }

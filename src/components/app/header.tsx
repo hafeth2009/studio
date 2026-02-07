@@ -9,7 +9,7 @@ import { ThemeSwitcher } from './theme-switcher';
 
 export function AppHeader() {
   return (
-    <header className="sticky top-0 z-40 flex h-14 w-full items-center gap-4 border-b bg-sky-800 px-4 text-slate-50 shadow-sm sm:px-6">
+    <header className="sticky top-0 z-40 flex h-14 w-full items-center gap-4 border-b bg-blue-900 px-4 text-slate-50 shadow-sm sm:px-6">
       <SidebarTrigger className="sm:hidden" />
       <div className="flex items-center gap-2 font-headline text-lg font-bold">
         <Leaf />

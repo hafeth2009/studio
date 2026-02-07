@@ -66,13 +66,14 @@
     "dashboard": {
         "main_screen_title": "الشاشة الرئيسية",
         "welcome_back": "أهلاً بعودتك، إليك ملخص سريع ليومك.",
-        "search_placeholder": "بحث برقم المقايسة",
+        "search_placeholder": "ابحث برقم المقايسة",
         "company_info": {
             "company_name": "اسم الشركة / المؤسسة",
             "cr_number": "السجل التجاري",
             "contractor_number": "رقم المقاول"
         },
         "program_info": {
+            "title": "معلومات البرنامج",
             "program_date": "تاريخ البرنامج",
             "program_number": "رقم البرنامج",
             "planned_cost": "التكلفة المخططة",

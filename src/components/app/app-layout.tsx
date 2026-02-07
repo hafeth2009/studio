@@ -25,6 +25,7 @@ import { useLocale } from '@/hooks/use-locale';
 import { useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import React from 'react';
+import { SidebarShortcuts } from './sidebar-shortcuts';
 
 const AUTH_ROUTES = ['/login', '/signup'];
 
@@ -99,6 +100,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 </h1>
               </div>
             </SidebarHeader>
+            <SidebarShortcuts />
             <SidebarContent>
               <Nav />
             </SidebarContent>

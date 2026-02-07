@@ -73,6 +73,7 @@
             "contractor_number": "Contractor Number"
         },
         "program_info": {
+            "title": "Program Information",
             "program_date": "Program Date",
             "program_number": "Program Number",
             "planned_cost": "Planned Cost",

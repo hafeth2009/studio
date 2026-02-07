@@ -63,7 +63,7 @@ function ExpiredPassportList() {
 export function ExpiryAlerts() {
   const { t } = useLocale();
   return (
-    <Card className="lg:col-span-3">
+    <Card>
         <CardHeader>
             <CardTitle>{t('dashboard.alerts.title')}</CardTitle>
         </CardHeader>

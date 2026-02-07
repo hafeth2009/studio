@@ -16,6 +16,7 @@ import {
   User as UserIcon,
   Bell,
   LoaderCircle,
+  Lock
 } from 'lucide-react';
 import {
   useUser,
@@ -34,6 +35,7 @@ import Link from 'next/link';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { useMemo } from 'react';
+import { cn } from '@/lib/utils';
 
 dayjs.extend(relativeTime);
 
@@ -73,7 +75,7 @@ function Notifications() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative">
+        <Button variant="ghost" size="icon" className="relative text-purple-300 hover:bg-purple-500/10 hover:text-purple-300">
           <Bell className="h-5 w-5" />
           {!isLoading && unreadAlerts && unreadAlerts.length > 0 && (
             <Badge
@@ -183,7 +185,7 @@ export function UserNav() {
       <Notifications />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+           <Button variant="ghost" className="relative h-10 gap-2 px-2 hover:bg-blue-500/10">
             <Avatar className="h-8 w-8">
               <AvatarImage src={photoURL || ''} alt={displayName || 'User'} />
               <AvatarFallback>
@@ -194,6 +196,10 @@ export function UserNav() {
                 )}
               </AvatarFallback>
             </Avatar>
+             <div className="hidden flex-col items-start text-left text-header-foreground lg:flex">
+                <span className="text-xs">{t('user_menu.my_account')}</span>
+                <span className="text-sm font-medium leading-none">{displayName}</span>
+             </div>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-56" align="end" forceMount>
@@ -210,15 +216,19 @@ export function UserNav() {
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
             <Link href="/settings">
-              <UserIcon className="me-2 h-4 w-4" />
-              <span>{t('user_menu.profile')}</span>
+              <Settings className="me-2 h-4 w-4" />
+              <span>{t('user_menu.settings')}</span>
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link href="/settings">
-              <Settings className="me-2 h-4 w-4" />
-              <span>{t('user_menu.settings')}</span>
+              <UserIcon className="me-2 h-4 w-4" />
+              <span>{t('user_menu.profile')}</span>
             </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <Lock className="me-2 h-4 w-4" />
+            <span>{t('user_menu.change_password')}</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={handleLogout}>

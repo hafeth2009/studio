@@ -1,6 +1,6 @@
 'use client';
 
-import { Cog, LoaderCircle, Users, Briefcase } from 'lucide-react';
+import { Cog, Users, Leaf, Briefcase, LoaderCircle } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -32,6 +32,12 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import {
+    Breadcrumb,
+    BreadcrumbItem,
+    BreadcrumbList,
+    BreadcrumbPage,
+} from '@/components/ui/breadcrumb';
 
 export default function DashboardPage() {
   const { t } = useLocale();
@@ -62,102 +68,55 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="font-headline text-2xl font-bold">
-            {t('dashboard.main_screen_title')}
-          </h1>
-          <p className="text-muted-foreground">
-            {t('dashboard.welcome_back')}
-          </p>
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbPage>{t('dashboard.main_screen_title')}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+      
+      <h1 className="font-headline text-2xl font-semibold">
+        {t('dashboard.main_screen_title')}
+      </h1>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2">
+            <p><strong>{t('dashboard.company_info.company_name')}:</strong> {profile?.companyName}</p>
+            <p><strong>{t('dashboard.company_info.cr_number')}:</strong> {profile?.crNumber}</p>
+            <p><strong>{t('dashboard.company_info.contractor_number')}:</strong> {profile?.contractorNumber}</p>
+        </div>
+        <div className="flex items-center justify-center lg:justify-end">
+             <div className="flex size-24 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                <Leaf className="size-12" />
+            </div>
         </div>
       </div>
-
-      <Card>
-        <CardHeader className="flex flex-row items-start justify-between">
-          <div>
-            <CardTitle className="font-headline flex items-center gap-2">
-              <Briefcase className="size-5" />
-              {t('dashboard.company_profile.dialog_title')}
-            </CardTitle>
-            <CardDescription>{profile?.companyName}</CardDescription>
-          </div>
-          {isAdmin && (
-            <CompanyProfileDialog>
-              <Button
-                variant="ghost"
-                size="icon"
-                title={t('dashboard.company_profile.edit_button_tooltip')}
-              >
-                <Cog className="size-5" />
-              </Button>
-            </CompanyProfileDialog>
-          )}
-        </CardHeader>
-        <CardContent className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          {isLoadingProfile ? (
-            <div className="col-span-full flex items-center justify-center p-8">
-              <LoaderCircle className="animate-spin" />
-            </div>
-          ) : (
-            <>
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">
-                  {t('dashboard.company_info.cr_number')}
-                </p>
-                <p className="font-semibold">{profile?.crNumber || '-'}</p>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">
-                  {t('dashboard.company_info.contractor_number')}
-                </p>
-                <p className="font-semibold">
-                  {profile?.contractorNumber || '-'}
-                </p>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">
-                  {t('dashboard.stats.total_employees')}
-                </p>
-                <p className="font-semibold">
-                  {isLoadingEmployees ? '...' : employees?.length ?? 0}
-                </p>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">
-                  {t('dashboard.stats.total_departments')}
-                </p>
-                <p className="font-semibold">
-                  {isLoadingEmployees ? '...' : uniqueDepartments}
-                </p>
-              </div>
-            </>
-          )}
-        </CardContent>
-      </Card>
 
       <Card>
         <CardHeader>
           <CardTitle>{t('dashboard.program_info.title')}</CardTitle>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>{t('dashboard.program_info.program_date')}</TableHead>
-                <TableHead>{t('dashboard.program_info.program_number')}</TableHead>
-                <TableHead>{t('dashboard.program_info.planned_cost')}</TableHead>
-                <TableHead>{t('dashboard.program_info.completed_cost')}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              <TableRow>
-                <TableCell colSpan={4} className="h-24 text-center">
-                  {t('projects_page.no_data')}
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
+          <div className="overflow-hidden rounded-lg border">
+            <Table>
+                <TableHeader>
+                <TableRow>
+                    <TableHead>{t('dashboard.program_info.program_date')}</TableHead>
+                    <TableHead>{t('dashboard.program_info.program_number')}</TableHead>
+                    <TableHead>{t('dashboard.program_info.planned_cost')}</TableHead>
+                    <TableHead>{t('dashboard.program_info.completed_cost')}</TableHead>
+                </TableRow>
+                </TableHeader>
+                <TableBody>
+                <TableRow>
+                    <TableCell colSpan={4} className="h-24 text-center">
+                    {t('projects_page.no_data')}
+                    </TableCell>
+                </TableRow>
+                </TableBody>
+            </Table>
+          </div>
         </CardContent>
       </Card>
 

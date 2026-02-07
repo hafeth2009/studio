@@ -36,26 +36,28 @@ function ExpiredPassportList() {
     }
 
     return (
-        <Table>
-            <TableHeader>
-                <TableRow>
-                    <TableHead>{t('employees_page.table.name')}</TableHead>
-                    <TableHead>{t('employees_page.add_page.passport.expiry')}</TableHead>
-                </TableRow>
-            </TableHeader>
-            <TableBody>
-                {employees.map(employee => (
-                    <TableRow key={employee.id}>
-                        <TableCell>
-                            <Link href={`/employees/view/${employee.id}`} className="font-medium text-primary hover:underline">
-                                {employee.nameAr}
-                            </Link>
-                        </TableCell>
-                        <TableCell>{employee.passportExpiryDate}</TableCell>
+        <div className="overflow-hidden rounded-lg border">
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>{t('employees_page.table.name')}</TableHead>
+                        <TableHead>{t('employees_page.add_page.passport.expiry')}</TableHead>
                     </TableRow>
-                ))}
-            </TableBody>
-        </Table>
+                </TableHeader>
+                <TableBody>
+                    {employees.map(employee => (
+                        <TableRow key={employee.id}>
+                            <TableCell>
+                                <Link href={`/employees/view/${employee.id}`} className="font-medium text-primary hover:underline">
+                                    {employee.nameAr}
+                                </Link>
+                            </TableCell>
+                            <TableCell>{employee.passportExpiryDate}</TableCell>
+                        </TableRow>
+                    ))}
+                </TableBody>
+            </Table>
+        </div>
     );
 }
 
@@ -69,19 +71,19 @@ export function ExpiryAlerts() {
         </CardHeader>
       <CardContent>
         <Tabs defaultValue="passports">
-          <TabsList>
+          <TabsList className="grid grid-cols-3">
             <TabsTrigger value="residence">{t('dashboard.alerts.expired_residence')}</TabsTrigger>
             <TabsTrigger value="passports">{t('dashboard.alerts.expired_passport')}</TabsTrigger>
             <TabsTrigger value="license">{t('dashboard.alerts.expired_license')}</TabsTrigger>
           </TabsList>
-          <TabsContent value="residence">
-             <p className="p-4 text-center text-muted-foreground">{t('coming_soon.description')}</p>
+          <TabsContent value="residence" className="pt-4">
+             <div className="overflow-hidden rounded-lg border p-4 text-center text-muted-foreground">{t('coming_soon.description')}</div>
           </TabsContent>
-          <TabsContent value="passports">
+          <TabsContent value="passports" className="pt-4">
             <ExpiredPassportList />
           </TabsContent>
-          <TabsContent value="license">
-             <p className="p-4 text-center text-muted-foreground">{t('coming_soon.description')}</p>
+          <TabsContent value="license" className="pt-4">
+             <div className="overflow-hidden rounded-lg border p-4 text-center text-muted-foreground">{t('coming_soon.description')}</div>
           </TabsContent>
         </Tabs>
       </CardContent>

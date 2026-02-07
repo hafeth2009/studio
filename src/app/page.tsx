@@ -8,6 +8,7 @@ import {
   LoaderCircle,
   Users,
   AlertTriangle,
+  Briefcase,
 } from 'lucide-react';
 import {
   Card,
@@ -34,6 +35,7 @@ import { StatsCard } from '@/components/app/dashboard/stats-card';
 import type { Alert as AlertType } from '@/app/alerts/page';
 import dayjs from 'dayjs';
 import Link from 'next/link';
+import { useMemo } from 'react';
 
 export default function DashboardPage() {
   const { t } = useLocale();
@@ -60,6 +62,12 @@ export default function DashboardPage() {
   );
   const { data: employees, isLoading: isLoadingEmployees } =
     useCollection(employeesQuery);
+
+  const uniqueDepartments = useMemo(() => {
+    if (!employees) return 0;
+    const departments = new Set(employees.map(e => e.department).filter(Boolean));
+    return departments.size;
+  }, [employees]);
 
   const alertsQuery = useMemoFirebase(
     () =>
@@ -109,7 +117,7 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-5">
         <StatsCard
           title={t('dashboard.stats.total_projects')}
           value={
@@ -131,6 +139,17 @@ export default function DashboardPage() {
             )
           }
           icon={<Users className="text-muted-foreground" />}
+        />
+        <StatsCard
+          title={t('dashboard.stats.total_departments')}
+          value={
+            isLoadingEmployees ? (
+              <LoaderCircle className="animate-spin" />
+            ) : (
+              uniqueDepartments
+            )
+          }
+          icon={<Briefcase className="text-muted-foreground" />}
         />
         <StatsCard
           title={t('dashboard.stats.active_alerts')}

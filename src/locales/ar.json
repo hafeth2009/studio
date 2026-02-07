@@ -94,7 +94,8 @@
             "active_alerts": "التنبيهات النشطة",
             "low_stock_items": "أصناف قليلة المخزون",
             "open_safety_reports": "تقارير السلامة المفتوحة",
-            "pending_quality_checks": "فحوصات الجودة المعلقة"
+            "pending_quality_checks": "فحوصات الجودة المعلقة",
+            "total_departments": "إجمالي الأقسام"
         },
         "overview": {
             "title": "نظرة عامة",

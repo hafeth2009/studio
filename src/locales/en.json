@@ -94,7 +94,8 @@
             "active_alerts": "Active Alerts",
             "low_stock_items": "Low Stock Items",
             "open_safety_reports": "Open Safety Reports",
-            "pending_quality_checks": "Pending Quality Checks"
+            "pending_quality_checks": "Pending Quality Checks",
+            "total_departments": "Total Departments"
         },
         "overview": {
             "title": "Overview",

@@ -15,7 +15,7 @@ import {
 import { Nav } from '@/app/nav';
 import { AppHeader } from '@/components/app/header';
 import {
-  Briefcase,
+  Leaf,
   ChevronsLeft,
   ChevronsRight,
   LoaderCircle,
@@ -92,10 +92,10 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <SidebarHeader>
               <div className="flex items-center gap-2">
                 <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <Briefcase className="size-5" />
+                  <Leaf className="size-5" />
                 </div>
                 <h1 className="font-headline text-xl font-semibold text-foreground">
-                  ERB
+                  ERP
                 </h1>
               </div>
             </SidebarHeader>

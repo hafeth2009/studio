@@ -4,120 +4,177 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import Link from 'next/link';
-import { useAuth } from '@/firebase';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { useAuth, signInWithEmailAndPassword } from '@/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { useLocale } from '@/hooks/use-locale';
-import { LoaderCircle, Briefcase } from 'lucide-react';
+import {
+  LoaderCircle,
+  Leaf,
+  Coffee,
+  User,
+  Lock,
+  LogIn,
+  KeyRound,
+  Eye,
+  EyeOff,
+} from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('abdulazeez');
+  const [password, setPassword] = useState('1234');
+  const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const auth = useAuth();
   const { toast } = useToast();
-  const { t, locale } = useLocale();
+  const { t, dir } = useLocale();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await signInWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-      // If successful, the AppLayout will handle the redirect.
+      await signInWithEmailAndPassword(auth, email, password);
+      // On success, the AppLayout auth listener will redirect to '/'
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Login Failed',
+        title: t('auth.login_failed_title'),
         description: error.message,
       });
-    } finally {
-      setIsLoading(false);
+      setIsLoading(false); // only set loading to false on error
     }
   };
 
   return (
-    <div className="container relative grid min-h-screen flex-col items-center justify-center lg:max-w-none lg:grid-cols-2 lg:px-0">
-      <div
-        className={cn(
-          'relative hidden h-full flex-col bg-muted p-10 text-white dark:border-r lg:flex',
-          locale === 'ar' && 'lg:order-2'
-        )}
-      >
-        <div className="absolute inset-0 bg-primary" />
-        <div className="relative z-20 flex items-center gap-2 font-headline text-2xl font-semibold">
-          <div className="flex size-10 items-center justify-center rounded-lg border-2 border-primary-foreground bg-primary text-primary-foreground">
-            <Briefcase className="size-6" />
-          </div>
-          ERB
+    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-900 p-4 text-slate-50">
+      <div className="mb-8 flex flex-col items-center text-center">
+        <div className="flex items-center gap-3 text-4xl font-bold md:text-5xl">
+          <Leaf className="h-10 w-10 text-green-400 md:h-12 md:w-12" />
+          <h1>ERP Application</h1>
         </div>
-        <div className="relative z-20 mt-auto">
-          <blockquote className="space-y-2">
-            <p className="text-lg">&ldquo;{t('auth.slogan')}&rdquo;</p>
-          </blockquote>
-        </div>
+        <p className="mt-2 text-xl text-blue-400">Alinjaz ERP</p>
       </div>
-      <div className={cn('lg:p-8', locale === 'ar' && 'lg:order-1')}>
-        <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
-          <div className="flex flex-col space-y-2 text-center">
-            <h1 className="text-2xl font-semibold tracking-tight">
-              {t('auth.login_title')}
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              {t('auth.login_description')}
-            </p>
-          </div>
-          <div className="grid gap-6">
-            <form onSubmit={handleLogin}>
-              <div className="grid gap-4">
-                <div className="grid gap-2">
-                  <Label htmlFor="email">{t('auth.email_label')}</Label>
-                  <Input
-                    id="email"
-                    placeholder="name@example.com"
-                    type="email"
-                    autoCapitalize="none"
-                    autoComplete="email"
-                    autoCorrect="off"
-                    disabled={isLoading}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="password">{t('auth.password_label')}</Label>
-                  <Input
-                    id="password"
-                    type="password"
-                    disabled={isLoading}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                  />
-                </div>
-                <Button disabled={isLoading} className="w-full">
-                  {isLoading && (
-                    <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+
+      <Card className="w-full max-w-sm border-slate-700 bg-slate-100 text-slate-900 dark:bg-slate-800/80 dark:text-slate-50">
+        <CardHeader>
+          <CardTitle className="flex items-center justify-center gap-2 text-center text-xl font-semibold text-green-400">
+            <Coffee />
+            {t('auth.login_form_title')}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleLogin} className="space-y-6">
+            <div className="space-y-2">
+              <div className="relative">
+                <User
+                  className={cn(
+                    'pointer-events-none absolute top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400',
+                    dir === 'rtl' ? 'right-3' : 'left-3'
                   )}
-                  {t('auth.login_cta')}
-                </Button>
+                />
+                <Input
+                  id="email"
+                  placeholder="abdulazeez"
+                  type="text"
+                  className={cn(
+                    'border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white',
+                    dir === 'rtl' ? 'pr-10 text-right' : 'pl-10'
+                  )}
+                  autoComplete="username"
+                  disabled={isLoading}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
               </div>
-            </form>
-          </div>
-          <p className="px-8 text-center text-sm text-muted-foreground">
-            {t('auth.no_account')}{' '}
-            <Link
-              href="/signup"
-              className="underline underline-offset-4 hover:text-primary"
+            </div>
+            <div className="space-y-2">
+              <div className="relative">
+                <Lock
+                  className={cn(
+                    'pointer-events-none absolute top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400',
+                    dir === 'rtl' ? 'right-3' : 'left-3'
+                  )}
+                />
+                <Input
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="••••"
+                  className={cn(
+                    'border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white',
+                    dir === 'rtl' ? 'px-10 text-right' : 'px-10'
+                  )}
+                  disabled={isLoading}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className={cn(
+                    'absolute top-1/2 -translate-y-1/2',
+                    dir === 'rtl' ? 'left-3' : 'right-3'
+                  )}
+                  aria-label="Toggle password visibility"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-5 w-5 text-slate-400" />
+                  ) : (
+                    <Eye className="h-5 w-5 text-slate-400" />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-center">
+              <Checkbox
+                id="remember"
+                className="border-slate-400 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white dark:border-slate-500"
+              />
+              <Label htmlFor="remember" className="mx-2 font-normal">
+                {t('auth.remember_me')}
+              </Label>
+            </div>
+
+            <Button
+              disabled={isLoading}
+              className="w-full bg-blue-600 text-base font-bold text-white hover:bg-blue-700"
             >
-              {t('auth.signup_link')}
-            </Link>
-          </p>
-        </div>
-      </div>
-    </div>
+              {isLoading ? (
+                <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <LogIn className={cn('h-5 w-5', dir === 'rtl' ? 'ml-2' : 'mr-2')} />
+              )}
+              {t('auth.login_cta')}
+            </Button>
+          </form>
+        </CardContent>
+        <CardFooter className="mt-4 justify-center bg-blue-700/50 p-3">
+          <Link
+            href="#"
+            className="flex items-center gap-2 text-sm text-blue-300 hover:underline"
+          >
+            <KeyRound className="h-4 w-4" />
+            {t('auth.forgot_password')}
+          </Link>
+        </CardFooter>
+      </Card>
+      <p className="mt-8 text-center text-sm text-slate-400">
+        {t('auth.no_account')}{' '}
+        <Link
+          href="/signup"
+          className="font-semibold text-blue-400 underline-offset-4 hover:underline"
+        >
+          {t('auth.signup_link')}
+        </Link>
+      </p>
+    </main>
   );
 }

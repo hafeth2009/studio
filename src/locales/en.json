@@ -49,7 +49,7 @@
     },
     "header": {
         "search_placeholder": "Search...",
-        "title": "ERB"
+        "title": "ERP Application"
     },
     "user_menu": {
         "my_account": "My Account",
@@ -155,7 +155,12 @@
         "signup_success_description": "You are now being logged in.",
         "validation_required": "This field is required",
         "validation_email": "Invalid email address",
-        "validation_password_length": "Password must be at least 6 characters"
+        "validation_password_length": "Password must be at least 6 characters",
+        "login_form_title": "Please log in to the system",
+        "remember_me": "Remember me",
+        "forgot_password": "Forgot password?",
+        "login_failed_title": "Login Failed",
+        "signup_failed_title": "Signup Failed"
     },
     "coming_soon": {
         "title": "Coming Soon",
@@ -273,7 +278,8 @@
             "title": "Edit Employee",
             "breadcrumb": "Edit Employee",
             "form": {
-                "save_button": "Save Changes"
+                "save_button": "Save Changes",
+                "cancel_button": "Cancel"
             },
              "toast": {
                 "success_title": "Employee Updated",
@@ -726,7 +732,8 @@
             "breadcrumb": "Edit Member",
             "loading": "Loading member data...",
             "form": {
-                "save_button": "Save Changes"
+                "save_button": "Save Changes",
+                "cancel_button": "Cancel"
             },
             "toast": {
                 "success_title": "Member Updated",
@@ -863,6 +870,23 @@
                 "success_title": "Covenant Added",
                 "success_description": "The new covenant item has been successfully added."
             }
+        },
+        "delete_confirm": "Are you sure you want to delete this covenant item?",
+        "delete_toast": {
+            "success_title": "Covenant Deleted",
+            "success_description": "The covenant item has been deleted."
+        },
+        "edit_page": {
+            "title": "Edit Covenant",
+            "breadcrumb": "Edit",
+            "loading": "Loading covenant data...",
+            "form": {
+                "save_button": "Save Changes"
+            },
+            "toast": {
+                "success_title": "Covenant Updated",
+                "success_description": "The covenant item has been updated."
+            }
         }
     },
     "company_vehicles_page": {
@@ -898,7 +922,28 @@
                 "vehicle_type": "Vehicle Type",
                 "registration": "Registration",
                 "choose_photo": "Choose Photo",
+                "save_button": "Save Changes",
+                "cancel_button": "Cancel"
+            },
+            "toast": {
+                "success_title": "Vehicle Added",
+                "success_description": "The new vehicle has been added successfully."
+            }
+        },
+        "delete_confirm": "Are you sure you want to delete this vehicle?",
+        "delete_toast": {
+            "success_title": "Vehicle Deleted",
+            "success_description": "The vehicle has been deleted."
+        },
+        "edit_page": {
+            "title": "Edit Vehicle",
+            "breadcrumb": "Edit",
+            "form": {
                 "save_button": "Save Changes"
+            },
+            "toast": {
+                "success_title": "Vehicle Updated",
+                "success_description": "The vehicle data has been updated."
             }
         }
     },
@@ -983,6 +1028,27 @@
                 "city_placeholder": "Enter city",
                 "save_button": "Save Changes",
                 "cancel_button": "Cancel"
+            },
+            "toast": {
+                "success_title": "Branch Added",
+                "success_description": "The new branch has been added successfully."
+            }
+        },
+        "delete_confirm": "Are you sure you want to delete this branch?",
+        "delete_toast": {
+            "success_title": "Branch Deleted",
+            "success_description": "The branch has been deleted."
+        },
+        "edit_page": {
+            "title": "Edit Branch",
+            "breadcrumb": "Edit",
+            "loading": "Loading branch data...",
+            "form": {
+                "save_button": "Save Changes"
+            },
+            "toast": {
+                "success_title": "Branch Updated",
+                "success_description": "The branch data has been updated."
             }
         }
     },

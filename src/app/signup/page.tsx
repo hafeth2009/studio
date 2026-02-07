@@ -1,22 +1,15 @@
 'use client';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import Link from 'next/link';
-import {
-  useAuth,
-  useFirestore,
-  setDocumentNonBlocking,
-} from '@/firebase';
-import {
-  createUserWithEmailAndPassword,
-} from 'firebase/auth';
+import { useAuth, useFirestore, setDocumentNonBlocking } from '@/firebase';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useLocale } from '@/hooks/use-locale';
-import {
-  LoaderCircle,
-  Briefcase,
-} from 'lucide-react';
+import { LoaderCircle, Leaf, UserPlus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -29,21 +22,30 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 
-
-const SignupFormSchema = (t: (key: any) => string) => z.object({
-    nameAr: z.string().min(1, { message: t('auth.validation_required') }),
-    nameEn: z.string().min(1, { message: t('auth.validation_required') }),
-    employeeNumber: z.string().optional(),
-    dateOfBirth: z.string().optional(),
-    email: z.string().email({ message: t('auth.validation_email') }),
-    password: z.string().min(6, { message: t('auth.validation_password_length') }),
-    confirmPassword: z.string(),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: t('auth.passwords_dont_match'),
-    path: ['confirmPassword'],
-  });
+const SignupFormSchema = (t: (key: string) => string) =>
+  z
+    .object({
+      nameAr: z.string().min(1, { message: t('auth.validation_required') }),
+      nameEn: z.string().min(1, { message: t('auth.validation_required') }),
+      employeeNumber: z.string().optional(),
+      dateOfBirth: z.string().optional(),
+      email: z.string().email({ message: t('auth.validation_email') }),
+      password: z
+        .string()
+        .min(6, { message: t('auth.validation_password_length') }),
+      confirmPassword: z.string(),
+    })
+    .refine((data) => data.password === data.confirmPassword, {
+      message: t('auth.passwords_dont_match'),
+      path: ['confirmPassword'],
+    });
 
 type SignupFormData = z.infer<ReturnType<typeof SignupFormSchema>>;
 
@@ -51,10 +53,10 @@ export default function SignupPage() {
   const auth = useAuth();
   const firestore = useFirestore();
   const { toast } = useToast();
-  const { t, locale } = useLocale();
+  const { t, dir } = useLocale();
 
   const form = useForm<SignupFormData>({
-    resolver: zodResolver(SignupFormSchema(t)),
+    resolver: zodResolver(SignupFormSchema(t as (key: any) => string)),
     defaultValues: {
       nameAr: '',
       nameEn: '',
@@ -77,7 +79,6 @@ export default function SignupPage() {
       );
       const user = userCredential.user;
 
-      // Create employee document in Firestore
       const employeeDocRef = doc(firestore, 'employees', user.uid);
       await setDocumentNonBlocking(employeeDocRef, {
         nameAr: values.nameAr,
@@ -85,8 +86,7 @@ export default function SignupPage() {
         employeeNumber: values.employeeNumber,
         dateOfBirth: values.dateOfBirth,
         email: user.email,
-        status: 'Active', // Default value
-        // These are required by the schema, so we provide default empty values
+        status: 'Active',
         branch: '',
         department: '',
         jobTitle: '',
@@ -103,121 +103,178 @@ export default function SignupPage() {
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Signup Failed',
+        title: t('auth.signup_failed_title'),
         description: error.message,
       });
     }
   };
 
   return (
-    <div className="container relative grid min-h-screen flex-col items-center justify-center lg:max-w-none lg:grid-cols-2 lg:px-0">
-      <div
-        className={cn(
-          'relative hidden h-full flex-col bg-muted p-10 text-white dark:border-r lg:flex',
-          locale === 'ar' && 'lg:order-2'
-        )}
-      >
-        <div className="absolute inset-0 bg-primary" />
-        <div className="relative z-20 flex items-center gap-2 font-headline text-2xl font-semibold">
-          <div className="flex size-10 items-center justify-center rounded-lg border-2 border-primary-foreground bg-primary text-primary-foreground">
-            <Briefcase className="size-6" />
-          </div>
-          ERB
+    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-900 p-4 text-slate-50">
+      <div className="mb-8 flex flex-col items-center text-center">
+        <div className="flex items-center gap-3 text-4xl font-bold md:text-5xl">
+          <Leaf className="h-10 w-10 text-green-400 md:h-12 md:w-12" />
+          <h1>ERP Application</h1>
         </div>
-        <div className="relative z-20 mt-auto">
-          <blockquote className="space-y-2">
-            <p className="text-lg">&ldquo;{t('auth.slogan')}&rdquo;</p>
-          </blockquote>
-        </div>
+        <p className="mt-2 text-xl text-blue-400">Alinjaz ERP</p>
       </div>
-      <div className={cn('lg:p-8', locale === 'ar' && 'lg:order-1')}>
-        <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[450px]">
-            <>
-              <div className="flex flex-col space-y-2 text-center">
-                <h1 className="text-2xl font-semibold tracking-tight">
-                  {t('auth.signup_title')}
-                </h1>
-                <p className="text-sm text-muted-foreground">
-                  {t('auth.signup_description')}
-                </p>
+
+      <Card className="w-full max-w-lg border-slate-700 bg-slate-100 text-slate-900 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-50">
+        <CardHeader>
+          <CardTitle className="flex items-center justify-center gap-2 text-center text-xl font-semibold text-green-400">
+            <UserPlus />
+            {t('auth.signup_title')}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form
+              onSubmit={form.handleSubmit(handleSignup)}
+              className="space-y-4"
+            >
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <FormField
+                  control={form.control}
+                  name="nameAr"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('auth.name_ar_label')}</FormLabel>
+                      <FormControl>
+                        <Input
+                          className="border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="nameEn"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('auth.name_en_label')}</FormLabel>
+                      <FormControl>
+                        <Input
+                          className="border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(handleSignup)} className="space-y-4">
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <FormField control={form.control} name="nameAr" render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t('auth.name_ar_label')}</FormLabel>
-                        <FormControl><Input {...field} /></FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )} />
-                     <FormField control={form.control} name="nameEn" render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t('auth.name_en_label')}</FormLabel>
-                        <FormControl><Input {...field} /></FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )} />
-                  </div>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <FormField control={form.control} name="employeeNumber" render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>{t('auth.employee_number_label')}</FormLabel>
-                            <FormControl><Input {...field} /></FormControl>
-                            <FormMessage />
-                        </FormItem>
-                        )} />
-                    <FormField control={form.control} name="dateOfBirth" render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>{t('auth.dob_label')}</FormLabel>
-                            <FormControl><Input type="date" {...field} /></FormControl>
-                            <FormMessage />
-                        </FormItem>
-                    )} />
-                  </div>
-                  <FormField control={form.control} name="email" render={({ field }) => (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <FormField
+                  control={form.control}
+                  name="employeeNumber"
+                  render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('auth.email_label')}</FormLabel>
-                      <FormControl><Input type="email" {...field} /></FormControl>
+                      <FormLabel>{t('auth.employee_number_label')}</FormLabel>
+                      <FormControl>
+                        <Input
+                          className="border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                          {...field}
+                        />
+                      </FormControl>
                       <FormMessage />
                     </FormItem>
-                  )} />
-                  <FormField control={form.control} name="password" render={({ field }) => (
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="dateOfBirth"
+                  render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('auth.password_label')}</FormLabel>
-                      <FormControl><Input type="password" {...field} /></FormControl>
+                      <FormLabel>{t('auth.dob_label')}</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="date"
+                          className="border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                          {...field}
+                        />
+                      </FormControl>
                       <FormMessage />
                     </FormItem>
-                  )} />
-                  <FormField control={form.control} name="confirmPassword" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('auth.confirm_password_label')}</FormLabel>
-                      <FormControl><Input type="password" {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
+                  )}
+                />
+              </div>
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('auth.email_label')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="email"
+                        className="border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('auth.password_label')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="password"
+                        className="border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="confirmPassword"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('auth.confirm_password_label')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="password"
+                        className="border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-                  <Button disabled={isSubmitting} className="w-full">
-                    {isSubmitting && (
-                      <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
-                    )}
-                    {t('auth.signup_cta')}
-                  </Button>
-                </form>
-              </Form>
-
-              <p className="px-8 text-center text-sm text-muted-foreground">
-                {t('auth.already_have_account')}{' '}
-                <Link
-                  href="/login"
-                  className="underline underline-offset-4 hover:text-primary"
-                >
-                  {t('auth.login_link')}
-                </Link>
-              </p>
-            </>
-        </div>
-      </div>
-    </div>
+              <Button
+                disabled={isSubmitting}
+                className="w-full bg-blue-600 text-white hover:bg-blue-700"
+              >
+                {isSubmitting && (
+                  <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+                )}
+                {t('auth.signup_cta')}
+              </Button>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
+      <p className="mt-8 text-center text-sm text-slate-400">
+        {t('auth.already_have_account')}{' '}
+        <Link
+          href="/login"
+          className="font-semibold text-blue-400 underline-offset-4 hover:underline"
+        >
+          {t('auth.login_link')}
+        </Link>
+      </p>
+    </main>
   );
 }

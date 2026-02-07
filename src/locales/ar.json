@@ -49,7 +49,7 @@
     },
     "header": {
         "search_placeholder": "بحث...",
-        "title": "ERB"
+        "title": "ERP Application"
     },
     "user_menu": {
         "my_account": "حسابي",
@@ -155,7 +155,12 @@
         "signup_success_description": "يتم الآن تسجيل دخولك.",
         "validation_required": "هذا الحقل مطلوب",
         "validation_email": "عنوان بريد إلكتروني غير صالح",
-        "validation_password_length": "يجب أن لا تقل كلمة المرور عن 6 أحرف"
+        "validation_password_length": "يجب أن لا تقل كلمة المرور عن 6 أحرف",
+        "login_form_title": "الرجاء تسجيل دخولك الى النظام",
+        "remember_me": "تذكر بياناتي",
+        "forgot_password": "نسيت كلمة المرور؟",
+        "login_failed_title": "فشل تسجيل الدخول",
+        "signup_failed_title": "فشل إنشاء الحساب"
     },
     "coming_soon": {
         "title": "قريباً",
@@ -273,7 +278,8 @@
             "title": "تعديل موظف",
             "breadcrumb": "تعديل موظف",
             "form": {
-                "save_button": "حفظ التغييرات"
+                "save_button": "حفظ التغييرات",
+                "cancel_button": "إلغاء"
             },
             "toast": {
                 "success_title": "تم تحديث الموظف",
@@ -726,7 +732,8 @@
             "breadcrumb": "تعديل عضو",
             "loading": "جاري تحميل بيانات العضو...",
             "form": {
-                "save_button": "حفظ التغييرات"
+                "save_button": "حفظ التغييرات",
+                "cancel_button": "إلغاء"
             },
             "toast": {
                 "success_title": "تم تحديث العضو",
@@ -863,6 +870,23 @@
                 "success_title": "تمت إضافة العهدة",
                 "success_description": "تمت إضافة بند العهدة الجديد بنجاح."
             }
+        },
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذا البند؟",
+        "delete_toast": {
+            "success_title": "تم حذف العهدة",
+            "success_description": "تم حذف بند العهدة بنجاح."
+        },
+        "edit_page": {
+            "title": "تعديل عهدة",
+            "breadcrumb": "تعديل",
+            "loading": "جاري تحميل بيانات العهدة...",
+            "form": {
+                "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث العهدة",
+                "success_description": "تم تحديث بند العهدة بنجاح."
+            }
         }
     },
     "company_vehicles_page": {
@@ -898,7 +922,28 @@
                 "vehicle_type": "نوع المركبة",
                 "registration": "التسجيل",
                 "choose_photo": "اختر صورة",
+                "save_button": "حفظ التغييرات",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة المركبة",
+                "success_description": "تمت إضافة المركبة الجديدة بنجاح."
+            }
+        },
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذه المركبة؟",
+        "delete_toast": {
+            "success_title": "تم حذف المركبة",
+            "success_description": "تم حذف المركبة بنجاح."
+        },
+        "edit_page": {
+            "title": "تعديل مركبة",
+            "breadcrumb": "تعديل",
+            "form": {
                 "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث المركبة",
+                "success_description": "تم تحديث بيانات المركبة بنجاح."
             }
         }
     },
@@ -983,6 +1028,27 @@
                 "city_placeholder": "أدخل المدينة",
                 "save_button": "حفظ التغييرات",
                 "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة الفرع",
+                "success_description": "تمت إضافة الفرع الجديد بنجاح."
+            }
+        },
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذا الفرع؟",
+        "delete_toast": {
+            "success_title": "تم حذف الفرع",
+            "success_description": "تم حذف الفرع بنجاح."
+        },
+        "edit_page": {
+            "title": "تعديل فرع",
+            "breadcrumb": "تعديل",
+            "loading": "جاري تحميل بيانات الفرع...",
+            "form": {
+                "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث الفرع",
+                "success_description": "تم تحديث بيانات الفرع بنجاح."
             }
         }
     },

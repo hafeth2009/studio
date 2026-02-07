@@ -86,7 +86,8 @@
             "expired_passport": "جواز سفر منتهي",
             "expired_license": "رخصة منتهية",
             "no_alerts": "لا توجد تنبيهات في الوقت الحالي.",
-            "loading": "جاري تحميل التنبيهات..."
+            "loading": "جاري تحميل التنبيهات...",
+            "no_expired_passports": "لا توجد جوازات سفر منتهية."
         },
         "stats": {
             "total_employees": "إجمالي الموظفين",

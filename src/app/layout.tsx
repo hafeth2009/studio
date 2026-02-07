@@ -40,6 +40,10 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
+         <link
+          href="https://fonts.googleapis.com/css?family=Open+Sans:400,300"
+          rel="stylesheet"
+        />
       </head>
       <body
         className={cn('font-body antialiased', 'bg-background text-foreground')}

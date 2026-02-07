@@ -86,7 +86,8 @@
             "expired_passport": "Expired Passport",
             "expired_license": "Expired License",
             "no_alerts": "No alerts at the moment.",
-            "loading": "Loading alerts..."
+            "loading": "Loading alerts...",
+            "no_expired_passports": "No expired passports found."
         },
         "stats": {
             "total_employees": "Total Employees",

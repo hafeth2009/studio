@@ -50,7 +50,19 @@
         "stocktaking": "Stocktaking",
         "items": "Items",
         "purchases": "Purchases",
-        "sales": "Sales"
+        "sales": "Sales",
+        "extracts": "Extracts",
+        "clients": "Clients",
+        "agenda": "Agenda",
+        "important_links": "Important Links",
+        "company_information": "Company Information",
+        "evaluations": "Evaluations",
+        "reports": "Reports",
+        "emergency_failures_extracts": "Emergency Extracts",
+        "emergency_failures_reports": "Emergency Reports",
+        "daily_program_programs": "Work Programs",
+        "daily_program_setup": "Setup Daily Program",
+        "daily_program_reports": "Separation Reports"
     },
     "header": {
         "search_placeholder": "Search...",

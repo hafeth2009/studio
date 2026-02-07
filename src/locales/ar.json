@@ -50,7 +50,19 @@
         "stocktaking": "الجرد",
         "items": "الأصناف",
         "purchases": "المشتريات",
-        "sales": "المبيعات"
+        "sales": "المبيعات",
+        "extracts": "المستخلصات",
+        "clients": "العملاء",
+        "agenda": "الاجندة",
+        "important_links": "روابط مهمة",
+        "company_information": "معلومات الشركة",
+        "evaluations": "التقييمات",
+        "reports": "التقارير",
+        "emergency_failures_extracts": "مستخلصات الطوارئ",
+        "emergency_failures_reports": "تقارير الطوارئ",
+        "daily_program_programs": "برامج العمل",
+        "daily_program_setup": "اعداد البرنامج اليومي",
+        "daily_program_reports": "تقارير الفصل"
     },
     "header": {
         "search_placeholder": "بحث...",

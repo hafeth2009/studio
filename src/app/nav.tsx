@@ -91,7 +91,18 @@ const navItems = [
   { href: '/covenants', labelKey: 'covenants_properties', icon: Package },
   { href: '/company-vehicles', labelKey: 'company_vehicles', icon: Car },
   { href: '/company-branches', labelKey: 'company_branches', icon: Building },
-  { href: '/settings', labelKey: 'settings', icon: Settings },
+  {
+    labelKey: 'settings',
+    icon: Settings,
+    subItems: [
+      { href: '/settings', labelKey: 'settings' },
+      { href: '#', labelKey: 'publications' },
+      { href: '#', labelKey: 'nationalities' },
+      { href: '#', labelKey: 'cities' },
+      { href: '#', labelKey: 'banks' },
+      { href: '#', labelKey: 'leaves' },
+    ],
+  },
 ];
 
 export function Nav() {

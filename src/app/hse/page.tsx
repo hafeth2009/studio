@@ -102,9 +102,11 @@ function AccidentsTab() {
             {t('hse_page.accidents.description')}
           </CardDescription>
         </div>
-        <Button size="sm">
-          <PlusCircle className="me-2 h-4 w-4" />
-          {t('hse_page.accidents.add_button')}
+        <Button size="sm" asChild>
+          <Link href="/hse/accidents/add">
+            <PlusCircle className="me-2 h-4 w-4" />
+            {t('hse_page.accidents.add_button')}
+          </Link>
         </Button>
       </CardHeader>
       <CardContent>
@@ -151,7 +153,7 @@ function AccidentsTab() {
                       }
                     >
                       {t(
-                        `hse_page.severity.${accident.severity.toLowerCase()}`
+                        `hse_page.severity.${accident.severity.toLowerCase()}` as any
                       )}
                     </Badge>
                   </TableCell>
@@ -209,9 +211,11 @@ function NearMissesTab() {
               {t('hse_page.near_misses.description')}
             </CardDescription>
           </div>
-          <Button size="sm">
-            <PlusCircle className="me-2 h-4 w-4" />
-            {t('hse_page.near_misses.add_button')}
+          <Button size="sm" asChild>
+            <Link href="/hse/near-misses/add">
+                <PlusCircle className="me-2 h-4 w-4" />
+                {t('hse_page.near_misses.add_button')}
+            </Link>
           </Button>
         </CardHeader>
         <CardContent>
@@ -350,7 +354,7 @@ function NearMissesTab() {
                       }
                     >
                       {t(
-                        `hse_page.work_permits.status.${permit.status.toLowerCase()}`
+                        `hse_page.work_permits.status.${permit.status.toLowerCase()}` as any
                       )}
                     </Badge>
                   </TableCell>

@@ -77,7 +77,19 @@
         "settings": "Settings",
         "logout": "Logout",
         "notifications": "Notifications",
-        "view_all_notifications": "View all notifications"
+        "view_all_notifications": "View all notifications",
+        "change_password": "Change Password",
+        "online_users": "Online Users",
+        "change_password_page": {
+            "current_password": "Current Password",
+            "new_password": "New Password",
+            "confirm_password": "Confirm Password",
+            "toast": {
+                "success_title": "Password Changed",
+                "success_description": "Your password has been updated successfully.",
+                "error_title": "Error Changing Password"
+            }
+        }
     },
     "sidebar": {
         "collapse": "Collapse",
@@ -633,6 +645,41 @@
             "low": "Low",
             "medium": "Medium",
             "high": "High"
+        },
+        "accidents_add_page": {
+            "breadcrumb": "Add Accident",
+            "title": "Add Accident Report",
+            "form": {
+                "project": "Project",
+                "project_placeholder": "Select a project",
+                "employee": "Injured Employee",
+                "employee_placeholder": "Select an employee",
+                "date": "Accident Date",
+                "severity": "Severity Level",
+                "description": "Accident Description",
+                "description_placeholder": "Describe the details of what happened"
+            },
+            "toast": {
+                "success_title": "Report Added",
+                "success_description": "The accident report was successfully recorded."
+            }
+        },
+        "near_misses_add_page": {
+            "breadcrumb": "Add Near Miss",
+            "title": "Add Near Miss Report",
+            "form": {
+                "project": "Project",
+                "project_placeholder": "Select a project",
+                "reported_by": "Reported By",
+                "reported_by_placeholder": "Select the reporting employee",
+                "date": "Incident Date",
+                "description": "Incident Description",
+                "description_placeholder": "Describe the details of what happened"
+            },
+            "toast": {
+                "success_title": "Report Added",
+                "success_description": "The near miss report was successfully recorded."
+            }
         }
     },
     "quality_page": {
@@ -696,6 +743,25 @@
             "status": {
                 "open": "Open",
                 "closed": "Closed"
+            }
+        },
+        "ncr_add_page": {
+            "breadcrumb": "Add NCR",
+            "title": "Add Non-Conformance Report",
+            "form": {
+                "ncr_number": "NCR Number",
+                "ncr_number_placeholder": "Enter the NCR number",
+                "date": "Raised Date",
+                "project": "Project",
+                "project_placeholder": "Select a project",
+                "responsible_person": "Responsible Person",
+                "responsible_person_placeholder": "Select an employee",
+                "description": "Description of Non-Conformance",
+                "description_placeholder": "Describe the details of the issue"
+            },
+            "toast": {
+                "success_title": "Report Added",
+                "success_description": "The new non-conformance report has been recorded."
             }
         },
         "team": {

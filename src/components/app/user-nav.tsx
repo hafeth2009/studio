@@ -14,141 +14,21 @@ import {
   LogOut,
   Settings,
   User as UserIcon,
-  Bell,
   LoaderCircle,
   Lock,
-  Users
 } from 'lucide-react';
 import {
   useUser,
   useAuth,
-  useCollection,
+  useDoc,
   useFirestore,
   useMemoFirebase,
-  useDoc,
 } from '@/firebase';
-import { collection, query, orderBy, limit, doc } from 'firebase/firestore';
+import { doc } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { useLocale } from '@/hooks/use-locale';
-import { Badge } from '../ui/badge';
 import Link from 'next/link';
-import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime';
-import { useMemo } from 'react';
-import { cn } from '@/lib/utils';
-
-dayjs.extend(relativeTime);
-
-type AlertType = {
-  id: string;
-  title: string;
-  createdAt: any;
-  readBy?: string[];
-};
-
-
-function OnlineUsers() {
-    const {t} = useLocale();
-    return (
-        <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="relative text-green-400 hover:bg-green-500/10 hover:text-green-400">
-                    <Users />
-                    <Badge variant="default" className="absolute -top-1 -right-1 h-5 w-5 justify-center rounded-full p-0 text-xs bg-green-500 text-white">0</Badge>
-                </Button>
-            </DropdownMenuTrigger>
-             <DropdownMenuContent className="w-80" align="end">
-                <DropdownMenuLabel>{t('user_menu.online_users')}</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                 <div className="px-2 py-4 text-center text-sm text-muted-foreground">
-                    {t('coming_soon.description')}
-                </div>
-            </DropdownMenuContent>
-        </DropdownMenu>
-    )
-}
-
-function Notifications() {
-  const { t, locale } = useLocale();
-  const firestore = useFirestore();
-  const { user } = useUser();
-
-  const alertsQuery = useMemoFirebase(
-    () =>
-      firestore
-        ? query(collection(firestore, 'alerts'), orderBy('createdAt', 'desc'), limit(5))
-        : null,
-    [firestore]
-  );
-  const { data: alerts, isLoading } = useCollection<AlertType>(alertsQuery);
-
-  const unreadAlerts = useMemo(() => {
-    if (!alerts || !user) return [];
-    return alerts.filter(alert => !alert.readBy?.includes(user.uid));
-  }, [alerts, user]);
-
-
-  const formatDate = (date: any) => {
-    if (!date) return '';
-    const d = date.seconds ? dayjs.unix(date.seconds) : dayjs(date);
-    return d.locale(locale).fromNow();
-  };
-
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative text-purple-300 hover:bg-purple-500/10 hover:text-purple-300">
-          <Bell className="h-5 w-5" />
-          {!isLoading && unreadAlerts && unreadAlerts.length > 0 && (
-            <Badge
-              variant="destructive"
-              className="absolute -top-1 -right-1 h-5 w-5 justify-center rounded-full p-0 text-xs"
-            >
-              {unreadAlerts.length}
-            </Badge>
-          )}
-          <span className="sr-only">Notifications</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-80" align="end">
-        <DropdownMenuLabel>{t('user_menu.notifications')}</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        {isLoading ? (
-          <div className="flex items-center justify-center p-4">
-            <LoaderCircle className="animate-spin" />
-          </div>
-        ) : unreadAlerts && unreadAlerts.length > 0 ? (
-          <div className="flex flex-col gap-1">
-            {unreadAlerts.map((alert) => (
-              <DropdownMenuItem key={alert.id} asChild className="h-auto">
-                <Link
-                  href={`/alerts/view/${alert.id}`}
-                  className="flex flex-col items-start gap-1 whitespace-normal"
-                >
-                  <p className="font-medium">{alert.title}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {formatDate(alert.createdAt)}
-                  </p>
-                </Link>
-              </DropdownMenuItem>
-            ))}
-          </div>
-        ) : (
-          <div className="px-2 py-4 text-center text-sm text-muted-foreground">
-            {t('dashboard.alerts.no_alerts')}
-          </div>
-        )}
-        <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link href="/alerts" className="flex justify-center">
-            {t('user_menu.view_all_notifications')}
-          </Link>
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
 
 type UserProfile = {
   photoUrl?: string;
@@ -204,9 +84,6 @@ export function UserNav() {
   const photoURL = employeeProfile?.photoUrl || user.photoURL;
 
   return (
-    <div className="flex items-center gap-2">
-      <OnlineUsers />
-      <Notifications />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
            <Button variant="ghost" className="relative h-10 gap-2 px-2 hover:bg-blue-500/10">
@@ -263,6 +140,5 @@ export function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-    </div>
   );
 }

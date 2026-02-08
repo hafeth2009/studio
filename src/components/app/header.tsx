@@ -1,9 +1,11 @@
 'use client';
 
 import { SidebarTrigger } from '@/components/ui/sidebar';
-import { UserNav } from './user-nav';
-import { HijriDateDisplay } from './hijri-date';
+import { UserNav } from '@/components/app/user-nav';
+import { HijriDateDisplay } from '@/components/app/hijri-date';
 import { Leaf } from 'lucide-react';
+import { OnlineUsers } from '@/components/app/online-users';
+import { Notifications } from '@/components/app/notifications';
 
 export function AppHeader() {
   return (
@@ -17,6 +19,8 @@ export function AppHeader() {
         <HijriDateDisplay />
       </div>
       <div className="flex items-center gap-2">
+        <OnlineUsers />
+        <Notifications />
         <UserNav />
       </div>
     </header>

@@ -645,6 +645,41 @@
             "low": "منخفضة",
             "medium": "متوسطة",
             "high": "عالية"
+        },
+        "accidents_add_page": {
+            "breadcrumb": "إضافة حادث",
+            "title": "إضافة تقرير حادث",
+            "form": {
+                "project": "المشروع",
+                "project_placeholder": "اختر مشروعًا",
+                "employee": "الموظف المصاب",
+                "employee_placeholder": "اختر موظفًا",
+                "date": "تاريخ الحادث",
+                "severity": "مستوى الخطورة",
+                "description": "وصف الحادث",
+                "description_placeholder": "صف تفاصيل ما حدث"
+            },
+            "toast": {
+                "success_title": "تمت إضافة التقرير",
+                "success_description": "تم تسجيل تقرير الحادث بنجاح."
+            }
+        },
+        "near_misses_add_page": {
+            "breadcrumb": "إضافة حادث وشيك",
+            "title": "إضافة تقرير حادث وشيك",
+            "form": {
+                "project": "المشروع",
+                "project_placeholder": "اختر مشروعًا",
+                "reported_by": "المبلغ",
+                "reported_by_placeholder": "اختر الموظف المبلغ",
+                "date": "تاريخ الواقعة",
+                "description": "وصف الواقعة",
+                "description_placeholder": "صف تفاصيل ما حدث"
+            },
+            "toast": {
+                "success_title": "تمت إضافة التقرير",
+                "success_description": "تم تسجيل تقرير الحادث الوشيك بنجاح."
+            }
         }
     },
     "quality_page": {
@@ -708,6 +743,25 @@
             "status": {
                 "open": "مفتوح",
                 "closed": "مغلق"
+            }
+        },
+        "ncr_add_page": {
+            "breadcrumb": "إضافة تقرير عدم مطابقة",
+            "title": "إضافة تقرير عدم مطابقة",
+            "form": {
+                "ncr_number": "رقم التقرير",
+                "ncr_number_placeholder": "أدخل رقم التقرير",
+                "date": "تاريخ الإصدار",
+                "project": "المشروع",
+                "project_placeholder": "اختر مشروعًا",
+                "responsible_person": "الشخص المسؤول",
+                "responsible_person_placeholder": "اختر موظفًا",
+                "description": "وصف عدم المطابقة",
+                "description_placeholder": "صف تفاصيل المشكلة"
+            },
+            "toast": {
+                "success_title": "تمت إضافة التقرير",
+                "success_description": "تم تسجيل تقرير عدم المطابقة الجديد."
             }
         },
         "team": {

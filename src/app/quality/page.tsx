@@ -237,9 +237,11 @@ function NcrTab() {
           </CardTitle>
           <CardDescription>{t('quality_page.ncr.description')}</CardDescription>
         </div>
-        <Button size="sm">
-          <PlusCircle className="me-2 h-4 w-4" />
-          {t('quality_page.ncr.add_button')}
+        <Button size="sm" asChild>
+          <Link href="/quality/ncr/add">
+            <PlusCircle className="me-2 h-4 w-4" />
+            {t('quality_page.ncr.add_button')}
+          </Link>
         </Button>
       </CardHeader>
       <CardContent>

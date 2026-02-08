@@ -36,6 +36,14 @@ import {
   GraduationCap,
   Paperclip,
   GitBranch,
+  Mail,
+  CreditCard,
+  HeartPulse,
+  Car,
+  User,
+  CircleDollarSign,
+  Briefcase,
+  Users,
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -188,7 +196,7 @@ export default function ViewEmployeePage() {
             <TabsTrigger value="insurance"><HeartPulse className="me-2"/>{t('employees_page.view_page.tabs.insurance_data')}</TabsTrigger>
             <TabsTrigger value="security_card"><Shield className="me-2"/>{t('employees_page.view_page.tabs.industrial_security_card')}</TabsTrigger>
             <TabsTrigger value="license"><Car className="me-2"/>{t('employees_page.view_page.tabs.driving_license')}</TabsTrigger>
-            <TabsTrigger value="personal_info"><UserIcon className="me-2"/>{t('employees_page.view_page.tabs.personal_info')}</TabsTrigger>
+            <TabsTrigger value="personal_info"><User className="me-2"/>{t('employees_page.view_page.tabs.personal_info')}</TabsTrigger>
             <TabsTrigger value="financial"><CircleDollarSign className="me-2"/>{t('employees_page.view_page.tabs.financial_info')}</TabsTrigger>
             <TabsTrigger value="job_data"><Briefcase className="me-2"/>{t('employees_page.view_page.tabs.job_data')}</TabsTrigger>
             <TabsTrigger value="certificates"><GraduationCap className="me-2"/>{t('employees_page.view_page.tabs.certificates_courses')}</TabsTrigger>

@@ -405,7 +405,7 @@
         "add_button": "Add Measurement",
         "print_button": "Print",
         "loading": "Loading...",
-        "no_data": "No measurements found.",
+        "no_data": "No data found.",
         "delete_confirm": "Are you sure you want to delete this measurement?",
         "delete_toast": {
             "success_title": "Measurement Deleted",
@@ -1282,13 +1282,13 @@
             "sort_by_date": "Sort by Date"
         },
         "table": {
-            "measurement_number": "Measurement No.",
-            "name": "Name",
-            "receipt_date": "Receipt Date",
-            "duration": "Duration",
-            "status": "Status",
-            "actions": "Actions",
-            "days": "{count} days"
+            "measurement_number": "رقم المقايسة",
+            "name": "الاسم",
+            "receipt_date": "تاريخ الاستلام",
+            "duration": "المدة",
+            "status": "الحالة",
+            "actions": "الإجراءات",
+            "days": "{count} أيام"
         }
     },
     "purchases_page": {
@@ -1461,5 +1461,33 @@
             "dark": "Dark",
             "system": "System"
         }
+    },
+    "extracts_page": {
+        "title": "Extracts",
+        "add_button": "Add Extract",
+        "under_procedure_button": "Measurements Under Procedure",
+        "list_button": "Extracts List",
+        "filters": {
+            "extract_number": "Extract Number",
+            "measurement_number": "Measurement Number",
+            "extract_date": "Extract Date",
+            "status_date": "Status Date",
+            "status": "Status",
+            "sort_by": "Sort By",
+            "total": "Total",
+            "sort_by_newest": "Newest",
+            "sort_by_doc_number": "Document No."
+        },
+        "table": {
+            "extract_number": "Extract No.",
+            "extract_date": "Extract Date",
+            "measurements_count": "No. of Measurements",
+            "amount": "Amount",
+            "extract_status": "Extract Status",
+            "status_date_duration": "Status Date / Duration",
+            "financial_accounts": "Financial Accounts",
+            "disbursement_date": "Disbursement Date"
+        },
+        "riyadh_electric_admin": "Riyadh Electricity Admin"
     }
 }

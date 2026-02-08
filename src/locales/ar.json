@@ -8,7 +8,7 @@
     "nav": {
         "dashboard": "لوحة التحكم",
         "employees": "الموظفين",
-        "inventory": "المخزون",
+        "inventory": "المستودع",
         "inventory_dashboard": "لوحة التحكم",
         "hse": "السلامة والصحة المهنية",
         "quality": "الجودة",
@@ -405,7 +405,7 @@
         "add_button": "إضافة مقايسة",
         "print_button": "طباعة",
         "loading": "جاري التحميل...",
-        "no_data": "لا توجد مقايسات.",
+        "no_data": "لا توجد بيانات.",
         "delete_confirm": "هل أنت متأكد أنك تريد حذف هذه المقايسة؟",
         "delete_toast": {
             "success_title": "تم حذف المقايسة",
@@ -1461,5 +1461,33 @@
             "dark": "داكن",
             "system": "النظام"
         }
+    },
+    "extracts_page": {
+        "title": "المستخلصات",
+        "add_button": "اضافة مستخلص",
+        "under_procedure_button": "مقايسات تحت اجراء مستخلص",
+        "list_button": "قائمة المستخلصات",
+        "filters": {
+            "extract_number": "رقم المستخلص",
+            "measurement_number": "رقم المقايسة",
+            "extract_date": "تاريخ المستخلص",
+            "status_date": "تاريخ الحالة",
+            "status": "الحالة",
+            "sort_by": "ترتيب",
+            "total": "المجموع",
+            "sort_by_newest": "من الاحدث",
+            "sort_by_doc_number": "رقم المستند"
+        },
+        "table": {
+            "extract_number": "رقم المستخلص",
+            "extract_date": "تاريخ المستخلص",
+            "measurements_count": "عدد المقايسات",
+            "amount": "المبلغ",
+            "extract_status": "حالة المستخلص",
+            "status_date_duration": "تاريخ الحالة / المدة",
+            "financial_accounts": "الحسابات المالية",
+            "disbursement_date": "تاريخ الصرف"
+        },
+        "riyadh_electric_admin": "ادارة كهرباء الرياض"
     }
 }

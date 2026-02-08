@@ -42,7 +42,8 @@ import {
   Shield,
   GraduationCap,
   ChevronDown,
-  Printer
+  Printer,
+  Lock,
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -152,10 +153,12 @@ export default function ViewEmployeePage() {
                 <DropdownMenuTrigger asChild><Button className="bg-blue-500 text-white hover:bg-blue-600">{t('nav.evaluations')} <ChevronDown className="ms-2 size-4" /></Button></DropdownMenuTrigger>
                 <DropdownMenuContent><DropdownMenuItem>...</DropdownMenuItem></DropdownMenuContent>
             </DropdownMenu>
-            <DropdownMenu>
-                <DropdownMenuTrigger asChild><Button className="bg-yellow-500 text-white hover:bg-yellow-600">{t('employees_page.view_page.permissions')} <ChevronDown className="ms-2 size-4" /></Button></DropdownMenuTrigger>
-                <DropdownMenuContent><DropdownMenuItem>...</DropdownMenuItem></DropdownMenuContent>
-            </DropdownMenu>
+            <Button asChild className="bg-yellow-500 text-white hover:bg-yellow-600">
+                <Link href={`/employees/permissions/${employeeId}`}>
+                    <Lock className="me-2 size-4"/>
+                    {t('employees_page.view_page.permissions')}
+                </Link>
+            </Button>
         </div>
       </header>
 
@@ -194,7 +197,7 @@ export default function ViewEmployeePage() {
         </div>
         <div className="flex items-start justify-center">
             <Image
-                src={employee.photoUrl || `https://picsum.photos/seed/${employee.id}/200`}
+                src={employee.photoUrl || `https://picsum.photos/seed/${employeeId}/200`}
                 alt={employee.nameEn}
                 width={130}
                 height={150}
@@ -248,3 +251,4 @@ export default function ViewEmployeePage() {
     </div>
   );
 }
+

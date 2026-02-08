@@ -304,10 +304,10 @@
             "passport": {
                 "number": "رقم جواز السفر",
                 "number_placeholder": "أدخل رقم جواز السفر",
-                "expiry": "تاريخ الانتهاء",
                 "issue_place": "مكان الإصدار",
                 "issue_place_placeholder": "أدخل مكان الإصدار",
                 "issue_date": "تاريخ الإصدار",
+                "expiry": "تاريخ الانتهاء",
                 "choose_photo": "اختر صورة"
             },
             "insurance": {
@@ -379,6 +379,18 @@
                 "attachments": "مرفقات",
                 "identity_docs": "الهوية والمستندات",
                 "financial": "المعلومات المالية"
+            }
+        },
+        "permissions_page": {
+            "title": "صلاحيات الموظف",
+            "breadcrumb": "الصلاحيات",
+            "description": "حدد الأقسام والميزات التي يمكن لهذا الموظف الوصول إليها.",
+            "form": {
+                "save_button": "حفظ الصلاحيات"
+            },
+            "toast": {
+                "success_title": "تم تحديث الصلاحيات",
+                "success_description": "تم تحديث صلاحيات الموظف بنجاح."
             }
         }
     },
@@ -452,5 +464,19 @@
                 "team_name": "اسم الفريق"
             }
         }
+    },
+    "permissions": {
+        "employee_affairs": "شؤون الموظفين",
+        "company_branches": "فروع الشركة",
+        "company_departments": "اقسام الشركة",
+        "job_titles": "المسميات الوظيفية",
+        "company_vehicles": "مركبات الشركة",
+        "news_alerts": "الاخبار والتنبيهات",
+        "teams": "الفرق",
+        "inventory": "المستودع",
+        "covenants_properties": "العهد والممتلكات",
+        "measurements": "المقايسات",
+        "settings": "الاعدادات",
+        "work_program": "برنامج العمل"
     }
 }

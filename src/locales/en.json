@@ -380,6 +380,18 @@
                 "identity_docs": "Identity & Documents",
                 "financial": "Financial Info"
             }
+        },
+        "permissions_page": {
+            "title": "Employee Permissions",
+            "breadcrumb": "Permissions",
+            "description": "Select the sections and features this employee can access.",
+            "form": {
+                "save_button": "Save Permissions"
+            },
+            "toast": {
+                "success_title": "Permissions Updated",
+                "success_description": "The employee's permissions have been successfully updated."
+            }
         }
     },
     "attendance_page": {
@@ -452,5 +464,19 @@
                 "team_name": "Team Name"
             }
         }
+    },
+    "permissions": {
+        "employee_affairs": "Employee Affairs",
+        "company_branches": "Company Branches",
+        "company_departments": "Company Departments",
+        "job_titles": "Job Titles",
+        "company_vehicles": "Company Vehicles",
+        "news_alerts": "News and Alerts",
+        "teams": "Teams",
+        "inventory": "Inventory",
+        "covenants_properties": "Covenants and Properties",
+        "measurements": "Measurements",
+        "settings": "Settings",
+        "work_program": "Work Program"
     }
 }

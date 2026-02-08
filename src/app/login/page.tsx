@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -28,6 +28,10 @@ import {
 } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { signInWithEmailAndPassword } from 'firebase/auth';
+import { getFirestore, doc, getDoc } from 'firebase/firestore';
+import { initializeApp, getApps, getApp } from 'firebase/app';
+import { firebaseConfig } from '@/firebase/config';
+import Image from 'next/image';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -37,6 +41,27 @@ export default function LoginPage() {
   const auth = useAuth();
   const { toast } = useToast();
   const { t, dir } = useLocale();
+  const [logoUrl, setLogoUrl] = useState<string | null>(null);
+  const [brandName, setBrandName] = useState<string>('ERP'); // Default
+
+  useEffect(() => {
+    const fetchCompanyProfile = async () => {
+      try {
+        const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+        const db = getFirestore(app);
+        const profileDocRef = doc(db, 'companyProfile', 'main');
+        const docSnap = await getDoc(profileDocRef);
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          if (data.logoUrl) setLogoUrl(data.logoUrl);
+          if (data.brandName) setBrandName(data.brandName);
+        }
+      } catch (error) {
+        console.error("Error fetching company profile:", error);
+      }
+    };
+    fetchCompanyProfile();
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,10 +83,14 @@ export default function LoginPage() {
     <main className="flex min-h-screen flex-col items-center justify-center bg-slate-900 p-4 text-slate-50">
       <div className="mb-8 flex flex-col items-center text-center">
         <div className="flex items-center gap-3 text-4xl font-bold md:text-5xl">
-          <Leaf className="h-10 w-10 text-green-400 md:h-12 md:w-12" />
-          <h1>ERP</h1>
+          {logoUrl ? (
+            <Image src={logoUrl} alt={brandName} width={48} height={48} className="h-10 w-10 object-contain md:h-12 md:w-12" />
+          ) : (
+            <Leaf className="h-10 w-10 text-green-400 md:h-12 md:w-12" />
+          )}
+          <h1>{brandName}</h1>
         </div>
-        <p className="mt-2 text-xl text-blue-400">ERP</p>
+        <p className="mt-2 text-xl text-blue-400">{brandName}</p>
       </div>
 
       <Card className="w-full max-w-sm border-slate-700 bg-slate-100 text-slate-900 dark:bg-slate-800/80 dark:text-slate-50">

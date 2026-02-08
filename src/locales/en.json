@@ -68,7 +68,7 @@
     },
     "header": {
         "search_placeholder": "Search...",
-        "title": "ERP Application"
+        "title": "ERP"
     },
     "user_menu": {
         "my_account": "My Account",
@@ -1531,6 +1531,33 @@
                 "error_title": "Error",
                 "error_description": "An error occurred while saving the extract."
             }
+        }
+    },
+    "reports_page": {
+        "title": "Reports",
+        "monthly_business_value": {
+            "title": "Monthly Business Value"
+        },
+        "annual_report": {
+            "title": "Annual Report"
+        },
+        "measurements_by_date": {
+            "title": "Measurements Report by Date Range"
+        },
+        "monthly_work_by_team": {
+            "title": "Monthly Work Report by Team"
+        },
+        "filters": {
+            "month": "Month",
+            "year": "Year",
+            "days": "Days",
+            "from_date": "From Date",
+            "to_date": "To Date",
+            "received": "Received",
+            "measurements": "Measurements",
+            "team": "Team",
+            "search_button": "Search",
+            "admin_team": "Admin"
         }
     }
 }

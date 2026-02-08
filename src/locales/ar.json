@@ -68,7 +68,7 @@
     },
     "header": {
         "search_placeholder": "بحث...",
-        "title": "ERP Application"
+        "title": "ERP"
     },
     "user_menu": {
         "my_account": "حسابي",
@@ -1531,6 +1531,33 @@
                 "error_title": "خطأ",
                 "error_description": "حدث خطأ أثناء حفظ المستخلص."
             }
+        }
+    },
+    "reports_page": {
+        "title": "التقارير",
+        "monthly_business_value": {
+            "title": "قيمة الاعمال الشهرية"
+        },
+        "annual_report": {
+            "title": "تقرير سنوي"
+        },
+        "measurements_by_date": {
+            "title": "تقرير بالمقايسات المستلمة في الفترة الزمنية"
+        },
+        "monthly_work_by_team": {
+            "title": "تقرير الاعمال الشهرية حسب الفرق"
+        },
+        "filters": {
+            "month": "الشهر",
+            "year": "السنة",
+            "days": "ايام",
+            "from_date": "الفترة من",
+            "to_date": "الى",
+            "received": "المستلمة",
+            "measurements": "المقايسات",
+            "team": "الفريق",
+            "search_button": "بحث",
+            "admin_team": "اداري"
         }
     }
 }

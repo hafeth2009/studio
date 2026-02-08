@@ -1374,6 +1374,20 @@
         "assayId",
         "amount"
       ]
+    },
+    "LeaveType": {
+      "title": "Leave Type",
+      "type": "object",
+      "description": "Represents a type of employee leave.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the leave type."
+        }
+      },
+      "required": [
+        "name"
+      ]
     }
   },
   "auth": {
@@ -1402,6 +1416,16 @@
             "$ref": "#/backend/entities/Nationality"
           },
           "description": "Stores nationality data."
+        }
+      },
+      {
+        "path": "/leaveTypes/{leaveTypeId}",
+        "definition": {
+          "entityName": "LeaveType",
+          "schema": {
+            "$ref": "#/backend/entities/LeaveType"
+          },
+          "description": "Stores different types of employee leaves."
         }
       },
       {

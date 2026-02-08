@@ -1639,5 +1639,43 @@
                 "success_description": "تم تحديث المطبوعة بنجاح."
             }
         }
+    },
+    "leaves_page": {
+        "title": "أنواع الإجازات",
+        "add_button": "إضافة نوع إجازة",
+        "table": {
+            "name": "مسمى الإجازة",
+            "actions": "الإجراءات"
+        },
+        "no_data": "لا توجد أنواع إجازات.",
+        "loading": "جاري تحميل أنواع الإجازات...",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذا النوع من الإجازة؟",
+        "delete_toast": {
+            "success_title": "تم حذف نوع الإجازة",
+            "success_description": "تم حذف نوع الإجازة بنجاح."
+        },
+        "add_page": {
+            "title": "إضافة نوع إجازة جديد",
+            "breadcrumb": "إضافة نوع إجازة",
+            "form": {
+                "name": "مسمى الإجازة",
+                "name_placeholder": "أدخل مسمى الإجازة",
+                "save_button": "حفظ",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة نوع الإجازة",
+                "success_description": "تمت إضافة نوع الإجازة الجديد بنجاح."
+            }
+        },
+        "edit_page": {
+            "title": "تعديل نوع الإجازة",
+            "breadcrumb": "تعديل",
+            "loading": "جاري تحميل نوع الإجازة...",
+            "toast": {
+                "success_title": "تم تحديث نوع الإجازة",
+                "success_description": "تم تحديث نوع الإجازة بنجاح."
+            }
+        }
     }
 }

@@ -1640,5 +1640,43 @@
                 "success_description": "The publication has been updated successfully."
             }
         }
+    },
+    "leaves_page": {
+        "title": "Leave Types",
+        "add_button": "Add Leave Type",
+        "table": {
+            "name": "Leave Name",
+            "actions": "Actions"
+        },
+        "no_data": "No leave types found.",
+        "loading": "Loading leave types...",
+        "delete_confirm": "Are you sure you want to delete this leave type?",
+        "delete_toast": {
+            "success_title": "Leave Type Deleted",
+            "success_description": "The leave type has been successfully deleted."
+        },
+        "add_page": {
+            "title": "Add New Leave Type",
+            "breadcrumb": "Add Leave Type",
+            "form": {
+                "name": "Leave Name",
+                "name_placeholder": "Enter leave name",
+                "save_button": "Save",
+                "cancel_button": "Cancel"
+            },
+            "toast": {
+                "success_title": "Leave Type Added",
+                "success_description": "The new leave type has been added."
+            }
+        },
+        "edit_page": {
+            "title": "Edit Leave Type",
+            "breadcrumb": "Edit",
+            "loading": "Loading leave type...",
+            "toast": {
+                "success_title": "Leave Type Updated",
+                "success_description": "The leave type has been updated."
+            }
+        }
     }
 }

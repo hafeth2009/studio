@@ -108,6 +108,10 @@ service cloud.firestore {
       allow read, write: if isSignedIn() || isAdmin();
     }
     
+    match /leaveTypes/{leaveTypeId} {
+      allow read, write: if isSignedIn() || isAdmin();
+    }
+    
     match /publications/{publicationId} {
       allow read: if true;
       allow write: if isSignedIn() || isAdmin();

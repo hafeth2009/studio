@@ -247,7 +247,7 @@ export default function EditEmployeePage() {
           <Card>
             <CardContent className="p-6">
               <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-                <div className="order-2 flex flex-col items-center gap-4 md:order-1">
+                <div className="order-last flex flex-col items-center gap-4 md:order-first">
                   <div className="relative size-48 rounded-md border bg-muted/50">
                     {photoUrl ? (
                       <Image
@@ -280,7 +280,7 @@ export default function EditEmployeePage() {
                     className="sr-only"
                   />
                 </div>
-                <div className="grid grid-cols-1 gap-6 md:col-span-2 md:order-2">
+                <div className="grid grid-cols-1 gap-6 md:col-span-2">
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <FormField
                       control={form.control}

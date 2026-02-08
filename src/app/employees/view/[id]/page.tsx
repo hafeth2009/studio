@@ -51,6 +51,7 @@ import Image from 'next/image';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { CertificatesTab } from '@/app/employees/components/certificates-tab';
+import { Separator } from '@/components/ui/separator';
 
 
 const InfoRow = ({ label, value }: { label: string; value?: string | number | null }) => {
@@ -119,6 +120,11 @@ export type Employee = {
     isSeconded?: boolean;
     secondmentEntity?: string;
     username?: string;
+    placeOfBirth?: string;
+    gender?: 'male' | 'female';
+    maritalStatus?: 'single' | 'married' | 'divorced' | 'widowed';
+    emergencyContactName?: string;
+    emergencyContactPhone?: string;
   };
 
 export default function ViewEmployeePage() {
@@ -359,7 +365,28 @@ export default function ViewEmployeePage() {
                     </CardContent>
                 </Card>
             </TabsContent>
-            <TabsContent value="personal_info"><p>{t('coming_soon.title')}</p></TabsContent>
+            <TabsContent value="personal_info">
+                <Card>
+                    <CardHeader><CardTitle>{t('employees_page.add_page.tabs.personal_info')}</CardTitle></CardHeader>
+                    <CardContent className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                            <InfoRow label={t('employees_page.add_page.form.nationality')} value={employee.nationality} />
+                            <InfoRow label={t('auth.dob_label')} value={employee.dateOfBirth} />
+                            <InfoRow label={t('employees_page.personal_info.place_of_birth')} value={employee.placeOfBirth} />
+                            <InfoRow label={t('employees_page.personal_info.gender')} value={employee.gender ? t(`employees_page.personal_info.genders.${employee.gender}` as any) : undefined} />
+                            <InfoRow label={t('employees_page.personal_info.marital_status')} value={employee.maritalStatus ? t(`employees_page.personal_info.marital_statuses.${employee.maritalStatus}` as any) : undefined} />
+                        </div>
+                        <Separator />
+                        <div>
+                            <h4 className="font-semibold text-lg mb-2">{t('employees_page.personal_info.emergency_contact')}</h4>
+                             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                                <InfoRow label={t('employees_page.personal_info.emergency_contact_name')} value={employee.emergencyContactName} />
+                                <InfoRow label={t('employees_page.personal_info.emergency_contact_phone')} value={employee.emergencyContactPhone} />
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
+            </TabsContent>
             <TabsContent value="financial">
                 <Card>
                     <CardHeader><CardTitle>{t('employees_page.view_page.tabs.financial_info')}</CardTitle></CardHeader>

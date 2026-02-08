@@ -447,6 +447,26 @@
             "expiry_date": "تاريخ الانتهاء",
             "choose_photo": "اختر صورة",
             "photo_alt": "صورة رخصة القيادة"
+        },
+        "personal_info": {
+            "place_of_birth": "مكان الميلاد",
+            "gender": "الجنس",
+            "gender_placeholder": "اختر الجنس",
+            "genders": {
+                "male": "ذكر",
+                "female": "أنثى"
+            },
+            "marital_status": "الحالة الاجتماعية",
+            "marital_status_placeholder": "اختر الحالة",
+            "marital_statuses": {
+                "single": "أعزب/عزباء",
+                "married": "متزوج/متزوجة",
+                "divorced": "مطلق/مطلقة",
+                "widowed": "أرمل/أرملة"
+            },
+            "emergency_contact": "شخص مقرب للتواصل",
+            "emergency_contact_name": "الاسم",
+            "emergency_contact_phone": "رقم الجوال"
         }
     },
     "attendance_page": {

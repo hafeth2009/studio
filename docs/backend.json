@@ -368,6 +368,36 @@
         "username": {
           "type": "string",
           "description": "The employee's username for the system."
+        },
+        "placeOfBirth": {
+          "type": "string",
+          "description": "The employee's place of birth."
+        },
+        "gender": {
+          "type": "string",
+          "description": "The employee's gender.",
+          "enum": [
+            "male",
+            "female"
+          ]
+        },
+        "maritalStatus": {
+          "type": "string",
+          "description": "The employee's marital status.",
+          "enum": [
+            "single",
+            "married",
+            "divorced",
+            "widowed"
+          ]
+        },
+        "emergencyContactName": {
+          "type": "string",
+          "description": "The name of the emergency contact person."
+        },
+        "emergencyContactPhone": {
+          "type": "string",
+          "description": "The phone number of the emergency contact person."
         }
       },
       "required": [

@@ -447,6 +447,26 @@
             "expiry_date": "Expiry Date",
             "choose_photo": "Choose Photo",
             "photo_alt": "Driving License Photo"
+        },
+        "personal_info": {
+            "place_of_birth": "Place of Birth",
+            "gender": "Gender",
+            "gender_placeholder": "Select gender",
+            "genders": {
+                "male": "Male",
+                "female": "Female"
+            },
+            "marital_status": "Marital Status",
+            "marital_status_placeholder": "Select marital status",
+            "marital_statuses": {
+                "single": "Single",
+                "married": "Married",
+                "divorced": "Divorced",
+                "widowed": "Widowed"
+            },
+            "emergency_contact": "Emergency Contact",
+            "emergency_contact_name": "Name",
+            "emergency_contact_phone": "Mobile Number"
         }
     },
     "attendance_page": {

@@ -106,6 +106,13 @@ const employeeFormSchema = z.object({
   isSeconded: z.boolean().default(false),
   secondmentEntity: z.string().optional(),
   username: z.string().optional(),
+  // Personal Info
+  dateOfBirth: z.string().optional(),
+  placeOfBirth: z.string().optional(),
+  gender: z.enum(['male', 'female']).optional(),
+  maritalStatus: z.enum(['single', 'married', 'divorced', 'widowed']).optional(),
+  emergencyContactName: z.string().optional(),
+  emergencyContactPhone: z.string().optional(),
 });
 
 type EmployeeFormData = z.infer<typeof employeeFormSchema>;
@@ -164,6 +171,12 @@ export default function AddEmployeePage() {
       isSeconded: false,
       secondmentEntity: '',
       username: '',
+      dateOfBirth: '',
+      placeOfBirth: '',
+      gender: undefined,
+      maritalStatus: undefined,
+      emergencyContactName: '',
+      emergencyContactPhone: '',
     },
   });
   
@@ -568,6 +581,26 @@ export default function AddEmployeePage() {
                         </div>
                     </div>
                 </CardContent>
+                </Card>
+            </TabsContent>
+            <TabsContent value="personal">
+                <Card>
+                    <CardHeader><CardTitle>{t('employees_page.add_page.tabs.personal_info')}</CardTitle></CardHeader>
+                    <CardContent className="p-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <FormField control={form.control} name="dateOfBirth" render={({ field }) => (<FormItem><FormLabel>{t('auth.dob_label')}</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                            <FormField control={form.control} name="placeOfBirth" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.personal_info.place_of_birth')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+                            <FormField control={form.control} name="gender" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.personal_info.gender')}</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value} dir={dir}><FormControl><SelectTrigger><SelectValue placeholder={t('employees_page.personal_info.gender_placeholder')} /></SelectTrigger></FormControl><SelectContent><SelectItem value="male">{t('employees_page.personal_info.genders.male')}</SelectItem><SelectItem value="female">{t('employees_page.personal_info.genders.female')}</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
+                            <FormField control={form.control} name="maritalStatus" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.personal_info.marital_status')}</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value} dir={dir}><FormControl><SelectTrigger><SelectValue placeholder={t('employees_page.personal_info.marital_status_placeholder')} /></SelectTrigger></FormControl><SelectContent><SelectItem value="single">{t('employees_page.personal_info.marital_statuses.single')}</SelectItem><SelectItem value="married">{t('employees_page.personal_info.marital_statuses.married')}</SelectItem><SelectItem value="divorced">{t('employees_page.personal_info.marital_statuses.divorced')}</SelectItem><SelectItem value="widowed">{t('employees_page.personal_info.marital_statuses.widowed')}</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
+                        </div>
+                        <div className="mt-8">
+                            <h3 className="text-lg font-semibold mb-4">{t('employees_page.personal_info.emergency_contact')}</h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                 <FormField control={form.control} name="emergencyContactName" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.personal_info.emergency_contact_name')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+                                 <FormField control={form.control} name="emergencyContactPhone" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.personal_info.emergency_contact_phone')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+                            </div>
+                        </div>
+                    </CardContent>
                 </Card>
             </TabsContent>
             <TabsContent value="financial">

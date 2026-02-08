@@ -313,8 +313,10 @@
             "insurance": {
                 "provider": "شركة التأمين",
                 "provider_placeholder": "أدخل اسم الشركة",
-                "policy_number": "رقم البوليصة",
-                "policy_number_placeholder": "أدخل رقم البوليصة"
+                "policy_number": "رقم الوثيقة",
+                "policy_number_placeholder": "أدخل رقم الوثيقة",
+                "expiry_date": "تاريخ الانتهاء",
+                "choose_photo": "اختر صورة"
             },
             "financial": {
                 "bank_name": "اسم البنك",
@@ -372,7 +374,7 @@
                 "industrial_security_card": "بطاقة الامن الصناعي",
                 "driving_license": "رخصة القيادة",
                 "personal_info": "معلومات شخصية",
-                "financial_info": "معلومات مالية",
+                "financial": "المعلومات المالية",
                 "certificates_courses": "الشهادات والدورات",
                 "dependents": "التابعين",
                 "important_docs": "مستندات مهمة",
@@ -395,7 +397,7 @@
         }
     },
     "attendance_page": {
-        "title": "الحضور والغياب",
+        "title": "الحاضرون و الغائبون",
         "add_record": "إضافة سجل",
         "print": "طباعة",
         "filters": {

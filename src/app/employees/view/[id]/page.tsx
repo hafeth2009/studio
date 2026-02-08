@@ -44,6 +44,7 @@ import {
   ChevronDown,
   Printer,
   Lock,
+  ImageIcon,
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -89,10 +90,21 @@ export type Employee = {
     street?: string;
     address?: string;
     identityNumber?: string;
+    identityType?: 'id_card' | 'residence_permit';
+    identityIssuePlace?: string;
+    identityIssueDate?: string;
+    identityExpiryDate?: string;
+    identityPhotoUrl?: string;
     passportNumber?: string;
+    passportIssuePlace?: string;
+    passportIssueDate?: string;
     passportExpiryDate?: string;
+    passportPhotoUrl1?: string;
+    passportPhotoUrl2?: string;
     insuranceProvider?: string;
     insurancePolicyNumber?: string;
+    insuranceExpiryDate?: string;
+    insurancePhotoUrl?: string;
     bankName?: string;
     iban?: string;
   };
@@ -234,9 +246,80 @@ export default function ViewEmployeePage() {
                     <InfoRow label={t('employees_page.add_page.contact.street')} value={employee.street} />
                 </div>
             </TabsContent>
-            <TabsContent value="residence"><p>{t('coming_soon.title')}</p></TabsContent>
-            <TabsContent value="passport"><p>{t('coming_soon.title')}</p></TabsContent>
-            <TabsContent value="insurance"><p>{t('coming_soon.title')}</p></TabsContent>
+            <TabsContent value="residence">
+                <Card>
+                    <CardHeader><CardTitle>{t('employees_page.add_page.tabs.residence_id')}</CardTitle></CardHeader>
+                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                        <div className='space-y-4'>
+                            <InfoRow label={t('employees_page.add_page.residence.type')} value={employee.identityType ? t(`employees_page.add_page.residence.${employee.identityType}` as any) : undefined} />
+                            <InfoRow label={t('employees_page.add_page.form.identity_number')} value={employee.identityNumber} />
+                            <InfoRow label={t('employees_page.add_page.residence.issue_place')} value={employee.identityIssuePlace} />
+                            <InfoRow label={t('employees_page.add_page.residence.issue_date')} value={employee.identityIssueDate} />
+                            <InfoRow label={t('employees_page.add_page.residence.expiry_date')} value={employee.identityExpiryDate} />
+                            <InfoRow label={t('employees_page.add_page.form.nationality')} value={employee.nationality} />
+                        </div>
+                         <div>
+                            {employee.identityPhotoUrl ? (
+                                <Image src={employee.identityPhotoUrl} alt="ID Photo" width={300} height={180} className="rounded-md object-contain border" />
+                            ) : (
+                                <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
+                                    <ImageIcon className="size-16 text-muted-foreground" />
+                                </div>
+                            )}
+                        </div>
+                    </CardContent>
+                </Card>
+            </TabsContent>
+            <TabsContent value="passport">
+                 <Card>
+                    <CardHeader><CardTitle>{t('employees_page.add_page.tabs.passport')}</CardTitle></CardHeader>
+                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                        <div className='space-y-4'>
+                            <InfoRow label={t('employees_page.add_page.passport.number')} value={employee.passportNumber} />
+                            <InfoRow label={t('employees_page.add_page.passport.issue_place')} value={employee.passportIssuePlace} />
+                            <InfoRow label={t('employees_page.add_page.passport.issue_date')} value={employee.passportIssueDate} />
+                            <InfoRow label={t('employees_page.add_page.passport.expiry')} value={employee.passportExpiryDate} />
+                        </div>
+                         <div className='space-y-4'>
+                            {employee.passportPhotoUrl1 ? (
+                                <Image src={employee.passportPhotoUrl1} alt="Passport Photo 1" width={300} height={180} className="rounded-md object-contain border" />
+                            ) : (
+                                <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
+                                    <ImageIcon className="size-16 text-muted-foreground" />
+                                </div>
+                            )}
+                            {employee.passportPhotoUrl2 ? (
+                                <Image src={employee.passportPhotoUrl2} alt="Passport Photo 2" width={300} height={180} className="rounded-md object-contain border" />
+                            ) : (
+                                <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
+                                    <ImageIcon className="size-16 text-muted-foreground" />
+                                </div>
+                            )}
+                        </div>
+                    </CardContent>
+                </Card>
+            </TabsContent>
+            <TabsContent value="insurance">
+                <Card>
+                    <CardHeader><CardTitle>{t('employees_page.view_page.tabs.insurance_data')}</CardTitle></CardHeader>
+                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                        <div className='space-y-4'>
+                            <InfoRow label={t('employees_page.add_page.insurance.provider')} value={employee.insuranceProvider} />
+                            <InfoRow label={t('employees_page.add_page.insurance.policy_number')} value={employee.insurancePolicyNumber} />
+                            <InfoRow label={t('employees_page.add_page.insurance.expiry_date')} value={employee.insuranceExpiryDate} />
+                        </div>
+                        <div>
+                            {employee.insurancePhotoUrl ? (
+                                <Image src={employee.insurancePhotoUrl} alt="Insurance Card" width={300} height={180} className="rounded-md object-contain border" />
+                            ) : (
+                                <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
+                                    <ImageIcon className="size-16 text-muted-foreground" />
+                                </div>
+                            )}
+                        </div>
+                    </CardContent>
+                </Card>
+            </TabsContent>
             <TabsContent value="security_card"><p>{t('coming_soon.title')}</p></TabsContent>
             <TabsContent value="license"><p>{t('coming_soon.title')}</p></TabsContent>
             <TabsContent value="personal_info"><p>{t('coming_soon.title')}</p></TabsContent>
@@ -251,4 +334,5 @@ export default function ViewEmployeePage() {
     </div>
   );
 }
+
 

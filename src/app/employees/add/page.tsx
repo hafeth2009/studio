@@ -56,6 +56,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
+import { Textarea } from '@/components/ui/textarea';
 
 const employeeFormSchema = z.object({
   nameAr: z.string().min(1, { message: 'الاسم بالعربي مطلوب' }),
@@ -75,12 +76,19 @@ const employeeFormSchema = z.object({
   // Residence/ID Tab
   identityNumber: z.string().min(1, { message: 'Identity number is required'}),
   nationality: z.string().min(1, { message: 'Nationality is required'}),
+  identityType: z.enum(['id_card', 'residence_permit']).optional(),
+  identityIssuePlace: z.string().optional(),
+  identityIssueDate: z.string().optional(),
+  identityExpiryDate: z.string().optional(),
   // Passport Tab
   passportNumber: z.string().optional(),
+  passportIssuePlace: z.string().optional(),
+  passportIssueDate: z.string().optional(),
   passportExpiryDate: z.string().optional(),
   // Insurance Tab
   insuranceProvider: z.string().optional(),
   insurancePolicyNumber: z.string().optional(),
+  insuranceExpiryDate: z.string().optional(),
   // Financial Tab
   bankName: z.string().optional(),
   iban: z.string().optional(),
@@ -94,6 +102,10 @@ export default function AddEmployeePage() {
   const router = useRouter();
   const { toast } = useToast();
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const [idPhotoUrl, setIdPhotoUrl] = useState<string | null>(null);
+  const [passportPhotoUrl1, setPassportPhotoUrl1] = useState<string | null>(null);
+  const [passportPhotoUrl2, setPassportPhotoUrl2] = useState<string | null>(null);
+  const [insurancePhotoUrl, setInsurancePhotoUrl] = useState<string | null>(null);
 
   const form = useForm<EmployeeFormData>({
     resolver: zodResolver(employeeFormSchema),
@@ -113,36 +125,48 @@ export default function AddEmployeePage() {
       address: '',
       identityNumber: '',
       nationality: 'سعودي',
+      identityType: 'id_card',
+      identityIssuePlace: '',
+      identityIssueDate: '',
+      identityExpiryDate: '',
       passportNumber: '',
+      passportIssuePlace: '',
+      passportIssueDate: '',
       passportExpiryDate: '',
       insuranceProvider: '',
       insurancePolicyNumber: '',
+      insuranceExpiryDate: '',
       bankName: '',
       iban: '',
     },
   });
-
-  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  
+  const handleFileChange = (setter: React.Dispatch<React.SetStateAction<string | null>>) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       const reader = new FileReader();
       reader.onload = (event) => {
-        setPhotoUrl(event.target?.result as string);
+        setter(event.target?.result as string);
       };
       reader.readAsDataURL(file);
     }
   };
 
+
   const onSubmit = async (values: EmployeeFormData) => {
     if (!firestore) return;
     const employeesCollection = collection(firestore, 'employees');
     try {
-      // Sanitize data for Firestore
       const dataToSave: { [key: string]: any } = {
         ...values,
-        status: 'Active', // Default status
-        photoUrl: photoUrl,
+        status: 'Active',
+        photoUrl,
+        idPhotoUrl,
+        passportPhotoUrl1,
+        passportPhotoUrl2,
+        insurancePhotoUrl,
       };
+
       Object.keys(dataToSave).forEach(key => {
         if (dataToSave[key] === undefined) {
           dataToSave[key] = null;
@@ -159,7 +183,7 @@ export default function AddEmployeePage() {
       console.error('Error adding employee:', error);
       toast({
         variant: 'destructive',
-        title: 'Error',
+        title: t('employees_page.edit_page.toast.error_title'),
         description: (error as Error).message || 'Failed to add employee. Please try again.',
       });
     }
@@ -199,9 +223,8 @@ export default function AddEmployeePage() {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <Card>
-            <CardContent className="p-6">
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-                <div className="order-last flex flex-col items-center gap-4 md:order-first">
+            <CardContent className="p-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+              <div className="md:col-span-1 flex flex-col items-center justify-start gap-4">
                   <div className="relative size-48 rounded-md border bg-muted/50">
                     {photoUrl ? (
                       <Image
@@ -230,12 +253,11 @@ export default function AddEmployeePage() {
                     id="picture"
                     type="file"
                     accept="image/*"
-                    onChange={handlePhotoChange}
+                    onChange={handleFileChange(setPhotoUrl)}
                     className="sr-only"
                   />
-                </div>
-                <div className="grid grid-cols-1 gap-6 md:col-span-2">
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              </div>
+              <div className="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <FormField
                       control={form.control}
                       name="nameAr"
@@ -352,8 +374,6 @@ export default function AddEmployeePage() {
                       )}
                     />
                   </div>
-                </div>
-              </div>
             </CardContent>
           </Card>
 
@@ -400,214 +420,91 @@ export default function AddEmployeePage() {
               <Card>
                 <CardContent className="p-6">
                   <div className="grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2">
-                    <div className="space-y-6">
-                      <FormField
-                        control={form.control}
-                        name="mobile"
-                        render={({ field }) => (
-                          <FormItem className="grid grid-cols-3 items-center">
-                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.mobile')}</FormLabel>
-                            <FormControl className="col-span-2">
-                              <Input {...field} />
-                            </FormControl>
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                          <FormItem className="grid grid-cols-3 items-center">
-                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.email')}</FormLabel>
-                            <FormControl className="col-span-2">
-                              <Input type="email" {...field} />
-                            </FormControl>
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="street"
-                        render={({ field }) => (
-                          <FormItem className="grid grid-cols-3 items-center">
-                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.street')}</FormLabel>
-                            <FormControl className="col-span-2">
-                              <Input {...field} />
-                            </FormControl>
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="address"
-                        render={({ field }) => (
-                          <FormItem className="grid grid-cols-3 items-center">
-                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.address')}</FormLabel>
-                            <FormControl className="col-span-2">
-                              <Input {...field} />
-                            </FormControl>
-                          </FormItem>
-                        )}
-                      />
-                    </div>
-                    <div className="space-y-6">
-                      <FormField
-                        control={form.control}
-                        name="phone"
-                        render={({ field }) => (
-                          <FormItem className="grid grid-cols-3 items-center">
-                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.phone')}</FormLabel>
-                            <FormControl className="col-span-2">
-                              <Input {...field} />
-                            </FormControl>
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="city"
-                        render={({ field }) => (
-                          <FormItem className="grid grid-cols-3 items-center">
-                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.city')}</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value} dir={dir}>
-                                <FormControl className="col-span-2">
-                                <SelectTrigger>
-                                    <SelectValue placeholder={t('employees_page.add_page.contact.city_placeholder')} />
-                                </SelectTrigger>
-                                </FormControl>
-                                <SelectContent>
-                                <SelectItem value="arar">الارطاويه</SelectItem>
-                                <SelectItem value="riyadh">Riyadh</SelectItem>
-                                <SelectItem value="jeddah">Jeddah</SelectItem>
-                                </SelectContent>
-                            </Select>
-                          </FormItem>
-                        )}
-                        />
-                        <FormField
-                        control={form.control}
-                        name="neighborhood"
-                        render={({ field }) => (
-                          <FormItem className="grid grid-cols-3 items-center">
-                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.neighborhood')}</FormLabel>
-                            <FormControl className="col-span-2">
-                              <Input {...field} />
-                            </FormControl>
-                          </FormItem>
-                        )}
-                      />
-                    </div>
+                    <FormField control={form.control} name="mobile" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.mobile')}</FormLabel><FormControl className="col-span-2"><Input {...field} /></FormControl></FormItem>)} />
+                    <FormField control={form.control} name="phone" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.phone')}</FormLabel><FormControl className="col-span-2"><Input {...field} /></FormControl></FormItem>)} />
+                    <FormField control={form.control} name="email" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.email')}</FormLabel><FormControl className="col-span-2"><Input type="email" {...field} /></FormControl></FormItem>)} />
+                    <FormField control={form.control} name="city" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.city')}</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value} dir={dir}><FormControl className="col-span-2"><SelectTrigger><SelectValue placeholder={t('employees_page.add_page.contact.city_placeholder')} /></SelectTrigger></FormControl><SelectContent><SelectItem value="arar">الارطاويه</SelectItem><SelectItem value="riyadh">Riyadh</SelectItem><SelectItem value="jeddah">Jeddah</SelectItem></SelectContent></Select></FormItem>)} />
+                    <FormField control={form.control} name="neighborhood" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.neighborhood')}</FormLabel><FormControl className="col-span-2"><Input {...field} /></FormControl></FormItem>)} />
+                    <FormField control={form.control} name="street" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.street')}</FormLabel><FormControl className="col-span-2"><Input {...field} /></FormControl></FormItem>)} />
+                    <FormField control={form.control} name="address" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.address')}</FormLabel><FormControl className="col-span-2"><Input {...field} /></FormControl></FormItem>)} />
                   </div>
                 </CardContent>
               </Card>
             </TabsContent>
-            <TabsContent value="residence">
+             <TabsContent value="residence">
               <Card>
+                <CardHeader><CardTitle>{t('employees_page.add_page.tabs.residence_id')}</CardTitle></CardHeader>
                 <CardContent className="p-6">
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
-                  <FormField
-                      control={form.control}
-                      name="identityNumber"
-                      render={({ field }) => (
-                          <FormItem>
-                          <FormLabel>{t('employees_page.add_page.form.identity_number')}</FormLabel>
-                          <FormControl>
-                              <Input placeholder={t('employees_page.add_page.form.identity_number_placeholder')} {...field} />
-                          </FormControl>
-                          <FormMessage />
-                          </FormItem>
-                      )}
-                      />
-                  <FormField
-                      control={form.control}
-                      name="nationality"
-                      render={({ field }) => (
-                          <FormItem>
-                          <FormLabel>{t('employees_page.add_page.form.nationality')}</FormLabel>
-                          <FormControl>
-                              <Input placeholder={t('employees_page.add_page.form.nationality_placeholder')} {...field} />
-                          </FormControl>
-                          <FormMessage />
-                          </FormItem>
-                      )}
-                      />
+                  <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                    <div className="space-y-6">
+                      <FormField control={form.control} name="identityType" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.add_page.residence.type')}</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value} dir={dir}><FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl><SelectContent><SelectItem value="id_card">{t('employees_page.add_page.residence.id_card')}</SelectItem><SelectItem value="residence_permit">{t('employees_page.add_page.residence.residence_permit')}</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
+                      <FormField control={form.control} name="identityNumber" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.add_page.form.identity_number')}</FormLabel><FormControl><Input placeholder={t('employees_page.add_page.form.identity_number_placeholder')} {...field} /></FormControl><FormMessage /></FormItem>)} />
+                      <FormField control={form.control} name="identityIssuePlace" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.add_page.residence.issue_place')}</FormLabel><FormControl><Input placeholder={t('employees_page.add_page.residence.issue_place_placeholder')} {...field} /></FormControl><FormMessage /></FormItem>)} />
+                      <FormField control={form.control} name="identityIssueDate" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.add_page.residence.issue_date')}</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                      <FormField control={form.control} name="identityExpiryDate" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.add_page.residence.expiry_date')}</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                       <FormField control={form.control} name="nationality" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.add_page.form.nationality')}</FormLabel><FormControl><Input placeholder={t('employees_page.add_page.form.nationality_placeholder')} {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    </div>
+                    <div className="flex flex-col items-center justify-center gap-4">
+                        <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
+                          {idPhotoUrl ? ( <Image src={idPhotoUrl} alt="ID Photo" width={300} height={150} className="object-contain rounded-md"/> ) : ( <ImageIcon className="size-16 text-muted-foreground" /> )}
+                        </div>
+                        <Label htmlFor="id-photo-upload" className={cn(buttonVariants({ variant: 'outline' }), 'cursor-pointer')}><FilePen className="me-2" />{t('employees_page.add_page.residence.choose_photo')}</Label>
+                        <Input id="id-photo-upload" type="file" accept="image/*" onChange={handleFileChange(setIdPhotoUrl)} className="sr-only" />
+                    </div>
                   </div>
                 </CardContent>
               </Card>
             </TabsContent>
              <TabsContent value="passport">
-              <Card>
-                <CardHeader>
-                  <CardTitle>{t('employees_page.add_page.tabs.passport')}</CardTitle>
-                </CardHeader>
+               <Card>
+                <CardHeader><CardTitle>{t('employees_page.add_page.tabs.passport')}</CardTitle></CardHeader>
                 <CardContent className="p-6">
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <FormField
-                      control={form.control}
-                      name="passportNumber"
-                      render={({ field }) => (
-                          <FormItem>
-                          <FormLabel>{t('employees_page.add_page.passport.number')}</FormLabel>
-                          <FormControl>
-                              <Input placeholder={t('employees_page.add_page.passport.number_placeholder')} {...field} />
-                          </FormControl>
-                          <FormMessage />
-                          </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="passportExpiryDate"
-                      render={({ field }) => (
-                          <FormItem>
-                          <FormLabel>{t('employees_page.add_page.passport.expiry')}</FormLabel>
-                          <FormControl>
-                              <Input type="date" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                          </FormItem>
-                      )}
-                    />
+                  <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                    <div className="space-y-6">
+                        <FormField control={form.control} name="passportNumber" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.add_page.passport.number')}</FormLabel><FormControl><Input placeholder={t('employees_page.add_page.passport.number_placeholder')} {...field} /></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="passportIssuePlace" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.add_page.passport.issue_place')}</FormLabel><FormControl><Input placeholder={t('employees_page.add_page.passport.issue_place_placeholder')} {...field} /></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="passportIssueDate" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.add_page.passport.issue_date')}</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="passportExpiryDate" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.add_page.passport.expiry')}</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    </div>
+                    <div className="flex flex-col items-center justify-start gap-6">
+                        <div className="flex h-32 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
+                          {passportPhotoUrl1 ? ( <Image src={passportPhotoUrl1} alt="Passport Photo 1" width={200} height={100} className="object-contain rounded-md"/> ) : ( <ImageIcon className="size-16 text-muted-foreground" /> )}
+                        </div>
+                        <Label htmlFor="passport-photo1-upload" className={cn(buttonVariants({ variant: 'outline' }), 'cursor-pointer')}><FilePen className="me-2" />{t('employees_page.add_page.passport.choose_photo')} 1</Label>
+                        <Input id="passport-photo1-upload" type="file" accept="image/*" onChange={handleFileChange(setPassportPhotoUrl1)} className="sr-only" />
+                        
+                        <div className="flex h-32 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
+                          {passportPhotoUrl2 ? ( <Image src={passportPhotoUrl2} alt="Passport Photo 2" width={200} height={100} className="object-contain rounded-md"/> ) : ( <ImageIcon className="size-16 text-muted-foreground" /> )}
+                        </div>
+                        <Label htmlFor="passport-photo2-upload" className={cn(buttonVariants({ variant: 'outline' }), 'cursor-pointer')}><FilePen className="me-2" />{t('employees_page.add_page.passport.choose_photo')} 2</Label>
+                        <Input id="passport-photo2-upload" type="file" accept="image/*" onChange={handleFileChange(setPassportPhotoUrl2)} className="sr-only" />
+                    </div>
                   </div>
                 </CardContent>
               </Card>
             </TabsContent>
             <TabsContent value="insurance">
-              <Card>
+                <Card>
                 <CardHeader>
-                  <CardTitle>{t('employees_page.add_page.tabs.insurance')}</CardTitle>
+                    <CardTitle>{t('employees_page.add_page.tabs.insurance')}</CardTitle>
                 </CardHeader>
                 <CardContent className="p-6">
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <FormField
-                      control={form.control}
-                      name="insuranceProvider"
-                      render={({ field }) => (
-                          <FormItem>
-                          <FormLabel>{t('employees_page.add_page.insurance.provider')}</FormLabel>
-                          <FormControl>
-                              <Input placeholder={t('employees_page.add_page.insurance.provider_placeholder')} {...field} />
-                          </FormControl>
-                          <FormMessage />
-                          </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="insurancePolicyNumber"
-                      render={({ field }) => (
-                          <FormItem>
-                          <FormLabel>{t('employees_page.add_page.insurance.policy_number')}</FormLabel>
-                          <FormControl>
-                              <Input placeholder={t('employees_page.add_page.insurance.policy_number_placeholder')} {...field} />
-                          </FormControl>
-                          <FormMessage />
-                          </FormItem>
-                      )}
-                    />
-                  </div>
+                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                        <div className="space-y-6">
+                            <FormField control={form.control} name="insuranceProvider" render={({ field }) => ( <FormItem> <FormLabel>{t('employees_page.add_page.insurance.provider')}</FormLabel> <FormControl> <Input placeholder={t('employees_page.add_page.insurance.provider_placeholder')} {...field} /> </FormControl> <FormMessage /> </FormItem> )}/>
+                            <FormField control={form.control} name="insurancePolicyNumber" render={({ field }) => ( <FormItem> <FormLabel>{t('employees_page.add_page.insurance.policy_number')}</FormLabel> <FormControl> <Input placeholder={t('employees_page.add_page.insurance.policy_number_placeholder')} {...field} /> </FormControl> <FormMessage /> </FormItem> )}/>
+                            <FormField control={form.control} name="insuranceExpiryDate" render={({ field }) => ( <FormItem> <FormLabel>{t('employees_page.add_page.insurance.expiry_date')}</FormLabel> <FormControl> <Input type="date" {...field} /> </FormControl> <FormMessage /> </FormItem> )}/>
+                        </div>
+                         <div className="flex flex-col items-center justify-center gap-4">
+                            <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
+                            {insurancePhotoUrl ? ( <Image src={insurancePhotoUrl} alt="Insurance Card" fill className="object-contain rounded-md" /> ) : ( <ImageIcon className="size-16 text-muted-foreground" /> )}
+                            </div>
+                            <Label htmlFor="insurance-photo-upload" className={cn(buttonVariants({ variant: 'outline' }), 'cursor-pointer')}><FilePen className="me-2" />{t('employees_page.add_page.insurance.choose_photo')}</Label>
+                            <Input id="insurance-photo-upload" type="file" accept="image/*" onChange={handleFileChange(setInsurancePhotoUrl)} className="sr-only" />
+                        </div>
+                    </div>
                 </CardContent>
-              </Card>
+                </Card>
             </TabsContent>
             <TabsContent value="financial">
                 <Card>

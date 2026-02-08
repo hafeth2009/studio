@@ -314,7 +314,9 @@
                 "provider": "Insurance Provider",
                 "provider_placeholder": "Enter provider name",
                 "policy_number": "Policy Number",
-                "policy_number_placeholder": "Enter policy number"
+                "policy_number_placeholder": "Enter policy number",
+                "expiry_date": "Expiry Date",
+                "choose_photo": "Choose Photo"
             },
             "financial": {
                 "bank_name": "Bank Name",

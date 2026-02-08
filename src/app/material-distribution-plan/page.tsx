@@ -29,6 +29,7 @@ import {
 } from '@/components/ui/select';
 import Link from 'next/link';
 import type { Measurement } from '@/app/projects/page';
+import dayjs from 'dayjs';
 
 export default function MaterialDistributionPage() {
   const { t } = useLocale();
@@ -46,57 +47,41 @@ export default function MaterialDistributionPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-headline text-2xl font-semibold text-primary">
-        {t('material_distribution_plan_page.title')}
-      </h1>
+       <header className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="font-headline text-2xl font-semibold text-primary">
+          {t('material_distribution_plan_page.title')}
+        </h1>
+        <div className="flex items-center gap-2">
+            <Button variant="outline" size="icon">
+                <Search className="size-4" />
+            </Button>
+            <Select defaultValue="not_distributed">
+                <SelectTrigger className="w-[180px]">
+                    <SelectValue placeholder={t('material_distribution_plan_page.filters.status')} />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="not_distributed">{t('material_distribution_plan_page.filters.not_distributed')}</SelectItem>
+                    <SelectItem value="distributed">{t('material_distribution_plan_page.filters.distributed')}</SelectItem>
+                </SelectContent>
+            </Select>
+            <Button variant="outline">
+                {t('material_distribution_plan_page.filters.sort_by_date')}
+                <ArrowDownUp className="ms-2 size-4" />
+            </Button>
+        </div>
+      </header>
 
-      <Card>
-        <CardContent className="p-4">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-                <Button variant="outline" size="icon">
-                    <Search className="size-4" />
-                </Button>
-                 <Select>
-                    <SelectTrigger className="w-[180px]">
-                        <SelectValue placeholder={t('material_distribution_plan_page.filters.placeholder1')} />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="all">{t('material_distribution_plan_page.filters.all')}</SelectItem>
-                    </SelectContent>
-                </Select>
-                 <Select defaultValue="not_distributed">
-                    <SelectTrigger className="w-[180px]">
-                        <SelectValue placeholder={t('material_distribution_plan_page.filters.status')} />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="not_distributed">{t('material_distribution_plan_page.filters.not_distributed')}</SelectItem>
-                        <SelectItem value="distributed">{t('material_distribution_plan_page.filters.distributed')}</SelectItem>
-                    </SelectContent>
-                </Select>
-            </div>
-            <div className="flex items-center gap-2">
-                <Input type="date" className="w-fit" />
-                 <Button variant="outline">
-                    {t('material_distribution_plan_page.filters.sort_by_date')}
-                    <ArrowDownUp className="ms-2 size-4" />
-                </Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-      
       <Card>
         <CardContent className="p-0">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>{t('material_distribution_plan_page.table.measurement_number')}</TableHead>
-                <TableHead>{t('material_distribution_plan_page.table.name')}</TableHead>
-                <TableHead>{t('material_distribution_plan_page.table.receipt_date')}</TableHead>
-                <TableHead>{t('material_distribution_plan_page.table.duration')}</TableHead>
+                <TableHead className="w-16 text-center">{t('material_distribution_plan_page.table.actions')}</TableHead>
                 <TableHead>{t('material_distribution_plan_page.table.status')}</TableHead>
-                <TableHead className="text-center">{t('material_distribution_plan_page.table.actions')}</TableHead>
+                <TableHead>{t('material_distribution_plan_page.table.duration')}</TableHead>
+                <TableHead>{t('material_distribution_plan_page.table.receipt_date')}</TableHead>
+                <TableHead>{t('material_distribution_plan_page.table.name')}</TableHead>
+                <TableHead>{t('material_distribution_plan_page.table.measurement_number')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -113,24 +98,26 @@ export default function MaterialDistributionPage() {
                   </TableCell>
                 </TableRow>
               ) : projects && projects.length > 0 ? (
-                projects.map((project: WithId<Measurement>) => (
+                projects.map((project: WithId<Measurement>) => {
+                  const endDate = dayjs(project.receiptDate).add(project.duration, 'day').format('DD-MM-YYYY');
+                  return (
                   <TableRow key={project.id}>
-                    <TableCell>
-                       <Link href="#" className="font-medium text-primary hover:underline">
-                        {project.measurementNumber}
-                      </Link>
-                    </TableCell>
-                    <TableCell>{project.name}</TableCell>
-                    <TableCell>{project.receiptDate}</TableCell>
-                    <TableCell>{t('material_distribution_plan_page.table.days', { count: project.duration })}</TableCell>
-                    <TableCell>{project.status}</TableCell>
-                    <TableCell className="text-center">
+                     <TableCell className="text-center">
                       <Button variant="ghost" size="icon">
                         <Eye className="size-5" />
                       </Button>
                     </TableCell>
+                    <TableCell>{project.itemsCount}</TableCell>
+                    <TableCell>{`${project.duration} ${t('projects_page.view_page.days')} - [${endDate}]`}</TableCell>
+                    <TableCell>{project.receiptDate}</TableCell>
+                    <TableCell>{project.name}</TableCell>
+                    <TableCell>
+                       <Link href={`/projects/view/${project.id}`} className="font-medium text-primary hover:underline">
+                        {project.measurementNumber}
+                      </Link>
+                    </TableCell>
                   </TableRow>
-                ))
+                )})
               ) : (
                 <TableRow>
                   <TableCell

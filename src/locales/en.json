@@ -64,7 +64,8 @@
         "daily_program_setup": "Setup Daily Program",
         "daily_program_reports": "Separation Reports",
         "extracts_list": "Extracts List",
-        "extracts_add": "Add Extract"
+        "extracts_add": "Add Extract",
+        "extracts_under_procedure": "Under Procedure"
     },
     "header": {
         "search_placeholder": "Search...",
@@ -693,6 +694,27 @@
             "status": {
                 "open": "Open",
                 "closed": "Closed"
+            }
+        },
+        "ncr_add_page": {
+            "title": "Add Non-Conformance Report",
+            "breadcrumb": "Add NCR",
+            "form": {
+                "ncr_number": "NCR Number",
+                "ncr_number_placeholder": "Enter NCR number",
+                "date": "Date Raised",
+                "project": "Project",
+                "project_placeholder": "Select a project",
+                "responsible_person": "Responsible Person",
+                "responsible_person_placeholder": "Select an employee",
+                "description": "Description",
+                "description_placeholder": "Describe the non-conformance",
+                "save_button": "Save NCR",
+                "cancel_button": "Cancel"
+            },
+            "toast": {
+                "success_title": "NCR Added",
+                "success_description": "The new Non-Conformance Report has been added."
             }
         },
         "team": {

@@ -4,8 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import Link from 'next/link';
-import { useAuth } from '@/firebase';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { useAuth, initiateEmailSignIn } from '@/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { useLocale } from '@/hooks/use-locale';
 import {
@@ -28,6 +27,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -59,7 +59,7 @@ export default function LoginPage() {
       <div className="mb-8 flex flex-col items-center text-center">
         <div className="flex items-center gap-3 text-4xl font-bold md:text-5xl">
           <Leaf className="h-10 w-10 text-green-400 md:h-12 md:w-12" />
-          <h1>ERP Application</h1>
+          <h1>ERP</h1>
         </div>
         <p className="mt-2 text-xl text-blue-400">ERP</p>
       </div>

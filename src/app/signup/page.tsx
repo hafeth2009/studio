@@ -114,9 +114,9 @@ export default function SignupPage() {
       <div className="mb-8 flex flex-col items-center text-center">
         <div className="flex items-center gap-3 text-4xl font-bold md:text-5xl">
           <Leaf className="h-10 w-10 text-green-400 md:h-12 md:w-12" />
-          <h1>ERP Application</h1>
+          <h1>ERP</h1>
         </div>
-        <p className="mt-2 text-xl text-blue-400">Alinjaz ERP</p>
+        <p className="mt-2 text-xl text-blue-400">ERP</p>
       </div>
 
       <Card className="w-full max-w-lg border-slate-700 bg-slate-100 text-slate-900 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-50">
@@ -141,6 +141,7 @@ export default function SignupPage() {
                       <FormLabel>{t('auth.name_ar_label')}</FormLabel>
                       <FormControl>
                         <Input
+                          placeholder=""
                           className="border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
                           {...field}
                         />
@@ -157,6 +158,7 @@ export default function SignupPage() {
                       <FormLabel>{t('auth.name_en_label')}</FormLabel>
                       <FormControl>
                         <Input
+                          placeholder=""
                           className="border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
                           {...field}
                         />
@@ -175,6 +177,7 @@ export default function SignupPage() {
                       <FormLabel>{t('auth.employee_number_label')}</FormLabel>
                       <FormControl>
                         <Input
+                          placeholder=""
                           className="border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
                           {...field}
                         />
@@ -210,6 +213,7 @@ export default function SignupPage() {
                     <FormControl>
                       <Input
                         type="email"
+                        placeholder=""
                         className="border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
                         {...field}
                       />
@@ -227,6 +231,7 @@ export default function SignupPage() {
                     <FormControl>
                       <Input
                         type="password"
+                        placeholder=""
                         className="border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
                         {...field}
                       />
@@ -244,6 +249,7 @@ export default function SignupPage() {
                     <FormControl>
                       <Input
                         type="password"
+                        placeholder=""
                         className="border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white"
                         {...field}
                       />

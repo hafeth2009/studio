@@ -70,7 +70,15 @@ const navItems = [
       { href: '/unified-contract', labelKey: 'unified_contract' },
     ],
   },
-  { href: '/extracts', labelKey: 'extracts', icon: Lightbulb },
+  {
+    labelKey: 'extracts',
+    icon: Lightbulb,
+    subItems: [
+        { href: '/extracts', labelKey: 'extracts_list' },
+        { href: '/extracts/add', labelKey: 'extracts_add' },
+        { href: '/extracts/under-procedure', labelKey: 'extracts_under_procedure'},
+    ]
+  },
   {
     labelKey: 'emergency_failures',
     icon: Zap,
@@ -106,6 +114,8 @@ const navItems = [
         { href: '/daily-program/reports', labelKey: 'daily_program_reports'},
     ]
   },
+  { href: '/hse', labelKey: 'hse', icon: Shield },
+  { href: '/quality', labelKey: 'quality', icon: Award },
   { href: '/alerts', labelKey: 'alerts_news', icon: Bell },
   { href: '/clients', labelKey: 'clients', icon: BookUser },
   { href: '/agenda', labelKey: 'agenda', icon: Calendar },

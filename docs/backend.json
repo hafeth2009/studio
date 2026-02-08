@@ -1056,6 +1056,20 @@
         "city"
       ]
     },
+    "City": {
+      "title": "City",
+      "type": "object",
+      "description": "Represents a city.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the city."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
     "Vehicle": {
       "title": "Vehicle",
       "type": "object",
@@ -1894,6 +1908,16 @@
             "$ref": "#/backend/entities/Branch"
           },
           "description": "Stores company branch information."
+        }
+      },
+      {
+        "path": "/cities/{cityId}",
+        "definition": {
+          "entityName": "City",
+          "schema": {
+            "$ref": "#/backend/entities/City"
+          },
+          "description": "Stores city data."
         }
       },
       {

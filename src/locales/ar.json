@@ -1717,5 +1717,42 @@
                 "success_description": "تم تحديث بيانات العقد بنجاح."
             }
         }
+    },
+    "cities_page": {
+        "title": "المدن",
+        "add_button": "إضافة مدينة",
+        "table": {
+            "name": "اسم المدينة",
+            "actions": "الإجراءات"
+        },
+        "no_data": "لا توجد مدن.",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذه المدينة؟",
+        "delete_toast": {
+            "success_title": "تم حذف المدينة",
+            "success_description": "تم حذف المدينة بنجاح."
+        },
+        "add_page": {
+            "title": "إضافة مدينة جديدة",
+            "breadcrumb": "إضافة مدينة",
+            "form": {
+                "name": "اسم المدينة",
+                "name_placeholder": "أدخل اسم المدينة",
+                "save_button": "حفظ",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة المدينة",
+                "success_description": "تمت إضافة المدينة الجديدة بنجاح."
+            }
+        },
+        "edit_page": {
+            "title": "تعديل المدينة",
+            "breadcrumb": "تعديل",
+            "loading": "جاري تحميل بيانات المدينة...",
+            "toast": {
+                "success_title": "تم تحديث المدينة",
+                "success_description": "تم تحديث بيانات المدينة بنجاح."
+            }
+        }
     }
 }

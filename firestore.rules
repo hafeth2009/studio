@@ -434,6 +434,15 @@ service cloud.firestore {
     }
 
     /**
+     * @description Stores city data.
+     * @path /cities/{cityId}
+     * @allow (read, write) Any authenticated user can manage cities.
+     */
+    match /cities/{cityId} {
+      allow read, write: if isSignedIn() || isAdmin();
+    }
+
+    /**
      * @description Stores company vehicle data.
      * @path /vehicles/{vehicleId}
      * @allow (get, list) Any user can read vehicle data.

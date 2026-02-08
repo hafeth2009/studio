@@ -463,6 +463,28 @@ service cloud.firestore {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn() || isAdmin();
     }
+    
+    /**
+     * @description Stores financial extract data.
+     * @path /extracts/{extractId}
+     * @allow (get, list) Any user can read extract information.
+     * @allow (create, update, delete) Any authenticated user can manage extracts. Admins also have full access.
+     */
+    match /extracts/{extractId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() || isAdmin();
+      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+    
+      /**
+       * @description Stores individual items for a specific extract.
+       * @path /extracts/{extractId}/items/{itemId}
+       * @allow (read, write) Any signed-in user can manage extract items.
+       */
+      match /items/{itemId} {
+        allow read, write: if isSignedIn() || isAdmin();
+      }
+    }
+
 
     // -------------------------------------------------------------------------
     // User-Specific and Admin Collections
@@ -502,3 +524,5 @@ service cloud.firestore {
     }
   }
 }
+
+    

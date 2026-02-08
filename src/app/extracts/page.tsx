@@ -27,11 +27,65 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useLocale } from '@/hooks/use-locale';
-import { File, FilePlus, Home, List } from 'lucide-react';
+import { File, FilePlus, Home, List, LoaderCircle } from 'lucide-react';
 import Link from 'next/link';
+import {
+  useFirestore,
+  useCollection,
+  WithId,
+  useMemoFirebase,
+} from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
+import dayjs from 'dayjs';
+import React from 'react';
+
+export type Extract = {
+  extractNumber: string;
+  extractDate: any; // Can be Firestore Timestamp
+  measurementsCount: number;
+  totalAmount: number;
+  status: 'riyadh_electric_admin' | 'financial_accounts' | 'paid';
+  statusDate1: any;
+  statusDate2: any;
+  payDate: any;
+};
+
 
 export default function ExtractsPage() {
   const { t } = useLocale();
+  const firestore = useFirestore();
+
+  const extractsQuery = useMemoFirebase(() => (
+    firestore ? query(collection(firestore, 'extracts'), orderBy('extractDate', 'desc')) : null
+  ), [firestore]);
+
+  const { data: extracts, isLoading } = useCollection<Extract>(extractsQuery);
+
+  const formatDate = (date: any) => {
+    if (!date) return '---';
+    const d = date.seconds ? dayjs.unix(date.seconds) : dayjs(date);
+    return d.format('YYYY-MM-DD');
+  }
+
+  const getStatusDuration = (extract: WithId<Extract>): string => {
+    if (!extract.statusDate1) return '---';
+    const startDate = dayjs(extract.statusDate1.toDate());
+    const endDate = extract.payDate ? dayjs(extract.payDate.toDate()) : dayjs();
+    const diff = endDate.diff(startDate, 'day');
+    return `${diff} ${t('projects_page.view_page.days')}`;
+  }
+  
+  const statusTranslations: Record<string, string> = {
+    riyadh_electric_admin: t('extracts_page.add.form.riyadh_admin'),
+    financial_accounts: t('extracts_page.add.form.financial_accounts'),
+    paid: t('extracts_page.add.form.paid'),
+  };
+
+  const totalAmountSum = React.useMemo(() => {
+    if (!extracts) return '0.00';
+    return extracts.reduce((sum, e) => sum + (e.totalAmount || 0), 0).toFixed(2);
+  }, [extracts]);
+
 
   return (
     <div className="flex flex-col gap-6">
@@ -58,9 +112,11 @@ export default function ExtractsPage() {
       </header>
 
       <div className="flex items-center gap-2">
-        <Button className="bg-green-600 hover:bg-green-700 text-white">
-          <FilePlus className="me-2" />
-          {t('extracts_page.add_button')}
+        <Button asChild className="bg-green-600 hover:bg-green-700 text-white">
+          <Link href="/extracts/add">
+            <FilePlus className="me-2" />
+            {t('extracts_page.add_button')}
+          </Link>
         </Button>
         <Button variant="secondary">
           <File className="me-2" />
@@ -98,7 +154,7 @@ export default function ExtractsPage() {
                 </SelectContent>
               </Select>
             </div>
-            <Input placeholder={t('extracts_page.filters.total')} readOnly />
+            <Input placeholder={`${t('extracts_page.filters.total')}: ${totalAmountSum}`} readOnly />
           </div>
         </CardContent>
       </Card>
@@ -119,11 +175,32 @@ export default function ExtractsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              <TableRow>
-                <TableCell colSpan={8} className="h-48 text-center text-muted-foreground">
-                  {t('projects_page.no_data')}
-                </TableCell>
-              </TableRow>
+              {isLoading ? (
+                <TableRow>
+                  <TableCell colSpan={8} className="h-48 text-center text-muted-foreground">
+                    <LoaderCircle className="mx-auto animate-spin" />
+                  </TableCell>
+                </TableRow>
+              ) : extracts && extracts.length > 0 ? (
+                 extracts.map(extract => (
+                  <TableRow key={extract.id}>
+                    <TableCell className="font-medium">{extract.extractNumber}</TableCell>
+                    <TableCell>{formatDate(extract.extractDate)}</TableCell>
+                    <TableCell>{extract.measurementsCount}</TableCell>
+                    <TableCell>{extract.totalAmount.toFixed(2)}</TableCell>
+                    <TableCell>{statusTranslations[extract.status] || extract.status}</TableCell>
+                    <TableCell>{getStatusDuration(extract)}</TableCell>
+                    <TableCell>{formatDate(extract.statusDate2)}</TableCell>
+                    <TableCell>{formatDate(extract.payDate)}</TableCell>
+                  </TableRow>
+                 ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={8} className="h-48 text-center text-muted-foreground">
+                    {t('projects_page.no_data')}
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
         </CardContent>
@@ -131,3 +208,5 @@ export default function ExtractsPage() {
     </div>
   );
 }
+
+    

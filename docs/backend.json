@@ -1130,6 +1130,46 @@
         "content",
         "createdAt"
       ]
+    },
+    "Extract": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Extract",
+      "description": "Represents a financial extract or invoice for a set of measurements/assays.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string", "description": "The invoice number, if any." },
+        "invoiceDate": { "type": "string", "format": "date", "description": "The date of the invoice." },
+        "extractNumber": { "type": "string", "description": "The unique number for this extract." },
+        "extractDate": { "type": "string", "format": "date", "description": "The date the extract was created." },
+        "status": {
+          "type": "string",
+          "enum": ["riyadh_electric_admin", "financial_accounts", "paid"],
+          "description": "The current status of the extract."
+        },
+        "statusDate1": { "type": "string", "format": "date", "description": "Date for the 'Riyadh Electric Admin' status." },
+        "statusDate2": { "type": "string", "format": "date", "description": "Date for the 'Financial Accounts' status." },
+        "payDate": { "type": "string", "format": "date", "description": "The date the extract was paid." },
+        "discount": { "type": "number", "description": "Total discount amount." },
+        "increase": { "type": "number", "description": "Total incentive amount." },
+        "settlement": { "type": "number", "description": "Settlement amount." },
+        "measurementsCount": { "type": "number", "description": "The number of assays in this extract." },
+        "totalAmount": { "type": "number", "description": "The total financial amount of the extract after calculations." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation." }
+      },
+      "required": ["extractNumber", "extractDate", "status", "measurementsCount", "totalAmount", "createdAt"]
+    },
+    "ExtractItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Extract Item",
+      "description": "Represents a single measurement/assay included in an extract.",
+      "type": "object",
+      "properties": {
+        "assayId": { "type": "string", "description": "The ID of the project/measurement." },
+        "incentive": { "type": "number", "description": "Incentive amount for this item." },
+        "fine": { "type": "number", "description": "Fine/penalty amount for this item." },
+        "amount": { "type": "number", "description": "The base amount of the assay." }
+      },
+      "required": ["assayId", "amount"]
     }
   },
   "auth": {
@@ -1574,6 +1614,22 @@
             "$ref": "#/backend/entities/Stocktake"
           },
           "description": "Stores stocktaking event records."
+        }
+      },
+      {
+        "path": "/extracts/{extractId}",
+        "definition": {
+          "entityName": "Extract",
+          "schema": { "$ref": "#/backend/entities/Extract" },
+          "description": "Stores financial extract documents."
+        }
+      },
+      {
+        "path": "/extracts/{extractId}/items/{itemId}",
+        "definition": {
+          "entityName": "ExtractItem",
+          "schema": { "$ref": "#/backend/entities/ExtractItem" },
+          "description": "Stores the individual assays included in an extract."
         }
       }
     ],

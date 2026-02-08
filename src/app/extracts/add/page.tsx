@@ -5,11 +5,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import {
   useFirestore,
-  addDoc,
   useCollection,
   useMemoFirebase,
-  collection,
 } from '@/firebase';
+import { collection, orderBy, query, writeBatch, doc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { useLocale } from '@/hooks/use-locale';
 import { useToast } from '@/hooks/use-toast';
@@ -139,12 +138,17 @@ export default function AddExtractPage() {
 
   const onSubmit = async (values: FormData) => {
     if (!firestore) return;
-    
-    const selectedAssays = values.assays.filter(a => a.selected);
+
+    const selectedAssays = values.assays.filter((a) => a.selected);
+    const measurementsCount = selectedAssays.length;
+    const totalAmount = selectedAssays.reduce(
+        (acc, assay) => acc + (assay.amount || 0) + (assay.incentive || 0) - (assay.fine || 0),
+        0
+    );
 
     try {
         const extractData = {
-            invoiceNumber: values.invoiceNumber,
+            invoiceNumber: values.invoiceNumber || '',
             invoiceDate: values.invoiceDate ? new Date(values.invoiceDate) : null,
             extractNumber: values.extractNumber,
             extractDate: new Date(values.extractDate),
@@ -152,23 +156,31 @@ export default function AddExtractPage() {
             statusDate1: values.statusDate1 ? new Date(values.statusDate1) : null,
             statusDate2: values.statusDate2 ? new Date(values.statusDate2) : null,
             payDate: values.payDate ? new Date(values.payDate) : null,
-            discount: values.discount,
-            increase: values.increase,
-            settlement: values.settlement,
+            discount: values.discount || 0,
+            increase: values.increase || 0,
+            settlement: values.settlement || 0,
+            measurementsCount: measurementsCount,
+            totalAmount: totalAmount,
             createdAt: new Date(),
         };
 
-      const extractDocRef = await addDoc(collection(firestore, 'extracts'), extractData);
+      const batch = writeBatch(firestore);
+      const newExtractRef = doc(collection(firestore, 'extracts'));
 
-      const itemsCollection = collection(firestore, `extracts/${extractDocRef.id}/items`);
+      batch.set(newExtractRef, extractData);
+      
+      const itemsCollectionRef = collection(newExtractRef, 'items');
       for (const assay of selectedAssays) {
-          await addDoc(itemsCollection, {
-              assayId: assay.assayId,
-              incentive: assay.incentive,
-              fine: assay.fine,
-              amount: assay.amount,
-          });
+        const newItemRef = doc(itemsCollectionRef);
+        batch.set(newItemRef, {
+          assayId: assay.assayId,
+          incentive: assay.incentive || 0,
+          fine: assay.fine || 0,
+          amount: assay.amount || 0,
+        });
       }
+
+      await batch.commit();
 
       toast({
         title: t('extracts_page.add.toast.success_title'),
@@ -180,10 +192,11 @@ export default function AddExtractPage() {
         toast({
             variant: "destructive",
             title: t('extracts_page.add.toast.error_title'),
-            description: t('extracts_page.add.toast.error_description')
+            description: (error as Error).message || t('extracts_page.add.toast.error_description')
         });
     }
   };
+
 
   return (
     <div className="flex flex-col gap-6">
@@ -416,3 +429,5 @@ export default function AddExtractPage() {
     </div>
   );
 }
+
+    

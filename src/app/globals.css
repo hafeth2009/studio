@@ -10,7 +10,7 @@
     --card-foreground: 224 71.4% 4.1%;
     --popover: 0 0% 100%;
     --popover-foreground: 224 71.4% 4.1%;
-    --primary: 173 70% 35%;
+    --primary: 173 80% 38%;
     --primary-foreground: 173 100% 96%;
     --secondary: 220 14.3% 95.9%;
     --secondary-foreground: 222.2 47.4% 11.2%;
@@ -22,7 +22,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 220 13% 88%;
     --input: 220 13% 91%;
-    --ring: 173 70% 35%;
+    --ring: 173 80% 38%;
     --chart-1: 173 70% 35%;
     --chart-2: 193 76.2% 36.3%;
     --chart-3: 220 70% 50%;
@@ -32,12 +32,12 @@
     --notifications: 270 50% 55%;
     --sidebar-background: 224 71.4% 5.1%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 173 70% 35%;
+    --sidebar-primary: 173 80% 38%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 224 71.4% 10%;
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 217.2 32.6% 17.5%;
-    --sidebar-ring: 173 70% 35%;
+    --sidebar-ring: 173 80% 38%;
     --header-background: 0 0% 98%;
     --header-foreground: 224 71.4% 4.1%;
   }
@@ -48,7 +48,7 @@
     --card-foreground: 210 40% 98%;
     --popover: 224 71.4% 4.1%;
     --popover-foreground: 210 40% 98%;
-    --primary: 173 70% 40%;
+    --primary: 173 70% 45%;
     --primary-foreground: 173 100% 96%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
@@ -60,7 +60,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 25.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 173 70% 40%;
+    --ring: 173 70% 45%;
     --chart-1: 173 70% 40%;
     --chart-2: 193 70.6% 45.3%;
     --chart-3: 220 70% 50%;
@@ -70,12 +70,12 @@
     --notifications: 270 50% 60%;
     --sidebar-background: 224 71.4% 4.1%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 173 70% 40%;
+    --sidebar-primary: 173 70% 45%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 224 71.4% 10%;
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 217.2 32.6% 25.5%;
-    --sidebar-ring: 173 70% 40%;
+    --sidebar-ring: 173 70% 45%;
     --header-background: 224 71.4% 6.1%;
     --header-foreground: 210 40% 98%;
   }

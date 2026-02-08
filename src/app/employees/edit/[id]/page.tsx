@@ -249,12 +249,15 @@ export default function EditEmployeePage() {
     try {
       const dataToSave: { [key: string]: any } = { 
         ...values, 
-        photoUrl,
-        identityPhotoUrl: idPhotoUrl,
-        passportPhotoUrl1,
-        passportPhotoUrl2,
-        insurancePhotoUrl,
       };
+
+      // Only persist photo URLs if they are not large data URIs.
+      // This prevents document size limit errors.
+      dataToSave.photoUrl = (photoUrl && !photoUrl.startsWith('data:')) ? photoUrl : null;
+      dataToSave.identityPhotoUrl = (idPhotoUrl && !idPhotoUrl.startsWith('data:')) ? idPhotoUrl : null;
+      dataToSave.passportPhotoUrl1 = (passportPhotoUrl1 && !passportPhotoUrl1.startsWith('data:')) ? passportPhotoUrl1 : null;
+      dataToSave.passportPhotoUrl2 = (passportPhotoUrl2 && !passportPhotoUrl2.startsWith('data:')) ? passportPhotoUrl2 : null;
+      dataToSave.insurancePhotoUrl = (insurancePhotoUrl && !insurancePhotoUrl.startsWith('data:')) ? insurancePhotoUrl : null;
 
       Object.keys(dataToSave).forEach(key => {
         if (dataToSave[key] === undefined) {

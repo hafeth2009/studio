@@ -430,7 +430,8 @@
                 "issuer": "Issuing Body",
                 "start_date": "Start Date",
                 "end_date": "End Date",
-                "grade": "Grade/Score"
+                "grade": "Grade/Score",
+                "attachments": "Attachments"
             },
             "toast": {
                 "add_success_title": "Certificate Added",
@@ -528,5 +529,3 @@
     "yes": "Yes",
     "no": "No"
 }
-
-    

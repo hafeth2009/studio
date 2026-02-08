@@ -382,7 +382,7 @@
                 "industrial_security_card": "بطاقة الامن الصناعي",
                 "driving_license": "رخصة القيادة",
                 "personal_info": "معلومات شخصية",
-                "financial_info": "معلومات مالية",
+                "financial_info": "المعلومات المالية",
                 "certificates_courses": "الشهادات والدورات",
                 "dependents": "التابعين",
                 "important_docs": "مستندات مهمة",
@@ -430,7 +430,8 @@
                 "issuer": "الجهة المصدرة",
                 "start_date": "تاريخ البدء",
                 "end_date": "تاريخ الانتهاء",
-                "grade": "الدرجة/التقدير"
+                "grade": "الدرجة/التقدير",
+                "attachments": "مرفقات"
             },
             "toast": {
                 "add_success_title": "تمت إضافة الشهادة",
@@ -528,5 +529,3 @@
     "yes": "نعم",
     "no": "لا"
 }
-
-    

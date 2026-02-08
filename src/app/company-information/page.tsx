@@ -10,14 +10,17 @@ import {
   setDocumentNonBlocking,
 } from '@/firebase';
 import { doc } from 'firebase/firestore';
+import { useRouter } from 'next/navigation';
 import { useLocale } from '@/hooks/use-locale';
 import { useToast } from '@/hooks/use-toast';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Card,
   CardContent,
+  CardHeader,
+  CardTitle,
 } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
   Form,
   FormControl,
@@ -27,7 +30,10 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { LoaderCircle } from 'lucide-react';
+import { LoaderCircle, ImageIcon, FilePen } from 'lucide-react';
+import Image from 'next/image';
+import { Label } from '@/components/ui/label';
+import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
   companyName: z.string(),
@@ -39,22 +45,26 @@ const formSchema = z.object({
   street: z.string().optional(),
   phone: z.string().optional(),
   email: z.string().email().optional().or(z.literal('')),
+  logoUrl: z.string().optional(),
 });
 
-type FormData = z.infer<typeof formSchema>;
+export type CompanyProfile = z.infer<typeof formSchema>;
 
 export default function CompanyInformationPage() {
   const { t, dir } = useLocale();
   const firestore = useFirestore();
   const { toast } = useToast();
+  const router = useRouter();
+  const [logoUrl, setLogoUrl] = useState<string | null>(null);
+
 
   const docRef = useMemoFirebase(
     () => (firestore ? doc(firestore, 'companyProfile', 'main') : null),
     [firestore]
   );
-  const { data, isLoading } = useDoc<FormData>(docRef);
+  const { data, isLoading } = useDoc<CompanyProfile>(docRef);
 
-  const form = useForm<FormData>({
+  const form = useForm<CompanyProfile>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       companyName: '',
@@ -66,22 +76,38 @@ export default function CompanyInformationPage() {
       street: '',
       phone: '',
       email: '',
+      logoUrl: '',
     },
   });
 
   useEffect(() => {
     if (data) {
       form.reset(data);
+      if (data.logoUrl) {
+        setLogoUrl(data.logoUrl);
+      }
     }
   }, [data, form]);
+  
+  const handleLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            setLogoUrl(event.target?.result as string);
+        };
+        reader.readAsDataURL(file);
+    }
+  };
 
-  const onSubmit = (values: FormData) => {
+  const onSubmit = (values: CompanyProfile) => {
     if (!docRef) return;
-    setDocumentNonBlocking(docRef, values, { merge: true });
+    setDocumentNonBlocking(docRef, {...values, logoUrl: logoUrl}, { merge: true });
     toast({
       title: t('company_information_page.toast.success_title'),
       description: t('company_information_page.toast.success_description'),
     });
+    router.push('/');
   };
 
   return (
@@ -92,6 +118,41 @@ export default function CompanyInformationPage() {
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <Card>
+                <CardHeader>
+                    <CardTitle>{t('company_information_page.logo.title')}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex flex-col items-center gap-4">
+                        <div className="relative size-48 rounded-md border bg-muted/50">
+                            {logoUrl ? (
+                            <Image
+                                src={logoUrl}
+                                alt={t('company_information_page.logo.alt')}
+                                fill
+                                className="rounded-md object-contain"
+                            />
+                            ) : (
+                            <div className="flex size-full items-center justify-center">
+                                <ImageIcon className="size-16 text-muted-foreground" />
+                            </div>
+                            )}
+                        </div>
+                        <Label htmlFor="logo-upload" className={cn(buttonVariants({ variant: 'outline' }), 'cursor-pointer')}>
+                            <FilePen className="me-2" />
+                            {t('company_information_page.logo.button')}
+                        </Label>
+                        <Input
+                            id="logo-upload"
+                            type="file"
+                            accept="image/*"
+                            onChange={handleLogoChange}
+                            className="sr-only"
+                        />
+                    </div>
+                </CardContent>
+            </Card>
+
           <Tabs defaultValue="company_info" dir={dir}>
             <TabsList>
               <TabsTrigger value="company_info">

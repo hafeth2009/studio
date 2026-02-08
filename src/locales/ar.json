@@ -1489,7 +1489,7 @@
             "measurement_number": "رقم المقايسة",
             "extract_date": "تاريخ المستخلص",
             "status_date": "تاريخ الحالة",
-            "status": "الحالة",
+            "status": "حالة المستخلص",
             "sort_by": "ترتيب",
             "total": "المجموع",
             "sort_by_newest": "من الاحدث",
@@ -1809,6 +1809,11 @@
     },
     "company_information_page": {
         "title": "معلومات الشركة",
+        "logo": {
+            "title": "شعار الشركة",
+            "alt": "معاينة شعار الشركة",
+            "button": "اختر الشعار"
+        },
         "tabs": {
             "company_info": "معلومات الشركة",
             "contact_info": "معلومات التواصل"

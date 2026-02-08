@@ -1207,7 +1207,7 @@
             },
             "toast": {
                 "success_title": "Team Added",
-                "success_description": "The new team has been added successfully."
+                "success_description": "The new team has been successfully added."
             }
         },
         "edit_page": {
@@ -1708,7 +1708,7 @@
             },
             "toast": {
                 "success_title": "Contract Added",
-                "success_description": "The new contract has been added successfully."
+                "success_description": "The new contract has been successfully added."
             }
         },
         "edit_page": {
@@ -1797,6 +1797,11 @@
     },
     "company_information_page": {
         "title": "Company Information",
+        "logo": {
+            "title": "Company Logo",
+            "alt": "Company logo preview",
+            "button": "Choose Logo"
+        },
         "tabs": {
             "company_info": "Company Information",
             "contact_info": "Contact Information"

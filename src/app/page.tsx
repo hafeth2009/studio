@@ -10,7 +10,7 @@ import {
 import { useLocale } from '@/hooks/use-locale';
 import {
   type CompanyProfile,
-} from '@/components/app/dashboard/company-profile-dialog';
+} from '@/app/company-information/page';
 import {
   useDoc,
   useFirestore,
@@ -26,6 +26,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import Image from 'next/image';
 
 export default function DashboardPage() {
   const { t } = useLocale();
@@ -40,17 +41,22 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="font-headline text-2xl font-semibold text-primary">
-        {t('dashboard.main_screen_title')}
-      </h1>
+      <div className="flex items-center gap-6">
+        {isLoadingProfile ? (
+            <LoaderCircle className="h-8 w-8 animate-spin" />
+        ) : profile?.logoUrl ? (
+            <Image src={profile.logoUrl} alt="Company Logo" width={80} height={80} className="rounded-md object-contain" />
+        ) : null}
+        <div>
+            <h1 className="font-headline text-2xl font-semibold text-primary">
+                {t('dashboard.main_screen_title')}
+            </h1>
+            {profile && <p className="text-muted-foreground">{profile.companyName}</p>}
+        </div>
+      </div>
 
-      {isLoadingProfile ? (
-        <LoaderCircle className="mx-auto my-4 h-8 w-8 animate-spin" />
-      ) : (
+      {isLoadingProfile ? null : (
         <div className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
-          <p>
-            <span className="font-semibold">{t('dashboard.company_info.company_name')}:</span> {profile?.companyName}
-          </p>
           <p>
             <span className="font-semibold">{t('dashboard.company_info.cr_number')}:</span> {profile?.crNumber}
           </p>

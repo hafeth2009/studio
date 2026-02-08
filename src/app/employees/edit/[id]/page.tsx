@@ -250,7 +250,7 @@ export default function EditEmployeePage() {
       const dataToSave: { [key: string]: any } = { 
         ...values, 
         photoUrl,
-        idPhotoUrl,
+        identityPhotoUrl: idPhotoUrl,
         passportPhotoUrl1,
         passportPhotoUrl2,
         insurancePhotoUrl,

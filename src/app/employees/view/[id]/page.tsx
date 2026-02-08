@@ -333,7 +333,19 @@ export default function ViewEmployeePage() {
             <TabsContent value="security_card"><p>{t('coming_soon.title')}</p></TabsContent>
             <TabsContent value="license"><p>{t('coming_soon.title')}</p></TabsContent>
             <TabsContent value="personal_info"><p>{t('coming_soon.title')}</p></TabsContent>
-            <TabsContent value="financial"><p>{t('coming_soon.title')}</p></TabsContent>
+            <TabsContent value="financial">
+                <Card>
+                    <CardHeader><CardTitle>{t('employees_page.view_page.tabs.financial_info')}</CardTitle></CardHeader>
+                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                        <div className='space-y-4'>
+                            <InfoRow label={t('employees_page.add_page.financial.bank_name')} value={employee.bankName} />
+                        </div>
+                        <div className='space-y-4'>
+                            <InfoRow label={t('employees_page.add_page.financial.iban')} value={employee.iban} />
+                        </div>
+                    </CardContent>
+                </Card>
+            </TabsContent>
             <TabsContent value="job_data">
                  <Card>
                     <CardHeader><CardTitle>{t('employees_page.view_page.tabs.job_data')}</CardTitle></CardHeader>

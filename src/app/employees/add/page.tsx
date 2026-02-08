@@ -177,7 +177,7 @@ export default function AddEmployeePage() {
         ...values,
         status: 'Active',
         photoUrl,
-        idPhotoUrl,
+        identityPhotoUrl: idPhotoUrl,
         passportPhotoUrl1,
         passportPhotoUrl2,
         insurancePhotoUrl,

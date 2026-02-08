@@ -27,7 +27,7 @@
         "covenants_properties": "العهد والممتلكات",
         "company_vehicles": "مركبات الشركة",
         "company_branches": "فروع الشركة",
-        "attendance_absence": "الحضور والانصراف",
+        "attendance_absence": "الحاضرون و الغائبون",
         "company_departments": "أقسام الشركة",
         "teams": "الفرق",
         "job_titles": "المسميات الوظيفية",
@@ -374,7 +374,7 @@
                 "industrial_security_card": "بطاقة الامن الصناعي",
                 "driving_license": "رخصة القيادة",
                 "personal_info": "معلومات شخصية",
-                "financial_info": "المعلومات المالية",
+                "financial_info": "معلومات مالية",
                 "certificates_courses": "الشهادات والدورات",
                 "dependents": "التابعين",
                 "important_docs": "مستندات مهمة",
@@ -407,7 +407,7 @@
         }
     },
     "attendance_page": {
-        "title": "الحاضرون و الغائبون",
+        "title": "الحضور والغياب",
         "add_record": "إضافة سجل",
         "print": "طباعة",
         "filters": {

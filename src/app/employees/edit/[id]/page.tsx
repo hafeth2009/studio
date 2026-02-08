@@ -178,7 +178,15 @@ export default function EditEmployeePage() {
   const onSubmit = async (values: EmployeeFormData) => {
     if (!employeeDocRef) return;
     try {
-      await setDocument(employeeDocRef, { ...values, photoUrl }, { merge: true });
+      // Sanitize data for Firestore
+      const dataToSave: { [key: string]: any } = { ...values, photoUrl };
+      Object.keys(dataToSave).forEach(key => {
+        if (dataToSave[key] === undefined) {
+          dataToSave[key] = null;
+        }
+      });
+
+      await setDocument(employeeDocRef, dataToSave, { merge: true });
       toast({
         title: t('employees_page.edit_page.toast.success_title'),
         description: t('employees_page.edit_page.toast.success_description'),
@@ -189,7 +197,7 @@ export default function EditEmployeePage() {
         toast({
             variant: "destructive",
             title: t('employees_page.edit_page.toast.error_title'),
-            description: t('employees_page.edit_page.toast.error_description'),
+            description: (error as Error).message || t('employees_page.edit_page.toast.error_description'),
         });
     }
   };

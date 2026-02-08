@@ -137,11 +137,19 @@ export default function AddEmployeePage() {
     if (!firestore) return;
     const employeesCollection = collection(firestore, 'employees');
     try {
-      await addDocument(employeesCollection, {
+      // Sanitize data for Firestore
+      const dataToSave: { [key: string]: any } = {
         ...values,
         status: 'Active', // Default status
         photoUrl: photoUrl,
+      };
+      Object.keys(dataToSave).forEach(key => {
+        if (dataToSave[key] === undefined) {
+          dataToSave[key] = null;
+        }
       });
+      
+      await addDocument(employeesCollection, dataToSave);
       toast({
         title: t('employees_page.add_page.toast.success_title'),
         description: t('employees_page.add_page.toast.success_description'),
@@ -152,7 +160,7 @@ export default function AddEmployeePage() {
       toast({
         variant: 'destructive',
         title: 'Error',
-        description: 'Failed to add employee. Please try again.',
+        description: (error as Error).message || 'Failed to add employee. Please try again.',
       });
     }
   };

@@ -1,7 +1,5 @@
 'use client';
-import {
-  Button
-} from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -51,24 +49,50 @@ export type WorkSpecification = {
 };
 
 export type QualityReport = {
-    reportNumber: string;
-    projectId: string;
-    inspectionDate: any;
-    inspectorId: string;
-    status: 'Passed' | 'Failed';
+  reportNumber: string;
+  projectId: string;
+  inspectionDate: any;
+  inspectorId: string;
+  status: 'Passed' | 'Failed';
 };
 
 export type NonConformanceReport = {
-    ncrNumber: string;
-    projectId: string;
-    raisedDate: any;
-    status: 'Open' | 'Closed';
+  ncrNumber: string;
+  projectId: string;
+  responsiblePersonId: string;
+  raisedDate: any;
+  status: 'Open' | 'Closed';
 };
 
+type Project = {
+    name: string;
+};
+type Employee = {
+    nameAr: string;
+};
 
 // Main page component
 export default function QualityPage() {
   const { t } = useLocale();
+  const firestore = useFirestore();
+
+  const projectsQuery = useMemoFirebase(() => (firestore ? query(collection(firestore, 'projects'), orderBy('name', 'asc')) : null), [firestore]);
+  const { data: projects, isLoading: isLoadingProjects } = useCollection<Project>(projectsQuery);
+
+  const employeesQuery = useMemoFirebase(() => (firestore ? query(collection(firestore, 'employees'), orderBy('nameAr', 'asc')) : null), [firestore]);
+  const { data: employees, isLoading: isLoadingEmployees } = useCollection<Employee>(employeesQuery);
+  
+  const projectMap = React.useMemo(() => {
+    if (!projects) return new Map<string, string>();
+    return new Map(projects.map(p => [p.id, p.name]));
+  }, [projects]);
+
+  const employeeMap = React.useMemo(() => {
+    if (!employees) return new Map<string, string>();
+    return new Map(employees.map(e => [e.id, e.nameAr]));
+  }, [employees]);
+
+  const isLoading = isLoadingProjects || isLoadingEmployees;
 
   return (
     <Tabs defaultValue="reports" className="flex flex-col gap-4">
@@ -85,10 +109,10 @@ export default function QualityPage() {
         </TabsList>
       </div>
       <TabsContent value="reports">
-        <InspectionReportsTab />
+        <InspectionReportsTab projectMap={projectMap} employeeMap={employeeMap} isLoading={isLoading} />
       </TabsContent>
       <TabsContent value="ncr">
-        <NcrTab />
+        <NcrTab projectMap={projectMap} employeeMap={employeeMap} isLoading={isLoading} />
       </TabsContent>
       <TabsContent value="team">
         <QualityTeamTab />
@@ -101,7 +125,7 @@ export default function QualityPage() {
 }
 
 // Tab Components
-function InspectionReportsTab() {
+function InspectionReportsTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { projectMap: Map<string, string>, employeeMap: Map<string, string>, isLoading: boolean }) {
   const { t } = useLocale();
   const firestore = useFirestore();
   const reportsQuery = useMemoFirebase(
@@ -113,15 +137,7 @@ function InspectionReportsTab() {
   );
   const { data: qualityReports, isLoading: isLoadingReports } = useCollection<QualityReport>(reportsQuery);
 
-  const employeesQuery = useMemoFirebase(() => (firestore ? collection(firestore, 'employees') : null), [firestore]);
-  const { data: employees, isLoading: isLoadingEmployees } = useCollection(employeesQuery);
-
-  const employeeMap = React.useMemo(() => {
-    if (!employees) return new Map();
-    return new Map(employees.map(e => [e.id, e.nameAr]));
-  }, [employees]);
-
-  const isLoading = isLoadingReports || isLoadingEmployees;
+  const isLoading = isLoadingMaps || isLoadingReports;
 
 
   return (
@@ -167,9 +183,17 @@ function InspectionReportsTab() {
             qualityReports.map((report) => (
               <TableRow key={report.id}>
                 <TableCell className="font-medium">{report.reportNumber}</TableCell>
-                <TableCell>{report.projectId}</TableCell>
+                <TableCell>
+                    <Link href={`/projects/view/${report.projectId}`} className="hover:underline">
+                        {projectMap.get(report.projectId) || report.projectId}
+                    </Link>
+                </TableCell>
                 <TableCell>{dayjs(report.inspectionDate.toDate()).format('YYYY-MM-DD')}</TableCell>
-                <TableCell>{employeeMap.get(report.inspectorId) || report.inspectorId}</TableCell>
+                <TableCell>
+                    <Link href={`/employees/view/${report.inspectorId}`} className="hover:underline">
+                        {employeeMap.get(report.inspectorId) || report.inspectorId}
+                    </Link>
+                </TableCell>
                 <TableCell>
                   <Badge
                     variant={
@@ -216,7 +240,7 @@ function InspectionReportsTab() {
   );
 }
 
-function NcrTab() {
+function NcrTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { projectMap: Map<string, string>, employeeMap: Map<string, string>, isLoading: boolean }) {
   const { t } = useLocale();
   const firestore = useFirestore();
   const ncrQuery = useMemoFirebase(
@@ -226,7 +250,8 @@ function NcrTab() {
         : null,
     [firestore]
   );
-  const { data: nonConformanceReports, isLoading } = useCollection<NonConformanceReport>(ncrQuery);
+  const { data: nonConformanceReports, isLoading: isLoadingReports } = useCollection<NonConformanceReport>(ncrQuery);
+  const isLoading = isLoadingMaps || isLoadingReports;
 
   return (
     <Card>
@@ -251,6 +276,7 @@ function NcrTab() {
               <TableHead>{t('quality_page.ncr.table.id')}</TableHead>
               <TableHead>{t('quality_page.ncr.table.project')}</TableHead>
               <TableHead>{t('quality_page.ncr.table.date')}</TableHead>
+              <TableHead>{t('quality_page.ncr.table.responsible')}</TableHead>
               <TableHead>{t('quality_page.ncr.table.status')}</TableHead>
               <TableHead className="text-right">
                 {t('quality_page.table.actions')}
@@ -260,7 +286,7 @@ function NcrTab() {
           <TableBody>
             {isLoading ? (
                 <TableRow>
-                    <TableCell colSpan={5} className="h-60 text-center">
+                    <TableCell colSpan={6} className="h-60 text-center">
                         <LoaderCircle className="mx-auto animate-spin" />
                     </TableCell>
                 </TableRow>
@@ -268,8 +294,17 @@ function NcrTab() {
                 nonConformanceReports.map((report) => (
                 <TableRow key={report.id}>
                     <TableCell className="font-medium">{report.ncrNumber}</TableCell>
-                    <TableCell>{report.projectId}</TableCell>
+                    <TableCell>
+                        <Link href={`/projects/view/${report.projectId}`} className="hover:underline">
+                            {projectMap.get(report.projectId) || report.projectId}
+                        </Link>
+                    </TableCell>
                     <TableCell>{dayjs(report.raisedDate.toDate()).format('YYYY-MM-DD')}</TableCell>
+                    <TableCell>
+                        <Link href={`/employees/view/${report.responsiblePersonId}`} className="hover:underline">
+                            {employeeMap.get(report.responsiblePersonId) || report.responsiblePersonId}
+                        </Link>
+                    </TableCell>
                     <TableCell>
                     <Badge
                         variant={
@@ -299,7 +334,7 @@ function NcrTab() {
                 ))
             ) : (
                 <TableRow>
-                    <TableCell colSpan={5} className="h-60 text-center text-muted-foreground">
+                    <TableCell colSpan={6} className="h-60 text-center text-muted-foreground">
                         {t('projects_page.no_data')}
                     </TableCell>
                 </TableRow>

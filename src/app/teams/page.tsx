@@ -119,11 +119,19 @@ export default function TeamsPage() {
               ) : teams && teams.length > 0 ? (
                 teams.map((team) => (
                   <TableRow key={team.id}>
-                    <TableCell className="font-medium">{team.name}</TableCell>
                     <TableCell>
-                      {team.supervisorId
-                        ? employeeMap.get(team.supervisorId) || 'N/A'
-                        : 'N/A'}
+                        <TeamDetailsDialog team={team}>
+                           <button className="font-medium text-primary hover:underline">{team.name}</button>
+                        </TeamDetailsDialog>
+                    </TableCell>
+                    <TableCell>
+                      {team.supervisorId ? (
+                         <Link href={`/employees/view/${team.supervisorId}`} className="hover:underline">
+                            {employeeMap.get(team.supervisorId) || 'N/A'}
+                        </Link>
+                      ) : (
+                        'N/A'
+                      )}
                     </TableCell>
                      <TableCell>
                       {team.vehiclePlateNumber || 'N/A'}

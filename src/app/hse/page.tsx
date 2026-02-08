@@ -24,11 +24,15 @@ import {
   useFirestore,
   useCollection,
   useMemoFirebase,
+  WithId,
 } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
+import React from 'react';
 
+// Types
 export type Accident = {
   projectId: string;
+  employeeId: string;
   accidentDate: string;
   severity: 'Low' | 'Medium' | 'High';
   description: string;
@@ -48,8 +52,36 @@ export type WorkPermit = {
   status: 'Active' | 'Expired';
 };
 
+type Project = {
+    name: string;
+};
+
+type Employee = {
+    nameAr: string;
+};
+
+
 export default function HsePage() {
   const { t } = useLocale();
+  const firestore = useFirestore();
+
+  const projectsQuery = useMemoFirebase(() => (firestore ? query(collection(firestore, 'projects'), orderBy('name', 'asc')) : null), [firestore]);
+  const { data: projects, isLoading: isLoadingProjects } = useCollection<Project>(projectsQuery);
+
+  const employeesQuery = useMemoFirebase(() => (firestore ? query(collection(firestore, 'employees'), orderBy('nameAr', 'asc')) : null), [firestore]);
+  const { data: employees, isLoading: isLoadingEmployees } = useCollection<Employee>(employeesQuery);
+  
+  const projectMap = React.useMemo(() => {
+    if (!projects) return new Map<string, string>();
+    return new Map(projects.map(p => [p.id, p.name]));
+  }, [projects]);
+
+  const employeeMap = React.useMemo(() => {
+    if (!employees) return new Map<string, string>();
+    return new Map(employees.map(e => [e.id, e.nameAr]));
+  }, [employees]);
+
+  const isLoading = isLoadingProjects || isLoadingEmployees;
 
   return (
     <Tabs defaultValue="accidents" className="flex flex-col gap-4">
@@ -67,19 +99,19 @@ export default function HsePage() {
         </TabsList>
       </div>
       <TabsContent value="accidents">
-        <AccidentsTab />
+        <AccidentsTab projectMap={projectMap} employeeMap={employeeMap} isLoading={isLoading} />
       </TabsContent>
       <TabsContent value="near_misses">
-        <NearMissesTab />
+        <NearMissesTab projectMap={projectMap} employeeMap={employeeMap} isLoading={isLoading} />
       </TabsContent>
       <TabsContent value="work_permits">
-        <WorkPermitsTab />
+        <WorkPermitsTab projectMap={projectMap} isLoading={isLoading} />
       </TabsContent>
     </Tabs>
   );
 }
 
-function AccidentsTab() {
+function AccidentsTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { projectMap: Map<string, string>, employeeMap: Map<string, string>, isLoading: boolean }) {
   const { t } = useLocale();
   const firestore = useFirestore();
   const accidentsQuery = useMemoFirebase(
@@ -89,7 +121,8 @@ function AccidentsTab() {
         : null,
     [firestore]
   );
-  const { data: accidents, isLoading } = useCollection<Accident>(accidentsQuery);
+  const { data: accidents, isLoading: isLoadingAccidents } = useCollection<Accident>(accidentsQuery);
+  const isLoading = isLoadingMaps || isLoadingAccidents;
 
   return (
     <Card>
@@ -116,6 +149,7 @@ function AccidentsTab() {
               <TableHead>
                 {t('hse_page.accidents.table.project')}
               </TableHead>
+              <TableHead>{t('hse_page.accidents.table.employee')}</TableHead>
               <TableHead>{t('hse_page.accidents.table.date')}</TableHead>
               <TableHead>
                 {t('hse_page.accidents.table.severity')}
@@ -131,7 +165,7 @@ function AccidentsTab() {
           <TableBody>
             {isLoading ? (
               <TableRow>
-                <TableCell colSpan={5} className="h-60 text-center">
+                <TableCell colSpan={6} className="h-60 text-center">
                   <LoaderCircle className="mx-auto animate-spin" />
                 </TableCell>
               </TableRow>
@@ -139,7 +173,14 @@ function AccidentsTab() {
               accidents.map((accident) => (
                 <TableRow key={accident.id}>
                   <TableCell className="font-medium">
-                    {accident.projectId}
+                    <Link href={`/projects/view/${accident.projectId}`} className="hover:underline">
+                      {projectMap.get(accident.projectId) || accident.projectId}
+                    </Link>
+                  </TableCell>
+                  <TableCell>
+                    <Link href={`/employees/view/${accident.employeeId}`} className="hover:underline">
+                        {employeeMap.get(accident.employeeId) || accident.employeeId}
+                    </Link>
                   </TableCell>
                   <TableCell>{accident.accidentDate}</TableCell>
                   <TableCell>
@@ -176,7 +217,7 @@ function AccidentsTab() {
               ))
             ) : (
                 <TableRow>
-                    <TableCell colSpan={5} className="h-60 text-center text-muted-foreground">
+                    <TableCell colSpan={6} className="h-60 text-center text-muted-foreground">
                         {t('projects_page.no_data')}
                     </TableCell>
                 </TableRow>
@@ -188,7 +229,7 @@ function AccidentsTab() {
   );
 }
 
-function NearMissesTab() {
+function NearMissesTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { projectMap: Map<string, string>, employeeMap: Map<string, string>, isLoading: boolean }) {
     const { t } = useLocale();
     const firestore = useFirestore();
     const nearMissesQuery = useMemoFirebase(
@@ -198,7 +239,8 @@ function NearMissesTab() {
           : null,
       [firestore]
     );
-    const { data: nearMisses, isLoading } = useCollection<NearMiss>(nearMissesQuery);
+    const { data: nearMisses, isLoading: isLoadingNearMisses } = useCollection<NearMiss>(nearMissesQuery);
+    const isLoading = isLoadingMaps || isLoadingNearMisses;
   
     return (
       <Card>
@@ -250,10 +292,16 @@ function NearMissesTab() {
               nearMisses.map((incident) => (
                 <TableRow key={incident.id}>
                   <TableCell className="font-medium">
-                    {incident.projectId}
+                    <Link href={`/projects/view/${incident.projectId}`} className="hover:underline">
+                        {projectMap.get(incident.projectId) || incident.projectId}
+                    </Link>
                   </TableCell>
                   <TableCell>{incident.incidentDate}</TableCell>
-                  <TableCell>{incident.reportedBy}</TableCell>
+                  <TableCell>
+                    <Link href={`/employees/view/${incident.reportedBy}`} className="hover:underline">
+                        {employeeMap.get(incident.reportedBy) || incident.reportedBy}
+                    </Link>
+                  </TableCell>
                   <TableCell>{incident.description}</TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
@@ -285,7 +333,7 @@ function NearMissesTab() {
     );
   }
   
-  function WorkPermitsTab() {
+  function WorkPermitsTab({ projectMap, isLoading: isLoadingMaps }: { projectMap: Map<string, string>, isLoading: boolean }) {
     const { t } = useLocale();
     const firestore = useFirestore();
     const workPermitsQuery = useMemoFirebase(
@@ -295,7 +343,8 @@ function NearMissesTab() {
           : null,
       [firestore]
     );
-    const { data: workPermits, isLoading } = useCollection<WorkPermit>(workPermitsQuery);
+    const { data: workPermits, isLoading: isLoadingWorkPermits } = useCollection<WorkPermit>(workPermitsQuery);
+    const isLoading = isLoadingMaps || isLoadingWorkPermits;
 
     return (
       <Card>
@@ -344,7 +393,11 @@ function NearMissesTab() {
             ): workPermits && workPermits.length > 0 ? (
               workPermits.map((permit) => (
                 <TableRow key={permit.id}>
-                  <TableCell className="font-medium">{permit.projectId}</TableCell>
+                  <TableCell className="font-medium">
+                    <Link href={`/projects/view/${permit.projectId}`} className="hover:underline">
+                        {projectMap.get(permit.projectId) || permit.projectId}
+                    </Link>
+                  </TableCell>
                   <TableCell>{permit.permitNumber}</TableCell>
                   <TableCell>{permit.expiryDate}</TableCell>
                   <TableCell>

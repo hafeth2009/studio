@@ -100,7 +100,7 @@
             "completed_cost": "Completed Cost"
         },
         "alerts": {
-            "title": "Latest News & Alerts",
+            "title": "Alerts",
             "description": "Important announcements and alerts for the team.",
             "view_button": "View",
             "expired_residence": "Expired Residence",

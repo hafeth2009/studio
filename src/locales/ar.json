@@ -99,12 +99,12 @@
             "completed_cost": "التكلفة المنجزة"
         },
         "alerts": {
-            "title": "آخر الأخبار والتنبيهات",
+            "title": "التنبيهات",
             "description": "إعلانات وتنبيهات هامة للفريق.",
             "view_button": "عرض",
-            "expired_residence": "إقامة منتهية",
+            "expired_residence": "اقامة منتهية",
             "expired_passport": "جواز سفر منتهي",
-            "expired_license": "رخصة منتهية",
+            "expired_license": "رخصة قيادة منتهية",
             "no_alerts": "لا توجد تنبيهات في الوقت الحالي.",
             "loading": "جاري تحميل التنبيهات...",
             "no_expired_passports": "لا توجد جوازات سفر منتهية."

@@ -3,12 +3,11 @@
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, query, where } from 'firebase/firestore';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useLocale } from '@/hooks/use-locale';
 import Link from 'next/link';
 import dayjs from 'dayjs';
 import { LoaderCircle } from 'lucide-react';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 type Employee = {
     id: string;
@@ -16,10 +15,38 @@ type Employee = {
     passportExpiryDate?: string;
 };
 
-function ExpiredPassportList() {
+function ExpiredItemsList({ title, employees, isLoading }: { title: string; employees: Employee[] | null; isLoading: boolean }) {
     const { t } = useLocale();
-    const firestore = useFirestore();
 
+    if (isLoading) {
+        return (
+            <div className="flex h-48 items-center justify-center">
+                <LoaderCircle className="animate-spin" />
+            </div>
+        );
+    }
+    
+    if (!employees || employees.length === 0) {
+        return <p className="p-4 text-center text-sm text-muted-foreground">{t('dashboard.alerts.no_expired_passports')}</p>;
+    }
+
+    return (
+        <ScrollArea className="h-48">
+            <ul className="space-y-2 p-2">
+                {employees.map(employee => (
+                    <li key={employee.id} className="text-sm">
+                        <Link href={`/employees/view/${employee.id}`} className="hover:underline">
+                            [{employee.passportExpiryDate}] {employee.nameAr}
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </ScrollArea>
+    );
+}
+
+function ExpiredPassportList() {
+    const firestore = useFirestore();
     const today = dayjs().format('YYYY-MM-DD');
     const employeesQuery = useMemoFirebase(
         () => firestore ? query(collection(firestore, 'employees'), where('passportExpiryDate', '<', today)) : null,
@@ -27,66 +54,38 @@ function ExpiredPassportList() {
     );
     const { data: employees, isLoading } = useCollection<Employee>(employeesQuery);
 
-    if (isLoading) {
-        return <div className="flex justify-center p-4"><LoaderCircle className="animate-spin" /></div>;
-    }
-
-    if (!employees || employees.length === 0) {
-        return <p className="p-4 text-center text-muted-foreground">{t('dashboard.alerts.no_expired_passports')}</p>;
-    }
-
-    return (
-        <div className="overflow-hidden rounded-lg border">
-            <Table>
-                <TableHeader>
-                    <TableRow>
-                        <TableHead>{t('employees_page.table.name')}</TableHead>
-                        <TableHead>{t('employees_page.add_page.passport.expiry')}</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {employees.map(employee => (
-                        <TableRow key={employee.id}>
-                            <TableCell>
-                                <Link href={`/employees/view/${employee.id}`} className="font-medium text-primary hover:underline">
-                                    {employee.nameAr}
-                                </Link>
-                            </TableCell>
-                            <TableCell>{employee.passportExpiryDate}</TableCell>
-                        </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
-        </div>
-    );
+    return <ExpiredItemsList title="Expired Passports" employees={employees} isLoading={isLoading} />;
 }
 
-
 export function ExpiryAlerts() {
-  const { t } = useLocale();
-  return (
-    <Card>
-        <CardHeader>
-            <CardTitle>{t('dashboard.alerts.title')}</CardTitle>
-        </CardHeader>
-      <CardContent>
-        <Tabs defaultValue="passports">
-          <TabsList className="grid grid-cols-3">
-            <TabsTrigger value="residence">{t('dashboard.alerts.expired_residence')}</TabsTrigger>
-            <TabsTrigger value="passports">{t('dashboard.alerts.expired_passport')}</TabsTrigger>
-            <TabsTrigger value="license">{t('dashboard.alerts.expired_license')}</TabsTrigger>
-          </TabsList>
-          <TabsContent value="residence" className="pt-4">
-             <div className="overflow-hidden rounded-lg border p-4 text-center text-muted-foreground">{t('coming_soon.description')}</div>
-          </TabsContent>
-          <TabsContent value="passports" className="pt-4">
-            <ExpiredPassportList />
-          </TabsContent>
-          <TabsContent value="license" className="pt-4">
-             <div className="overflow-hidden rounded-lg border p-4 text-center text-muted-foreground">{t('coming_soon.description')}</div>
-          </TabsContent>
-        </Tabs>
-      </CardContent>
-    </Card>
-  );
+    const { t } = useLocale();
+
+    return (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <Card>
+                <CardHeader className="bg-muted/50 p-3">
+                    <CardTitle className="text-base">{t('dashboard.alerts.expired_residence')}</CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
+                    <div className="flex h-48 items-center justify-center p-4 text-center text-muted-foreground">{t('coming_soon.description')}</div>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader className="bg-muted/50 p-3">
+                    <CardTitle className="text-base">{t('dashboard.alerts.expired_passport')}</CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
+                    <ExpiredPassportList />
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader className="bg-muted/50 p-3">
+                    <CardTitle className="text-base">{t('dashboard.alerts.expired_license')}</CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
+                    <div className="flex h-48 items-center justify-center p-4 text-center text-muted-foreground">{t('coming_soon.description')}</div>
+                </CardContent>
+            </Card>
+        </div>
+    );
 }

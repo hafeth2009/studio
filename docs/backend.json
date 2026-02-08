@@ -305,6 +305,29 @@
           "format": "uri",
           "description": "URL of the insurance card photo."
         },
+        "licenseType": {
+          "type": "string",
+          "description": "The type of driving license (e.g., Private)."
+        },
+        "licenseRestrictions": {
+          "type": "string",
+          "description": "Any restrictions on the driving license."
+        },
+        "licenseIssueDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The issue date of the driving license."
+        },
+        "licenseExpiryDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The expiry date of the driving license."
+        },
+        "licensePhotoUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the driving license photo."
+        },
         "bankName": {
           "type": "string",
           "description": "The name of the employee's bank."
@@ -2214,5 +2237,3 @@
     "reasoning": "This Firestore structure is designed to manage employees, warehouses, safety, and quality for contractors working with the Saudi Electricity Company (SEC). It adheres to the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters).  Authorization independence is achieved through denormalization. The data structure supports the required QAPs by segregating data based on ownership and project association and by utilizing membership maps where appropriate.\n\n**Key Structural Decisions and Justifications:**\n\n1.  **Employees:** Employees are stored under a top-level `/employees/{employeeId}` collection.  This allows easy access to employee data. The `projectId` is stored within the employee document, establishing the project association.\n\n2.  **Projects & Contractors:** Projects are stored under a top-level `/projects/{projectId}` collection and are associated with Contractors stored under `/contractors/{contractorId}`. This segregation enables efficient querying of all projects or projects by contractor.\n\n3.  **Warehouses and Materials:** Warehouses and materials are similarly stored under top-level collections (`/warehouses/{warehouseId}` and `/materials/{materialId}`). The `warehouseId` field within the `Material` document links materials to their respective warehouses. Stock movements are tracked under the `/stockMovements/{stockMovementId}` collection, with references to both `materialId` and `warehouseId`.\n\n4.  **HSE (Health, Safety, and Environment):** Accidents, NearMisses, WorkPermits, and PPE (Personal Protective Equipment) are all associated with projects. These are stored under top-level collections `/accidents/{accidentId}`, `/nearMisses/{nearMissId}`, `/workPermits/{workPermitId}`, and `/ppe/{ppeId}`. Each document includes a `projectId` field to link it to the relevant project.  The association to employees (e.g., `employeeId` in `Accident`, `reportedBy` in `NearMiss`) is maintained within the document.\n\n5.  **Quality:** Quality reports, Non-Conformance Reports (NCRs), and Corrective Actions are stored under the top-level collections `/qualityReports/{qualityReportId}`, `/nonConformanceReports/{nonConformanceReportId}`, and `/correctiveActions/{correctiveActionId}`. These are linked to projects and/or other entities via foreign keys (e.g. `projectId` and `nonConformanceReportId`).\n\n6.  **User Interface Settings:** These settings are stored under the path `/userInterfaceSettings/{userId}`, representing a 1:1 relationship between a user and their settings. This ensures easy retrieval of user-specific preferences.\n\n**Authorization Independence (Denormalization):**\n\n*   **Project-related data (Accidents, NearMisses, WorkPermits, PPE, QualityReports, NonConformanceReports):** The `projectId` is denormalized into each of these documents, eliminating the need to perform a `get()` on the `/projects/{projectId}` document to authorize access.\n\n**QAPs (Rules are not Filters):**\n\n*   The segregation of data into distinct collections based on entity type and project enables efficient and secure `list` operations. Rules can be written to allow listing of all projects, all employees, or all accidents within a specific project without having to filter based on document content.\n\n**Additional Considerations:**\n\n*   **Global Roles:** If global roles (Admin, HR, Warehouse, etc.) are needed, a dedicated collection such as `/roles_admin/{uid}` can be used.  The existence of a document in this collection grants admin privileges.\n*   **Auditing:** For audit trails, consider adding timestamp fields (`createdAt`, `updatedAt`) to relevant documents and using Firebase extensions for auditing changes.\n*   **Scalability:** The use of top-level collections allows for sharding and scaling the database as the application grows."
   }
 }
-
-    

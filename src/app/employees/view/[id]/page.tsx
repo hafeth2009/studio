@@ -106,6 +106,11 @@ export type Employee = {
     insurancePolicyNumber?: string;
     insuranceExpiryDate?: string;
     insurancePhotoUrl?: string;
+    licenseType?: string;
+    licenseRestrictions?: string;
+    licenseIssueDate?: string;
+    licenseExpiryDate?: string;
+    licensePhotoUrl?: string;
     bankName?: string;
     iban?: string;
     fileNumber?: string;
@@ -332,7 +337,28 @@ export default function ViewEmployeePage() {
                 </Card>
             </TabsContent>
             <TabsContent value="security_card"><p>{t('coming_soon.title')}</p></TabsContent>
-            <TabsContent value="license"><p>{t('coming_soon.title')}</p></TabsContent>
+            <TabsContent value="license">
+                <Card>
+                    <CardHeader><CardTitle>{t('employees_page.view_page.tabs.driving_license')}</CardTitle></CardHeader>
+                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                        <div className='space-y-4'>
+                            <InfoRow label={t('employees_page.license.type')} value={employee.licenseType} />
+                            <InfoRow label={t('employees_page.license.restrictions')} value={employee.licenseRestrictions} />
+                            <InfoRow label={t('employees_page.license.issue_date')} value={employee.licenseIssueDate} />
+                            <InfoRow label={t('employees_page.license.expiry_date')} value={employee.licenseExpiryDate} />
+                        </div>
+                        <div>
+                            {employee.licensePhotoUrl ? (
+                                <Image src={employee.licensePhotoUrl} alt="License Photo" width={300} height={180} className="rounded-md object-contain border" />
+                            ) : (
+                                <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
+                                    <ImageIcon className="size-16 text-muted-foreground" />
+                                </div>
+                            )}
+                        </div>
+                    </CardContent>
+                </Card>
+            </TabsContent>
             <TabsContent value="personal_info"><p>{t('coming_soon.title')}</p></TabsContent>
             <TabsContent value="financial">
                 <Card>
@@ -375,5 +401,3 @@ export default function ViewEmployeePage() {
     </div>
   );
 }
-
-    

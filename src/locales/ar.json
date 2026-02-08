@@ -439,6 +439,14 @@
                 "delete_success_title": "تم حذف الشهادة",
                 "error_title": "حدث خطأ"
             }
+        },
+        "license": {
+            "type": "النوع",
+            "restrictions": "القيود",
+            "issue_date": "تاريخ الإصدار",
+            "expiry_date": "تاريخ الانتهاء",
+            "choose_photo": "اختر صورة",
+            "photo_alt": "صورة رخصة القيادة"
         }
     },
     "attendance_page": {

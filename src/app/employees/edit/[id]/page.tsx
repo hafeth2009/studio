@@ -94,6 +94,11 @@ export type Employee = {
     insurancePolicyNumber?: string;
     insuranceExpiryDate?: string;
     insurancePhotoUrl?: string;
+    licenseType?: string;
+    licenseRestrictions?: string;
+    licenseIssueDate?: string;
+    licenseExpiryDate?: string;
+    licensePhotoUrl?: string;
     bankName?: string;
     iban?: string;
     fileNumber?: string;
@@ -136,6 +141,11 @@ const employeeFormSchema = z.object({
   insuranceProvider: z.string().optional(),
   insurancePolicyNumber: z.string().optional(),
   insuranceExpiryDate: z.string().optional(),
+  // License Tab
+  licenseType: z.string().optional(),
+  licenseRestrictions: z.string().optional(),
+  licenseIssueDate: z.string().optional(),
+  licenseExpiryDate: z.string().optional(),
   // Financial Tab
   bankName: z.string().optional(),
   iban: z.string().optional(),
@@ -162,6 +172,7 @@ export default function EditEmployeePage() {
   const [passportPhotoUrl1, setPassportPhotoUrl1] = useState<string | null>(null);
   const [passportPhotoUrl2, setPassportPhotoUrl2] = useState<string | null>(null);
   const [insurancePhotoUrl, setInsurancePhotoUrl] = useState<string | null>(null);
+  const [licensePhotoUrl, setLicensePhotoUrl] = useState<string | null>(null);
 
   const employeeDocRef = useMemoFirebase(
     () => (firestore && employeeId ? doc(firestore, 'employees', employeeId) : null),
@@ -199,6 +210,10 @@ export default function EditEmployeePage() {
       insuranceProvider: '',
       insurancePolicyNumber: '',
       insuranceExpiryDate: '',
+      licenseType: '',
+      licenseRestrictions: '',
+      licenseIssueDate: '',
+      licenseExpiryDate: '',
       bankName: '',
       iban: '',
       fileNumber: '',
@@ -230,6 +245,8 @@ export default function EditEmployeePage() {
         passportIssueDate: formatDate(employee.passportIssueDate),
         passportExpiryDate: formatDate(employee.passportExpiryDate),
         insuranceExpiryDate: formatDate(employee.insuranceExpiryDate),
+        licenseIssueDate: formatDate(employee.licenseIssueDate),
+        licenseExpiryDate: formatDate(employee.licenseExpiryDate),
         hireDate: formatDate(employee.hireDate),
         endDate: formatDate(employee.endDate),
         dateOfBirth: formatDate(employee.dateOfBirth),
@@ -240,6 +257,7 @@ export default function EditEmployeePage() {
       if (employee.passportPhotoUrl1) setPassportPhotoUrl1(employee.passportPhotoUrl1);
       if (employee.passportPhotoUrl2) setPassportPhotoUrl2(employee.passportPhotoUrl2);
       if (employee.insurancePhotoUrl) setInsurancePhotoUrl(employee.insurancePhotoUrl);
+      if (employee.licensePhotoUrl) setLicensePhotoUrl(employee.licensePhotoUrl);
     }
   }, [employee, form]);
 
@@ -268,6 +286,7 @@ export default function EditEmployeePage() {
       dataToSave.passportPhotoUrl1 = (passportPhotoUrl1 && !passportPhotoUrl1.startsWith('data:')) ? passportPhotoUrl1 : null;
       dataToSave.passportPhotoUrl2 = (passportPhotoUrl2 && !passportPhotoUrl2.startsWith('data:')) ? passportPhotoUrl2 : null;
       dataToSave.insurancePhotoUrl = (insurancePhotoUrl && !insurancePhotoUrl.startsWith('data:')) ? insurancePhotoUrl : null;
+      dataToSave.licensePhotoUrl = (licensePhotoUrl && !licensePhotoUrl.startsWith('data:')) ? licensePhotoUrl : null;
 
       Object.keys(dataToSave).forEach(key => {
         if (dataToSave[key] === undefined) {
@@ -607,6 +626,28 @@ export default function EditEmployeePage() {
                             </div>
                             <Label htmlFor="insurance-photo-upload" className={cn(buttonVariants({ variant: 'outline' }), 'cursor-pointer')}><FilePen className="me-2" />{t('employees_page.add_page.insurance.choose_photo')}</Label>
                             <Input id="insurance-photo-upload" type="file" accept="image/*" onChange={handleFileChange(setInsurancePhotoUrl)} className="sr-only" />
+                        </div>
+                    </div>
+                </CardContent>
+                </Card>
+            </TabsContent>
+             <TabsContent value="license">
+                <Card>
+                <CardHeader><CardTitle>{t('employees_page.add_page.tabs.license')}</CardTitle></CardHeader>
+                <CardContent className="p-6">
+                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                        <div className="space-y-6">
+                            <FormField control={form.control} name="licenseType" render={({ field }) => ( <FormItem> <FormLabel>{t('employees_page.license.type')}</FormLabel> <FormControl> <Input {...field} value={field.value || ''}/> </FormControl> <FormMessage /> </FormItem> )}/>
+                            <FormField control={form.control} name="licenseRestrictions" render={({ field }) => ( <FormItem> <FormLabel>{t('employees_page.license.restrictions')}</FormLabel> <FormControl> <Input {...field} value={field.value || ''}/> </FormControl> <FormMessage /> </FormItem> )}/>
+                            <FormField control={form.control} name="licenseIssueDate" render={({ field }) => ( <FormItem> <FormLabel>{t('employees_page.license.issue_date')}</FormLabel> <FormControl> <Input type="date" {...field} value={field.value || ''}/> </FormControl> <FormMessage /> </FormItem> )}/>
+                            <FormField control={form.control} name="licenseExpiryDate" render={({ field }) => ( <FormItem> <FormLabel>{t('employees_page.license.expiry_date')}</FormLabel> <FormControl> <Input type="date" {...field} value={field.value || ''}/> </FormControl> <FormMessage /> </FormItem> )}/>
+                        </div>
+                        <div className="flex flex-col items-center justify-center gap-4">
+                            <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
+                            {licensePhotoUrl ? ( <Image src={licensePhotoUrl} alt={t('employees_page.license.photo_alt')} fill className="object-contain rounded-md" /> ) : ( <ImageIcon className="size-16 text-muted-foreground" /> )}
+                            </div>
+                            <Label htmlFor="license-photo-upload" className={cn(buttonVariants({ variant: 'outline' }), 'cursor-pointer')}><FilePen className="me-2" />{t('employees_page.license.choose_photo')}</Label>
+                            <Input id="license-photo-upload" type="file" accept="image/*" onChange={handleFileChange(setLicensePhotoUrl)} className="sr-only" />
                         </div>
                     </div>
                 </CardContent>

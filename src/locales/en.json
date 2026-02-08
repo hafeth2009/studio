@@ -439,6 +439,14 @@
                 "delete_success_title": "Certificate Deleted",
                 "error_title": "An error occurred"
             }
+        },
+        "license": {
+            "type": "Type",
+            "restrictions": "Restrictions",
+            "issue_date": "Issue Date",
+            "expiry_date": "Expiry Date",
+            "choose_photo": "Choose Photo",
+            "photo_alt": "Driving License Photo"
         }
     },
     "attendance_page": {

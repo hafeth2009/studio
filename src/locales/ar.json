@@ -365,7 +365,7 @@
         }
     },
     "attendance_page": {
-        "title": "الحضور والإنصراف",
+        "title": "الحضور والانصراف",
         "add_record": "إضافة سجل",
         "print": "طباعة",
         "filters": {

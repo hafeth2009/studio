@@ -64,7 +64,8 @@
         "daily_program_setup": "اعداد البرنامج اليومي",
         "daily_program_reports": "تقارير الفصل",
         "extracts_list": "قائمة المستخلصات",
-        "extracts_add": "اضافة مستخلص"
+        "extracts_add": "اضافة مستخلص",
+        "extracts_under_procedure": "تحت الإجراء"
     },
     "header": {
         "search_placeholder": "بحث...",
@@ -76,7 +77,19 @@
         "settings": "الإعدادات",
         "logout": "تسجيل الخروج",
         "notifications": "الإشعارات",
-        "view_all_notifications": "عرض كل الإشعارات"
+        "view_all_notifications": "عرض كل الإشعارات",
+        "change_password": "تغيير كلمة المرور",
+        "online_users": "المستخدمون المتصلون",
+        "change_password_page": {
+            "current_password": "كلمة المرور الحالية",
+            "new_password": "كلمة مرور جديدة",
+            "confirm_password": "تأكيد كلمة المرور",
+            "toast": {
+                "success_title": "تم تغيير كلمة المرور",
+                "success_description": "تم تحديث كلمة المرور الخاصة بك بنجاح.",
+                "error_title": "خطأ في تغيير كلمة المرور"
+            }
+        }
     },
     "sidebar": {
         "collapse": "طي",

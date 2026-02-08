@@ -28,6 +28,7 @@ import {
   Award,
   BookCopy,
   FileText,
+  Lock,
 } from 'lucide-react';
 import {
   SidebarMenu,
@@ -134,6 +135,7 @@ const navItems = [
       { href: '/settings/cities', labelKey: 'cities' },
       { href: '/settings/banks', labelKey: 'banks' },
       { href: '/settings/leaves', labelKey: 'leaves' },
+      { href: '/settings/change-password', labelKey: 'change_password', icon: Lock },
     ],
   },
 ];
@@ -204,6 +206,7 @@ export function Nav() {
                             isActive={isSubItemActive}
                           >
                             <Link href={subItem.href}>
+                              {subItem.icon && <subItem.icon />}
                               {t(`nav.${subItem.labelKey}`)}
                             </Link>
                           </SidebarMenuSubButton>

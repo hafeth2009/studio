@@ -239,20 +239,22 @@ export function UserNav() {
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
+            <Link href={`/employees/view/${user.uid}`}>
+              <UserIcon className="me-2 h-4 w-4" />
+              <span>{t('user_menu.profile')}</span>
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
             <Link href="/settings">
               <Settings className="me-2 h-4 w-4" />
               <span>{t('user_menu.settings')}</span>
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
-            <Link href="/settings">
-              <UserIcon className="me-2 h-4 w-4" />
-              <span>{t('user_menu.profile')}</span>
+            <Link href="/settings/change-password">
+                <Lock className="me-2 h-4 w-4" />
+                <span>{t('user_menu.change_password')}</span>
             </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <Lock className="me-2 h-4 w-4" />
-            <span>{t('user_menu.change_password')}</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={handleLogout}>

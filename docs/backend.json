@@ -279,6 +279,32 @@
             "type": "string"
           },
           "description": "A list of permission keys granted to the employee."
+        },
+        "fileNumber": {
+          "type": "string",
+          "description": "Employee's file number."
+        },
+        "hireDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The date the employee was hired."
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The end of service date for the employee."
+        },
+        "isSeconded": {
+          "type": "boolean",
+          "description": "Whether the employee is seconded."
+        },
+        "secondmentEntity": {
+          "type": "string",
+          "description": "The entity to which the employee is seconded."
+        },
+        "username": {
+          "type": "string",
+          "description": "The employee's username for the system."
         }
       },
       "required": [

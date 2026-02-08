@@ -57,6 +57,7 @@ import Image from 'next/image';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { Textarea } from '@/components/ui/textarea';
+import { Checkbox } from '@/components/ui/checkbox';
 
 const employeeFormSchema = z.object({
   nameAr: z.string().min(1, { message: 'الاسم بالعربي مطلوب' }),
@@ -93,6 +94,13 @@ const employeeFormSchema = z.object({
   // Financial Tab
   bankName: z.string().optional(),
   iban: z.string().optional(),
+  // Job Data
+  fileNumber: z.string().optional(),
+  hireDate: z.string().optional(),
+  endDate: z.string().optional(),
+  isSeconded: z.boolean().default(false),
+  secondmentEntity: z.string().optional(),
+  username: z.string().optional(),
 });
 
 type EmployeeFormData = z.infer<typeof employeeFormSchema>;
@@ -140,6 +148,12 @@ export default function AddEmployeePage() {
       insuranceExpiryDate: '',
       bankName: '',
       iban: '',
+      fileNumber: '',
+      hireDate: '',
+      endDate: '',
+      isSeconded: false,
+      secondmentEntity: '',
+      username: '',
     },
   });
   
@@ -555,6 +569,25 @@ export default function AddEmployeePage() {
                                 )}
                                 />
                         </div>
+                    </CardContent>
+                </Card>
+            </TabsContent>
+            <TabsContent value="job">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>{t('employees_page.add_page.tabs.job_data')}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-6">
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                        <FormField control={form.control} name="fileNumber" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.job_data.file_number')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="username" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.job_data.username')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="hireDate" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.job_data.hire_date')}</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="endDate" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.job_data.end_date')}</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                        <div className="flex items-center space-x-2 pt-6">
+                           <FormField control={form.control} name="isSeconded" render={({ field }) => ( <FormItem className="flex flex-row items-center space-x-3 space-y-0 rtl:space-x-reverse"><FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl><FormLabel className="font-normal">{t('employees_page.job_data.is_seconded')}</FormLabel></FormItem>)} />
+                        </div>
+                        <FormField control={form.control} name="secondmentEntity" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.job_data.secondment_entity')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    </div>
                     </CardContent>
                 </Card>
             </TabsContent>

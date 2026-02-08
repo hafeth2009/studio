@@ -107,6 +107,12 @@ export type Employee = {
     insurancePhotoUrl?: string;
     bankName?: string;
     iban?: string;
+    fileNumber?: string;
+    hireDate?: string;
+    endDate?: string;
+    isSeconded?: boolean;
+    secondmentEntity?: string;
+    username?: string;
   };
 
 export default function ViewEmployeePage() {
@@ -328,7 +334,25 @@ export default function ViewEmployeePage() {
             <TabsContent value="license"><p>{t('coming_soon.title')}</p></TabsContent>
             <TabsContent value="personal_info"><p>{t('coming_soon.title')}</p></TabsContent>
             <TabsContent value="financial"><p>{t('coming_soon.title')}</p></TabsContent>
-            <TabsContent value="job_data"><p>{t('coming_soon.title')}</p></TabsContent>
+            <TabsContent value="job_data">
+                 <Card>
+                    <CardHeader><CardTitle>{t('employees_page.view_page.tabs.job_data')}</CardTitle></CardHeader>
+                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                        <div className='space-y-4'>
+                            <InfoRow label={t('employees_page.job_data.employee_number')} value={employee.employeeNumber} />
+                            <InfoRow label={t('employees_page.job_data.status')} value={employee.status === 'Active' ? t('yes') : t('no')} />
+                            <InfoRow label={t('employees_page.job_data.is_seconded')} value={employee.isSeconded ? t('yes') : t('no')} />
+                            <InfoRow label={t('employees_page.job_data.username')} value={employee.username} />
+                        </div>
+                         <div className='space-y-4'>
+                            <InfoRow label={t('employees_page.job_data.file_number')} value={employee.fileNumber} />
+                            <InfoRow label={t('employees_page.job_data.hire_date')} value={employee.hireDate} />
+                             <InfoRow label={t('employees_page.job_data.end_date')} value={employee.endDate} />
+                            <InfoRow label={t('employees_page.job_data.secondment_entity')} value={employee.secondmentEntity} />
+                        </div>
+                    </CardContent>
+                </Card>
+            </TabsContent>
             <TabsContent value="certificates"><p>{t('coming_soon.title')}</p></TabsContent>
             <TabsContent value="dependents"><p>{t('coming_soon.title')}</p></TabsContent>
             <TabsContent value="documents"><p>{t('coming_soon.title')}</p></TabsContent>

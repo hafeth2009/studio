@@ -374,7 +374,7 @@
                 "industrial_security_card": "بطاقة الامن الصناعي",
                 "driving_license": "رخصة القيادة",
                 "personal_info": "معلومات شخصية",
-                "financial": "المعلومات المالية",
+                "financial_info": "المعلومات المالية",
                 "certificates_courses": "الشهادات والدورات",
                 "dependents": "التابعين",
                 "important_docs": "مستندات مهمة",
@@ -394,6 +394,16 @@
                 "success_title": "تم تحديث الصلاحيات",
                 "success_description": "تم تحديث صلاحيات الموظف بنجاح."
             }
+        },
+        "job_data": {
+            "employee_number": "الرقم الوظيفي",
+            "file_number": "رقم الملف",
+            "status": "الموظف على رأس عمله",
+            "hire_date": "تاريخ التعيين",
+            "end_date": "تاريخ انهاء الخدمات",
+            "is_seconded": "موظف منتدب",
+            "secondment_entity": "جهة الانتداب",
+            "username": "اسم المستخدم"
         }
     },
     "attendance_page": {
@@ -480,5 +490,7 @@
         "measurements": "المقايسات",
         "settings": "الاعدادات",
         "work_program": "برنامج العمل"
-    }
+    },
+    "yes": "نعم",
+    "no": "لا"
 }

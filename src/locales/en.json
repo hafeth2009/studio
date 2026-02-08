@@ -394,6 +394,16 @@
                 "success_title": "Permissions Updated",
                 "success_description": "The employee's permissions have been successfully updated."
             }
+        },
+        "job_data": {
+            "employee_number": "Employee Number",
+            "file_number": "File Number",
+            "status": "Is Active Employee",
+            "hire_date": "Hire Date",
+            "end_date": "End of Service Date",
+            "is_seconded": "Is Seconded",
+            "secondment_entity": "Secondment Entity",
+            "username": "Username"
         }
     },
     "attendance_page": {
@@ -480,5 +490,7 @@
         "measurements": "Measurements",
         "settings": "Settings",
         "work_program": "Work Program"
-    }
+    },
+    "yes": "Yes",
+    "no": "No"
 }

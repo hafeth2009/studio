@@ -326,6 +326,7 @@
             "loading": "جاري تحميل بيانات الموظف..."
         },
         "view_page": {
+            "permissions": "الصلاحيات",
             "loading": "جاري تحميل الملف الشخصي للموظف...",
             "not_found": "لم يتم العثور على الموظف.",
             "back_to_employees": "العودة إلى قائمة الموظفين",
@@ -346,15 +347,25 @@
             "status": "الحالة",
             "tabs": {
                 "job_data": "بيانات الوظيفة",
-                "contact": "التواصل والعنوان",
-                "identity_docs": "الهوية والمستندات",
+                "contact": "التواصل",
+                "residence_id": "الاقامة / بطاقة الاحوال",
                 "passport": "جواز السفر",
-                "financial_info": "المعلومات المالية"
+                "insurance_data": "بيانات التأمين",
+                "industrial_security_card": "بطاقة الامن الصناعي",
+                "driving_license": "رخصة القيادة",
+                "personal_info": "معلومات شخصية",
+                "financial_info": "معلومات مالية",
+                "certificates_courses": "الشهادات والدورات",
+                "dependents": "التابعين",
+                "important_docs": "مستندات مهمة",
+                "attachments": "مرفقات",
+                "identity_docs": "الهوية والمستندات",
+                "financial": "المعلومات المالية"
             }
         }
     },
     "attendance_page": {
-        "title": "الحضور والانصراف",
+        "title": "الحضور والإنصراف",
         "add_record": "إضافة سجل",
         "print": "طباعة",
         "filters": {

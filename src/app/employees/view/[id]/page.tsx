@@ -18,46 +18,51 @@ import { useLocale } from '@/hooks/use-locale';
 import {
   Home,
   LoaderCircle,
-  Mail,
-  Phone,
-  Briefcase,
-  Users,
-  MapPin,
   FilePen,
   Trash2,
-  Sparkles,
-  Fingerprint,
   Building,
-  Globe,
-  Contact,
+  MapPin,
   Calendar,
-  CreditCard,
-  HeartPulse,
-  CircleDollarSign,
+  Hourglass,
+  Tag,
+  List,
+  CheckCircle,
+  Wrench,
+  Printer,
+  FileText,
+  BookUser,
+  Shield,
+  Key,
+  GraduationCap,
+  Paperclip,
+  GitBranch,
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { getQualificationSummary } from '@/app/actions';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import * as React from 'react';
-import { Badge } from '@/components/ui/badge';
+import type { Measurement } from '@/app/projects/page';
+import { ProgressCircle } from '@/components/ui/progress-circle';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 
-function DetailItem({ label, value, icon }: { label: string; value?: string | number | null; icon: React.ElementType }) {
+function DetailItem({ label, value, icon }: { label: string; value?: string | number | null; icon?: React.ElementType }) {
     const Icon = icon;
     if (!value && typeof value !== 'number') return null;
     return (
-      <div className="flex items-start gap-4">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-            <Icon className="size-5" />
-        </div>
-        <div>
-          <p className="text-sm text-muted-foreground">{label}</p>
-          <p className="font-semibold">{value}</p>
+      <div className="flex items-start gap-2">
+        {Icon && <Icon className="size-4 text-muted-foreground mt-1" />}
+        <div className="grid gap-1">
+          <p className="text-sm font-semibold">{label}</p>
+          <p className="text-sm text-muted-foreground">{value}</p>
         </div>
       </div>
     );
   }
+  
+  const InfoField = ({ label, value }: { label: string; value?: string | number | null }) => (
+    <div>
+        <p className="text-sm text-muted-foreground">{label}:</p>
+        <p className="font-semibold">{value || 'N/A'}</p>
+    </div>
+  );
 
 export type Employee = {
     nameAr: string;
@@ -95,35 +100,11 @@ export default function ViewEmployeePage() {
   const { toast } = useToast();
   const employeeId = params.id as string;
   
-  const [summary, setSummary] = React.useState('');
-  const [isLoadingSummary, setIsLoadingSummary] = React.useState(false);
-
   const employeeDocRef = useMemoFirebase(
     () => (firestore && employeeId ? doc(firestore, 'employees', employeeId) : null),
     [firestore, employeeId]
   );
   const { data: employee, isLoading } = useDoc<Employee>(employeeDocRef);
-
-  const handleGenerateSummary = async () => {
-    setIsLoadingSummary(true);
-    setSummary('');
-    const result = await getQualificationSummary(employeeId);
-    setIsLoadingSummary(false);
-
-    if (result.success && result.summary) {
-      setSummary(result.summary);
-      toast({
-        title: t('employees_page.view_page.toast.summary_success_title'),
-        description: t('employees_page.view_page.toast.summary_success_description'),
-      });
-    } else {
-      toast({
-        variant: 'destructive',
-        title: t('employees_page.view_page.toast.summary_error_title'),
-        description: result.error,
-      });
-    }
-  };
 
   const handleDelete = async () => {
     if (!employeeDocRef) return;
@@ -162,165 +143,109 @@ export default function ViewEmployeePage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <header>
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link href="/" className="flex items-center gap-2">
-                  <Home className="size-4" />
-                  {t('nav.main_screen')}
-                </Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link href="/employees">{t('nav.employees')}</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{employee.nameAr}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </header>
+    <div className="flex flex-col gap-4">
+        <header className="flex flex-wrap items-center justify-between gap-4">
+            <h1 className="text-2xl font-bold text-primary">
+                {employee.nameAr} <span className="text-muted-foreground">&raquo;</span> {employee.nameEn}
+            </h1>
+            <div className="flex items-center gap-2">
+                <Button variant="outline" asChild><Link href="/"><Home /></Link></Button>
+                <Button variant="outline" asChild><Link href={`/employees/edit/${employeeId}`}><FilePen /></Link></Button>
+                <Button variant="outline"><Printer /></Button>
+                <Button className="bg-red-500 text-white hover:bg-red-600">{t('nav.leaves')}</Button>
+                <Button className="bg-blue-500 text-white hover:bg-blue-600">{t('nav.evaluations')}</Button>
+                <Button className="bg-yellow-500 text-white hover:bg-yellow-600">{t('employees_page.view_page.permissions')}</Button>
+            </div>
+        </header>
 
       <Card>
-        <CardContent className="p-6 flex flex-col md:flex-row items-center gap-6">
-             <Image
-                src={employee.photoUrl || `https://picsum.photos/seed/${employee.id}/200`}
-                alt={employee.nameEn}
-                width={128}
-                height={128}
-                className="rounded-full object-cover size-32 border-4 border-muted"
-            />
-            <div className="flex-1 text-center md:text-start">
-                <Badge variant={employee.status === 'Active' ? 'default' : 'secondary'} className="mb-2">{employee.status}</Badge>
-                <h1 className="text-3xl font-bold font-headline">{employee.nameAr}</h1>
-                <p className="text-lg text-muted-foreground">{employee.nameEn}</p>
-                <p className="text-lg text-primary font-medium">{employee.jobTitle}</p>
-                {employee.employeeNumber && <p className="text-sm text-muted-foreground">#{employee.employeeNumber}</p>}
+        <CardContent className="p-6 grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div className="flex items-center justify-center md:col-span-1">
+                 <Image
+                    src={employee.photoUrl || `https://picsum.photos/seed/${employee.id}/200`}
+                    alt={employee.nameEn}
+                    width={150}
+                    height={150}
+                    className="rounded-md object-cover border"
+                />
             </div>
-             <div className="flex w-full shrink-0 flex-col gap-2 md:w-auto">
-                <Button asChild>
-                    <Link href={`/employees/edit/${employee.id}`}>
-                        <FilePen className="me-2"/>
-                        {t('employees_page.view_page.edit_button')}
-                    </Link>
-                </Button>
-                <Button variant="destructive" onClick={handleDelete}>
-                    <Trash2 className="me-2"/>
-                    {t('employees_page.view_page.delete_button')}
-                </Button>
+            <div className="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                <InfoField label={t('employees_page.add_page.form.name_ar')} value={employee.nameAr} />
+                <InfoField label={t('employees_page.add_page.form.name_en')} value={employee.nameEn} />
+                <InfoField label={t('employees_page.add_page.form.branch')} value={employee.branch} />
+                <InfoField label={t('employees_page.add_page.form.department')} value={employee.department} />
+                <InfoField label={t('employees_page.add_page.form.team')} value={employee.team} />
+                <InfoField label={t('employees_page.add_page.form.job_title')} value={employee.jobTitle} />
             </div>
         </CardContent>
       </Card>
       
-      <Tabs defaultValue="job_info">
-        <TabsList className="grid w-full grid-cols-1 md:w-auto md:grid-cols-5">
-            <TabsTrigger value="job_info"><Briefcase className="me-2"/>{t('employees_page.view_page.tabs.job_data')}</TabsTrigger>
-            <TabsTrigger value="contact"><Contact className="me-2"/>{t('employees_page.view_page.tabs.contact')}</TabsTrigger>
-            <TabsTrigger value="identity"><Fingerprint className="me-2"/>{t('employees_page.view_page.tabs.identity_docs')}</TabsTrigger>
+      <Tabs defaultValue="contact" dir={t('dir')}>
+        <TabsList className="flex flex-wrap h-auto">
+            <TabsTrigger value="contact"><Mail className="me-2"/>{t('employees_page.view_page.tabs.contact')}</TabsTrigger>
+            <TabsTrigger value="residence"><FileText className="me-2"/>{t('employees_page.view_page.tabs.residence_id')}</TabsTrigger>
             <TabsTrigger value="passport"><CreditCard className="me-2"/>{t('employees_page.add_page.tabs.passport')}</TabsTrigger>
-            <TabsTrigger value="financial"><CircleDollarSign className="me-2"/>{t('employees_page.add_page.tabs.financial_info')}</TabsTrigger>
+            <TabsTrigger value="insurance"><HeartPulse className="me-2"/>{t('employees_page.view_page.tabs.insurance_data')}</TabsTrigger>
+            <TabsTrigger value="security_card"><Shield className="me-2"/>{t('employees_page.view_page.tabs.industrial_security_card')}</TabsTrigger>
+            <TabsTrigger value="license"><Car className="me-2"/>{t('employees_page.view_page.tabs.driving_license')}</TabsTrigger>
+            <TabsTrigger value="personal_info"><UserIcon className="me-2"/>{t('employees_page.view_page.tabs.personal_info')}</TabsTrigger>
+            <TabsTrigger value="financial"><CircleDollarSign className="me-2"/>{t('employees_page.view_page.tabs.financial_info')}</TabsTrigger>
+            <TabsTrigger value="job_data"><Briefcase className="me-2"/>{t('employees_page.view_page.tabs.job_data')}</TabsTrigger>
+            <TabsTrigger value="certificates"><GraduationCap className="me-2"/>{t('employees_page.view_page.tabs.certificates_courses')}</TabsTrigger>
+            <TabsTrigger value="dependents"><Users className="me-2"/>{t('employees_page.view_page.tabs.dependents')}</TabsTrigger>
+            <TabsTrigger value="documents"><BookUser className="me-2"/>{t('employees_page.view_page.tabs.important_docs')}</TabsTrigger>
+            <TabsTrigger value="attachments"><Paperclip className="me-2"/>{t('employees_page.view_page.tabs.attachments')}</TabsTrigger>
         </TabsList>
-        <TabsContent value="job_info">
+        <TabsContent value="contact">
             <Card>
-                 <CardHeader>
-                    <CardTitle>{t('employees_page.view_page.job_info_title')}</CardTitle>
-                </CardHeader>
-                <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <DetailItem label={t('employees_page.add_page.form.branch')} value={employee.branch} icon={Building} />
-                    <DetailItem label={t('employees_page.add_page.form.department')} value={employee.department} icon={Briefcase} />
-                    <DetailItem label={t('employees_page.add_page.form.team')} value={employee.team} icon={Users} />
+                <CardContent className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <InfoField label={t('employees_page.add_page.contact.mobile')} value={employee.mobile} />
+                    <InfoField label={t('employees_page.add_page.contact.phone')} value={employee.phone} />
+                    <InfoField label={t('employees_page.add_page.contact.email')} value={employee.email} />
+                    <InfoField label={t('employees_page.add_page.contact.neighborhood')} value={employee.neighborhood} />
+                    <InfoField label={t('employees_page.add_page.contact.city')} value={employee.city} />
+                    <InfoField label={t('employees_page.add_page.contact.street')} value={employee.street} />
+                    <InfoField label={t('employees_page.add_page.contact.address')} value={employee.address} />
                 </CardContent>
             </Card>
         </TabsContent>
-         <TabsContent value="contact">
-            <Card>
-                <CardHeader>
-                    <CardTitle>{t('employees_page.view_page.contact_info_title')}</CardTitle>
-                </CardHeader>
-                <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <DetailItem label={t('employees_page.add_page.contact.mobile')} value={employee.mobile} icon={Phone} />
-                    <DetailItem label={t('employees_page.add_page.contact.phone')} value={employee.phone} icon={Phone} />
-                    <DetailItem label={t('employees_page.add_page.contact.email')} value={employee.email} icon={Mail} />
-                    <DetailItem label={t('employees_page.add_page.contact.city')} value={employee.city} icon={MapPin} />
-                    <DetailItem label={t('employees_page.add_page.contact.neighborhood')} value={employee.neighborhood} icon={MapPin} />
-                    <DetailItem label={t('employees_page.add_page.contact.street')} value={employee.street} icon={MapPin} />
-                    <DetailItem label={t('employees_page.add_page.contact.address')} value={employee.address} icon={MapPin} />
-                </CardContent>
-            </Card>
+         <TabsContent value="residence">
+            <Card><CardContent className="p-6">{t('coming_soon.title')}</CardContent></Card>
         </TabsContent>
-         <TabsContent value="identity">
-            <div className="grid gap-6">
-                <Card>
-                    <CardHeader>
-                        <CardTitle>{t('employees_page.view_page.identity_info_title')}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <DetailItem label={t('employees_page.add_page.form.identity_number')} value={employee.identityNumber} icon={Fingerprint} />
-                        <DetailItem label={t('employees_page.add_page.form.nationality')} value={employee.nationality} icon={Globe} />
-                        <DetailItem label={t('auth.dob_label')} value={employee.dateOfBirth} icon={Calendar} />
-                        <DetailItem label={t('employees_page.add_page.insurance.provider')} value={employee.insuranceProvider} icon={HeartPulse} />
-                        <DetailItem label={t('employees_page.add_page.insurance.policy_number')} value={employee.insurancePolicyNumber} icon={HeartPulse} />
-                    </CardContent>
-                </Card>
-                 <Card>
-                    <CardHeader>
-                        <CardTitle className="font-headline">{t('employees_page.view_page.ai_summary_title')}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <Button onClick={handleGenerateSummary} disabled={isLoadingSummary}>
-                            {isLoadingSummary ? (
-                                <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
-                            ) : (
-                                <Sparkles className="mr-2 h-4 w-4" />
-                            )}
-                            {isLoadingSummary ? t('employees_page.view_page.generating_summary') : t('employees_page.view_page.generate_summary')}
-                        </Button>
-
-                        {summary && (
-                        <Alert>
-                            <Sparkles className="h-4 w-4" />
-                            <AlertTitle className="font-headline">{t('employees_page.view_page.ai_summary_title')}</AlertTitle>
-                            <AlertDescription className="font-code whitespace-pre-wrap text-sm">
-                            {summary}
-                            </AlertDescription>
-                        </Alert>
-                        )}
-                    </CardContent>
-                </Card>
-            </div>
+        <TabsContent value="passport">
+            <Card><CardContent className="p-6">{t('coming_soon.title')}</CardContent></Card>
         </TabsContent>
-         <TabsContent value="passport">
-            <Card>
-                <CardHeader>
-                    <CardTitle>{t('employees_page.add_page.tabs.passport')}</CardTitle>
-                </CardHeader>
-                <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <DetailItem label={t('employees_page.add_page.passport.number')} value={employee.passportNumber} icon={CreditCard} />
-                    <DetailItem label={t('employees_page.add_page.passport.expiry')} value={employee.passportExpiryDate} icon={Calendar} />
-                </CardContent>
-            </Card>
+         <TabsContent value="insurance">
+            <Card><CardContent className="p-6">{t('coming_soon.title')}</CardContent></Card>
+        </TabsContent>
+        <TabsContent value="security_card">
+            <Card><CardContent className="p-6">{t('coming_soon.title')}</CardContent></Card>
+        </TabsContent>
+        <TabsContent value="license">
+            <Card><CardContent className="p-6">{t('coming_soon.title')}</CardContent></Card>
+        </TabsContent>
+         <TabsContent value="personal_info">
+            <Card><CardContent className="p-6">{t('coming_soon.title')}</CardContent></Card>
         </TabsContent>
          <TabsContent value="financial">
-            <Card>
-                <CardHeader>
-                    <CardTitle>{t('employees_page.add_page.tabs.financial_info')}</CardTitle>
-                </CardHeader>
-                <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <DetailItem label={t('employees_page.add_page.financial.bank_name')} value={employee.bankName} icon={Building} />
-                    <DetailItem label={t('employees_page.add_page.financial.iban')} value={employee.iban} icon={CreditCard} />
-                </CardContent>
-            </Card>
+            <Card><CardContent className="p-6">{t('coming_soon.title')}</CardContent></Card>
+        </TabsContent>
+        <TabsContent value="job_data">
+            <Card><CardContent className="p-6">{t('coming_soon.title')}</CardContent></Card>
+        </TabsContent>
+        <TabsContent value="certificates">
+            <Card><CardContent className="p-6">{t('coming_soon.title')}</CardContent></Card>
+        </TabsContent>
+        <TabsContent value="dependents">
+            <Card><CardContent className="p-6">{t('coming_soon.title')}</CardContent></Card>
+        </TabsContent>
+        <TabsContent value="documents">
+            <Card><CardContent className="p-6">{t('coming_soon.title')}</CardContent></Card>
+        </TabsContent>
+        <TabsContent value="attachments">
+            <Card><CardContent className="p-6">{t('coming_soon.title')}</CardContent></Card>
         </TabsContent>
       </Tabs>
     </div>
   );
 }
-
-    

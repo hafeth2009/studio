@@ -125,14 +125,15 @@ service cloud.firestore {
      * @description Stores employee data.
      * @path /employees/{employeeId}
      * @allow (get, list) Any user, signed in or not, can read employee data.
-     * @allow (create, update, delete) Any signed-in user can manage employee records. Admins also have full access.
-     * @deny (create) An unauthenticated user attempts to create an employee record.
-     * @principle Allows public read for general access but requires authentication for any modification.
+     * @allow (create) Any signed-in user can create an employee record (e.g., for signup).
+     * @allow (update, delete) Only the employee themselves or an admin can modify the record.
+     * @deny (update) A regular user tries to update another user's profile.
+     * @principle Enhances security by restricting write access to the document owner or an admin.
      */
     match /employees/{employeeId} {
       allow get, list: if true;
       allow create: if isSignedIn() || isAdmin();
-      allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
+      allow update, delete: if (isOwner(employeeId) || isAdmin()) && resourceExists();
     }
 
     /**

@@ -1792,5 +1792,28 @@
                 "success_description": "The bank data has been successfully updated."
             }
         }
+    },
+    "company_information_page": {
+        "title": "Company Information",
+        "tabs": {
+            "company_info": "Company Information",
+            "contact_info": "Contact Information"
+        },
+        "form": {
+            "company_name": "Company Name",
+            "address": "Address",
+            "neighborhood": "Neighborhood",
+            "contractor_number": "Contractor Number",
+            "cr_number": "Commercial Registration",
+            "city": "City",
+            "street": "Street",
+            "phone": "Phone Number",
+            "email": "Email Address",
+            "save_button": "Save Changes"
+        },
+        "toast": {
+            "success_title": "Information Updated",
+            "success_description": "Company information has been updated successfully."
+        }
     }
 }

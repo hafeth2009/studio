@@ -1804,5 +1804,28 @@
                 "success_description": "تم تحديث بيانات البنك بنجاح."
             }
         }
+    },
+    "company_information_page": {
+        "title": "معلومات الشركة",
+        "tabs": {
+            "company_info": "معلومات الشركة",
+            "contact_info": "معلومات التواصل"
+        },
+        "form": {
+            "company_name": "اسم الشركة",
+            "address": "العنوان",
+            "neighborhood": "الحي",
+            "contractor_number": "رقم المقاول",
+            "cr_number": "السجل التجاري",
+            "city": "المدينة",
+            "street": "الشارع",
+            "phone": "رقم الهاتف",
+            "email": "البريد الإلكتروني",
+            "save_button": "حفظ التغييرات"
+        },
+        "toast": {
+            "success_title": "تم تحديث المعلومات",
+            "success_description": "تم تحديث معلومات الشركة بنجاح."
+        }
     }
 }

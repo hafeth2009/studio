@@ -27,7 +27,7 @@
         "covenants_properties": "العهد والممتلكات",
         "company_vehicles": "مركبات الشركة",
         "company_branches": "فروع الشركة",
-        "attendance_absence": "الحاضر والغياب",
+        "attendance_absence": "الحضور والغياب",
         "company_departments": "أقسام الشركة",
         "teams": "الفرق",
         "job_titles": "المسميات الوظيفية",
@@ -339,7 +339,7 @@
         }
     },
     "attendance_page": {
-        "title": "الحاضر والغياب",
+        "title": "الحضور والغياب",
         "add_record": "إضافة سجل",
         "print": "طباعة",
         "filters": {
@@ -1675,6 +1675,46 @@
             "toast": {
                 "success_title": "تم تحديث نوع الإجازة",
                 "success_description": "تم تحديث نوع الإجازة بنجاح."
+            }
+        }
+    },
+    "unified_contract_page": {
+        "title": "العقد الموحد",
+        "add_button": "إضافة عقد",
+        "table": {
+            "name": "اسم العقد",
+            "number": "رقم العقد",
+            "actions": "الإجراءات"
+        },
+        "no_data": "لا توجد عقود.",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذا العقد؟",
+        "delete_toast": {
+            "success_title": "تم حذف العقد",
+            "success_description": "تم حذف العقد بنجاح."
+        },
+        "add_page": {
+            "title": "إضافة عقد موحد جديد",
+            "breadcrumb": "إضافة عقد",
+            "form": {
+                "name": "اسم العقد",
+                "name_placeholder": "أدخل اسم العقد",
+                "number": "رقم العقد",
+                "number_placeholder": "أدخل رقم العقد",
+                "save_button": "حفظ",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة العقد",
+                "success_description": "تمت إضافة العقد الجديد بنجاح."
+            }
+        },
+        "edit_page": {
+            "title": "تعديل العقد الموحد",
+            "breadcrumb": "تعديل",
+            "loading": "جاري تحميل بيانات العقد...",
+            "toast": {
+                "success_title": "تم تحديث العقد",
+                "success_description": "تم تحديث بيانات العقد بنجاح."
             }
         }
     }

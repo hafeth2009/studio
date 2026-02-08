@@ -497,6 +497,18 @@ service cloud.firestore {
         allow read, write: if isSignedIn() || isAdmin();
       }
     }
+    
+    match /events/{eventId} {
+      allow read, write: if isSignedIn() || isAdmin();
+    }
+
+    match /importantLinks/{linkId} {
+      allow read, write: if isSignedIn() || isAdmin();
+    }
+
+    match /unifiedContracts/{contractId} {
+        allow read, write: if isSignedIn() || isAdmin();
+    }
 
 
     // -------------------------------------------------------------------------

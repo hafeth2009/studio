@@ -1388,6 +1388,70 @@
       "required": [
         "name"
       ]
+    },
+    "Event": {
+      "title": "Event",
+      "type": "object",
+      "description": "Represents an event in the agenda.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the event."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "The date of the event."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the event."
+        }
+      },
+      "required": [
+        "title",
+        "date"
+      ]
+    },
+    "ImportantLink": {
+      "title": "Important Link",
+      "type": "object",
+      "description": "Represents an important link.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the link."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URL of the link."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short description of the link."
+        }
+      },
+      "required": [
+        "title",
+        "url"
+      ]
+    },
+    "UnifiedContract": {
+        "title": "Unified Contract",
+        "type": "object",
+        "description": "Represents a unified contract.",
+        "properties": {
+            "name": {
+                "type": "string",
+                "description": "The name of the contract."
+            },
+            "contractNumber": {
+                "type": "string",
+                "description": "The contract number."
+            }
+        },
+        "required": ["name", "contractNumber"]
     }
   },
   "auth": {
@@ -1890,6 +1954,36 @@
             "$ref": "#/backend/entities/ExtractItem"
           },
           "description": "Stores the individual assays included in an extract."
+        }
+      },
+      {
+        "path": "/events/{eventId}",
+        "definition": {
+          "entityName": "Event",
+          "schema": {
+            "$ref": "#/backend/entities/Event"
+          },
+          "description": "Stores agenda events."
+        }
+      },
+      {
+        "path": "/importantLinks/{linkId}",
+        "definition": {
+          "entityName": "ImportantLink",
+          "schema": {
+            "$ref": "#/backend/entities/ImportantLink"
+          },
+          "description": "Stores important links."
+        }
+      },
+      {
+        "path": "/unifiedContracts/{contractId}",
+        "definition": {
+          "entityName": "UnifiedContract",
+          "schema": {
+            "$ref": "#/backend/entities/UnifiedContract"
+          },
+          "description": "Stores unified contracts."
         }
       }
     ],

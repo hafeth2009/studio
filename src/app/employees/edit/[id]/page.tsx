@@ -212,7 +212,16 @@ export default function EditEmployeePage() {
 
   useEffect(() => {
     if (employee) {
-      const formatDate = (date: any) => date ? dayjs(date).format('YYYY-MM-DD') : '';
+      const formatDate = (date: any) => {
+        if (!date) return '';
+        // Handle both Firestore Timestamps and date strings/objects
+        const dateObj = date.toDate ? date.toDate() : new Date(date);
+        // Check if the created date object is valid
+        if (isNaN(dateObj.getTime())) {
+          return '';
+        }
+        return dayjs(dateObj).format('YYYY-MM-DD');
+      };
 
       form.reset({
         ...employee,
@@ -223,6 +232,7 @@ export default function EditEmployeePage() {
         insuranceExpiryDate: formatDate(employee.insuranceExpiryDate),
         hireDate: formatDate(employee.hireDate),
         endDate: formatDate(employee.endDate),
+        dateOfBirth: formatDate(employee.dateOfBirth),
       });
 
       if (employee.photoUrl) setPhotoUrl(employee.photoUrl);

@@ -304,7 +304,11 @@
             "passport": {
                 "number": "رقم جواز السفر",
                 "number_placeholder": "أدخل رقم جواز السفر",
-                "expiry": "تاريخ الانتهاء"
+                "expiry": "تاريخ الانتهاء",
+                "issue_place": "مكان الإصدار",
+                "issue_place_placeholder": "أدخل مكان الإصدار",
+                "issue_date": "تاريخ الإصدار",
+                "choose_photo": "اختر صورة"
             },
             "insurance": {
                 "provider": "شركة التأمين",
@@ -330,7 +334,7 @@
                 "save_button": "حفظ التغييرات",
                 "cancel_button": "إلغاء"
             },
-             "toast": {
+            "toast": {
                 "success_title": "تم تحديث الموظف",
                 "success_description": "تم تحديث بيانات الموظف بنجاح.",
                 "error_title": "فشل التحديث",
@@ -450,4 +454,3 @@
         }
     }
 }
-

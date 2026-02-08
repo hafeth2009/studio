@@ -304,7 +304,11 @@
             "passport": {
                 "number": "Passport Number",
                 "number_placeholder": "Enter passport number",
-                "expiry": "Expiry Date"
+                "issue_place": "Place of Issue",
+                "issue_place_placeholder": "Enter place of issue",
+                "issue_date": "Issue Date",
+                "expiry": "Expiry Date",
+                "choose_photo": "Choose Photo"
             },
             "insurance": {
                 "provider": "Insurance Provider",
@@ -330,7 +334,7 @@
                 "save_button": "Save Changes",
                 "cancel_button": "Cancel"
             },
-             "toast": {
+            "toast": {
                 "success_title": "Employee Updated",
                 "success_description": "The employee has been updated successfully.",
                 "error_title": "Update Failed",
@@ -450,4 +454,3 @@
         }
     }
 }
-

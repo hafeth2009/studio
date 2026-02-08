@@ -102,8 +102,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <SidebarProvider>
           <Sidebar side={dir === 'rtl' ? 'right' : 'left'} collapsible="icon">
             <SidebarHeader>
-              <div className="flex items-center gap-2">
-                <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <div className="flex items-center gap-2 group">
+                <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
                   {profile?.logoUrl ? (
                       <Image src={profile.logoUrl} alt={profile.companyName || ''} width={20} height={20} className='rounded-sm object-contain' />
                     ) : (
@@ -134,4 +134,3 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     </>
   );
 }
-

@@ -61,6 +61,7 @@ import { Textarea } from '@/components/ui/textarea';
 const employeeFormSchema = z.object({
   nameAr: z.string().min(1, { message: 'الاسم بالعربي مطلوب' }),
   nameEn: z.string().min(1, { message: 'Name in English is required' }),
+  employeeNumber: z.string().optional(),
   branch: z.string().min(1, { message: 'الفرع مطلوب' }),
   department: z.string().min(1, { message: 'القسم مطلوب' }),
   jobTitle: z.string().min(1, { message: 'المسمى الوظيفي مطلوب' }),
@@ -112,6 +113,7 @@ export default function AddEmployeePage() {
     defaultValues: {
       nameAr: '',
       nameEn: '',
+      employeeNumber: '',
       branch: '',
       department: '',
       jobTitle: '',
@@ -284,6 +286,19 @@ export default function AddEmployeePage() {
                         </FormItem>
                       )}
                     />
+                     <FormField
+                      control={form.control}
+                      name="employeeNumber"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t('auth.employee_number_label')}</FormLabel>
+                          <FormControl>
+                            <Input placeholder={t('auth.employee_number_label')} {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
                     <FormField
                       control={form.control}
                       name="branch"
@@ -339,7 +354,7 @@ export default function AddEmployeePage() {
                                 <SelectValue placeholder={t('employees_page.add_page.form.job_title_placeholder')} />
                               </SelectTrigger>
                             </FormControl>
-                            <SelectContent>
+                             <SelectContent>
                                  <SelectItem value="Manager">Manager</SelectItem>
                                  <SelectItem value="Developer">Developer</SelectItem>
                                  <SelectItem value="مدير القسم">مدير القسم</SelectItem>

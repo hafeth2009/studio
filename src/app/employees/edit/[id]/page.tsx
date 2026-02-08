@@ -61,6 +61,7 @@ import { Textarea } from '@/components/ui/textarea';
 export type Employee = {
     nameAr: string;
     nameEn: string;
+    employeeNumber?: string;
     branch: string;
     department: string;
     jobTitle: string;
@@ -98,6 +99,7 @@ export type Employee = {
 const employeeFormSchema = z.object({
   nameAr: z.string().min(1, { message: 'الاسم بالعربي مطلوب' }),
   nameEn: z.string().min(1, { message: 'Name in English is required' }),
+  employeeNumber: z.string().optional(),
   branch: z.string().min(1, { message: 'الفرع مطلوب' }),
   department: z.string().min(1, { message: 'القسم مطلوب' }),
   jobTitle: z.string().min(1, { message: 'المسمى الوظيفي مطلوب' }),
@@ -157,6 +159,7 @@ export default function EditEmployeePage() {
     defaultValues: {
       nameAr: '',
       nameEn: '',
+      employeeNumber: '',
       branch: '',
       department: '',
       jobTitle: '',
@@ -357,6 +360,19 @@ export default function EditEmployeePage() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>{t('employees_page.add_page.form.name_en')}</FormLabel>
+                      <FormControl>
+                        <Input {...field} value={field.value || ''} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="employeeNumber"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('auth.employee_number_label')}</FormLabel>
                       <FormControl>
                         <Input {...field} value={field.value || ''} />
                       </FormControl>

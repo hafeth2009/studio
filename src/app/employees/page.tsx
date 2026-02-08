@@ -172,6 +172,7 @@ export default function EmployeesPage() {
           <TableHeader className="bg-muted/50">
             <TableRow>
               <TableHead>{t('employees_page.table.name')}</TableHead>
+              <TableHead>{t('auth.employee_number_label')}</TableHead>
               <TableHead>
                 {t('employees_page.table.department_job_title')}
               </TableHead>
@@ -187,7 +188,7 @@ export default function EmployeesPage() {
             {isLoading ? (
               <TableRow>
                 <TableCell
-                  colSpan={6}
+                  colSpan={7}
                   className="h-60 text-center text-muted-foreground"
                 >
                   <div className="flex items-center justify-center gap-2">
@@ -213,6 +214,7 @@ export default function EmployeesPage() {
                         </Avatar>
                     </div>
                   </TableCell>
+                  <TableCell>{employee.employeeNumber || 'N/A'}</TableCell>
                   <TableCell>
                     {employee.department} / {employee.jobTitle}
                   </TableCell>
@@ -244,7 +246,7 @@ export default function EmployeesPage() {
             ) : (
               <TableRow>
                 <TableCell
-                  colSpan={6}
+                  colSpan={7}
                   className="h-60 text-center text-muted-foreground"
                 >
                   {t('projects_page.no_data')}
@@ -257,4 +259,3 @@ export default function EmployeesPage() {
     </div>
   );
 }
-

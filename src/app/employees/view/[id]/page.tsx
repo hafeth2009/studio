@@ -185,13 +185,17 @@ export default function ViewEmployeePage() {
                     <span className="font-semibold">{t('employees_page.add_page.form.name_en')}:</span>
                     <span>{employee.nameEn}</span>
                 </div>
+                 <div className="flex justify-between border-b border-dotted py-2">
+                    <span className="font-semibold">{t('auth.employee_number_label')}:</span>
+                    <span>{employee.employeeNumber || '--'}</span>
+                </div>
                 <div className="grid grid-cols-2 gap-x-8 border-b border-dotted py-2">
                     <div className="flex justify-between">
                          <span className="font-semibold">{t('employees_page.add_page.form.branch')}:</span>
                          <span>{employee.branch}</span>
                     </div>
                      <div className="flex justify-between">
-                         <span className="font-semibold">{t('employees_page.add_page.form.team_name')}:</span>
+                         <span className="font-semibold">{t('teams_page.add_page.form.team_name')}:</span>
                          <span>{employee.team || '--'}</span>
                     </div>
                 </div>
@@ -334,5 +338,3 @@ export default function ViewEmployeePage() {
     </div>
   );
 }
-
-

@@ -399,106 +399,104 @@ export default function AddEmployeePage() {
             <TabsContent value="contact">
               <Card>
                 <CardContent className="p-6">
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
-                    <FormField
+                  <div className="grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2">
+                    <div className="space-y-6">
+                      <FormField
                         control={form.control}
                         name="mobile"
                         render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>{t('employees_page.add_page.contact.mobile')}</FormLabel>
-                            <FormControl>
-                                <Input placeholder={t('employees_page.add_page.contact.mobile_placeholder')} {...field} />
+                          <FormItem className="grid grid-cols-3 items-center">
+                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.mobile')}</FormLabel>
+                            <FormControl className="col-span-2">
+                              <Input {...field} />
                             </FormControl>
-                            <FormMessage />
-                            </FormItem>
+                          </FormItem>
                         )}
-                        />
-                    <FormField
-                        control={form.control}
-                        name="phone"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>{t('employees_page.add_page.contact.phone')}</FormLabel>
-                            <FormControl>
-                                <Input placeholder={t('employees_page.add_page.contact.phone_placeholder')} {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
-                    <FormField
+                      />
+                      <FormField
                         control={form.control}
                         name="email"
                         render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>{t('employees_page.add_page.contact.email')}</FormLabel>
-                            <FormControl>
-                                <Input type="email" placeholder={t('employees_page.add_page.contact.email_placeholder')} {...field} />
+                          <FormItem className="grid grid-cols-3 items-center">
+                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.email')}</FormLabel>
+                            <FormControl className="col-span-2">
+                              <Input type="email" {...field} />
                             </FormControl>
-                            <FormMessage />
-                            </FormItem>
+                          </FormItem>
                         )}
-                        />
-                     <FormField
+                      />
+                      <FormField
+                        control={form.control}
+                        name="street"
+                        render={({ field }) => (
+                          <FormItem className="grid grid-cols-3 items-center">
+                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.street')}</FormLabel>
+                            <FormControl className="col-span-2">
+                              <Input {...field} />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="address"
+                        render={({ field }) => (
+                          <FormItem className="grid grid-cols-3 items-center">
+                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.address')}</FormLabel>
+                            <FormControl className="col-span-2">
+                              <Input {...field} />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                    <div className="space-y-6">
+                      <FormField
+                        control={form.control}
+                        name="phone"
+                        render={({ field }) => (
+                          <FormItem className="grid grid-cols-3 items-center">
+                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.phone')}</FormLabel>
+                            <FormControl className="col-span-2">
+                              <Input {...field} />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
                         control={form.control}
                         name="city"
                         render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>{t('employees_page.add_page.contact.city')}</FormLabel>
+                          <FormItem className="grid grid-cols-3 items-center">
+                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.city')}</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value} dir={dir}>
-                                <FormControl>
+                                <FormControl className="col-span-2">
                                 <SelectTrigger>
                                     <SelectValue placeholder={t('employees_page.add_page.contact.city_placeholder')} />
                                 </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
+                                <SelectItem value="arar">الارطاويه</SelectItem>
                                 <SelectItem value="riyadh">Riyadh</SelectItem>
                                 <SelectItem value="jeddah">Jeddah</SelectItem>
                                 </SelectContent>
                             </Select>
-                            <FormMessage />
-                            </FormItem>
+                          </FormItem>
                         )}
                         />
-                    <FormField
+                        <FormField
                         control={form.control}
                         name="neighborhood"
                         render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>{t('employees_page.add_page.contact.neighborhood')}</FormLabel>
-                            <FormControl>
-                                <Input placeholder={t('employees_page.add_page.contact.neighborhood_placeholder')} {...field} />
+                          <FormItem className="grid grid-cols-3 items-center">
+                            <FormLabel className="text-end me-4">{t('employees_page.add_page.contact.neighborhood')}</FormLabel>
+                            <FormControl className="col-span-2">
+                              <Input {...field} />
                             </FormControl>
-                            <FormMessage />
-                            </FormItem>
+                          </FormItem>
                         )}
-                        />
-                    <FormField
-                        control={form.control}
-                        name="street"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>{t('employees_page.add_page.contact.street')}</FormLabel>
-                            <FormControl>
-                                <Input placeholder={t('employees_page.add_page.contact.street_placeholder')} {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
-                    <FormField
-                        control={form.control}
-                        name="address"
-                        render={({ field }) => (
-                            <FormItem className="sm:col-span-2 md:col-span-1">
-                            <FormLabel>{t('employees_page.add_page.contact.address')}</FormLabel>
-                            <FormControl>
-                                <Input placeholder={t('employees_page.add_page.contact.address_placeholder')} {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
+                      />
+                    </div>
                   </div>
                 </CardContent>
               </Card>

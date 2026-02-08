@@ -50,6 +50,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { CertificatesTab } from '@/app/employees/components/certificates-tab';
 
 
 const InfoRow = ({ label, value }: { label: string; value?: string | number | null }) => {
@@ -365,7 +366,7 @@ export default function ViewEmployeePage() {
                     </CardContent>
                 </Card>
             </TabsContent>
-            <TabsContent value="certificates"><p>{t('coming_soon.title')}</p></TabsContent>
+            <TabsContent value="certificates"><CertificatesTab employeeId={employeeId} /></TabsContent>
             <TabsContent value="dependents"><p>{t('coming_soon.title')}</p></TabsContent>
             <TabsContent value="documents"><p>{t('coming_soon.title')}</p></TabsContent>
             <TabsContent value="attachments"><p>{t('coming_soon.title')}</p></TabsContent>
@@ -374,3 +375,5 @@ export default function ViewEmployeePage() {
     </div>
   );
 }
+
+    

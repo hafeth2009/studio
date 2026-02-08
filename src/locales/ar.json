@@ -412,10 +412,36 @@
             "is_seconded": "موظف منتدب",
             "secondment_entity": "جهة الانتداب",
             "username": "اسم المستخدم"
+        },
+        "certificates_tab": {
+            "add_button": "إضافة شهادة",
+            "add_title": "إضافة شهادة جديدة",
+            "edit_title": "تعديل شهادة",
+            "no_data": "لم يتم إضافة أي شهادات أو دورات بعد.",
+            "delete_confirm": "هل أنت متأكد من حذف هذه الشهادة؟",
+            "table": {
+                "degree": "الدرجة العلمية/الشهادة",
+                "issuer": "الجهة المصدرة",
+                "end_date": "تاريخ الانتهاء",
+                "grade": "الدرجة"
+            },
+            "form": {
+                "degree": "عنوان الدرجة/الشهادة",
+                "issuer": "الجهة المصدرة",
+                "start_date": "تاريخ البدء",
+                "end_date": "تاريخ الانتهاء",
+                "grade": "الدرجة/التقدير"
+            },
+            "toast": {
+                "add_success_title": "تمت إضافة الشهادة",
+                "edit_success_title": "تم تحديث الشهادة",
+                "delete_success_title": "تم حذف الشهادة",
+                "error_title": "حدث خطأ"
+            }
         }
     },
     "attendance_page": {
-        "title": "الحضور والغياب",
+        "title": "الحاضرون و الغياب",
         "add_record": "إضافة سجل",
         "print": "طباعة",
         "filters": {
@@ -502,3 +528,5 @@
     "yes": "نعم",
     "no": "لا"
 }
+
+    

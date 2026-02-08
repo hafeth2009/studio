@@ -412,6 +412,32 @@
             "is_seconded": "Is Seconded",
             "secondment_entity": "Secondment Entity",
             "username": "Username"
+        },
+        "certificates_tab": {
+            "add_button": "Add Certificate",
+            "add_title": "Add New Certificate",
+            "edit_title": "Edit Certificate",
+            "no_data": "No certificates or courses have been added yet.",
+            "delete_confirm": "Are you sure you want to delete this certificate?",
+            "table": {
+                "degree": "Degree/Certificate",
+                "issuer": "Issuing Body",
+                "end_date": "Completion Date",
+                "grade": "Grade"
+            },
+            "form": {
+                "degree": "Degree/Certificate Title",
+                "issuer": "Issuing Body",
+                "start_date": "Start Date",
+                "end_date": "End Date",
+                "grade": "Grade/Score"
+            },
+            "toast": {
+                "add_success_title": "Certificate Added",
+                "edit_success_title": "Certificate Updated",
+                "delete_success_title": "Certificate Deleted",
+                "error_title": "An error occurred"
+            }
         }
     },
     "attendance_page": {
@@ -502,3 +528,5 @@
     "yes": "Yes",
     "no": "No"
 }
+
+    

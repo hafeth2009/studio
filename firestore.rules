@@ -108,6 +108,11 @@ service cloud.firestore {
       allow read, write: if isSignedIn() || isAdmin();
     }
     
+    match /publications/{publicationId} {
+      allow read: if true;
+      allow write: if isSignedIn() || isAdmin();
+    }
+
     /**
      * @description Stores employee data.
      * @path /employees/{employeeId}
@@ -409,8 +414,8 @@ service cloud.firestore {
      * @allow (write) Any authenticated user can manage covenant items.
      */
     match /covenants/{covenantId} {
-        allow get, list: if true;
-        allow create, update, delete: if isSignedIn() || isAdmin();
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn() || isAdmin();
     }
 
     /**
@@ -434,7 +439,7 @@ service cloud.firestore {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn() || isAdmin();
     }
-    
+
     /**
      * @description Stores employee attendance records.
      * @path /attendance/{attendanceId}
@@ -456,7 +461,7 @@ service cloud.firestore {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn() || isAdmin();
     }
-    
+
     /**
      * @description Stores stocktaking event records.
      * @path /stocktakes/{stocktakeId}
@@ -467,7 +472,7 @@ service cloud.firestore {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn() || isAdmin();
     }
-    
+
     /**
      * @description Stores financial extract data.
      * @path /extracts/{extractId}
@@ -478,7 +483,7 @@ service cloud.firestore {
       allow get, list: if true;
       allow create: if isSignedIn() || isAdmin();
       allow update, delete: if (isSignedIn() || isAdmin()) && resourceExists();
-    
+
       /**
        * @description Stores individual items for a specific extract.
        * @path /extracts/{extractId}/items/{itemId}

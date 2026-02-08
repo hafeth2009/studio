@@ -1,5 +1,24 @@
 {
   "entities": {
+    "Publication": {
+      "title": "Publication",
+      "type": "object",
+      "description": "Represents a printable document or publication template.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the publication."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content of the publication, likely HTML."
+        }
+      },
+      "required": [
+        "title",
+        "content"
+      ]
+    },
     "Nationality": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Nationality",
@@ -11,7 +30,9 @@
           "description": "The name of the nationality."
         }
       },
-      "required": ["name"]
+      "required": [
+        "name"
+      ]
     },
     "Alert": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -1017,76 +1038,171 @@
       ]
     },
     "Branch": {
-        "title": "Branch",
-        "type": "object",
-        "description": "Represents a company branch.",
-        "properties": {
-            "name": {
-                "type": "string",
-                "description": "The name of the branch."
-            },
-            "city": {
-                "type": "string",
-                "description": "The city where the branch is located."
-            }
+      "title": "Branch",
+      "type": "object",
+      "description": "Represents a company branch.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the branch."
         },
-        "required": ["name", "city"]
+        "city": {
+          "type": "string",
+          "description": "The city where the branch is located."
+        }
+      },
+      "required": [
+        "name",
+        "city"
+      ]
     },
     "Vehicle": {
-        "title": "Vehicle",
-        "type": "object",
-        "description": "Represents a company vehicle.",
-        "properties": {
-            "vehicleCode": { "type": "string" },
-            "plateNumber": { "type": "string" },
-            "vehicleStatus": { "type": "string" },
-            "brand": { "type": "string" },
-            "model": { "type": "string" },
-            "description": { "type": "string" },
-            "manufacturingYear": { "type": "string" },
-            "endDate": { "type": "string", "format": "date" },
-            "serialNumber": { "type": "string" },
-            "inspectionCertNumber": { "type": "string" },
-            "chassisNumber": { "type": "string" },
-            "color": { "type": "string" },
-            "vehicleType": { "type": "string" },
-            "registration": { "type": "string" }
+      "title": "Vehicle",
+      "type": "object",
+      "description": "Represents a company vehicle.",
+      "properties": {
+        "vehicleCode": {
+          "type": "string"
         },
-        "required": ["vehicleCode", "description"]
+        "plateNumber": {
+          "type": "string"
+        },
+        "vehicleStatus": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "manufacturingYear": {
+          "type": "string"
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "serialNumber": {
+          "type": "string"
+        },
+        "inspectionCertNumber": {
+          "type": "string"
+        },
+        "chassisNumber": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "vehicleType": {
+          "type": "string"
+        },
+        "registration": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "vehicleCode",
+        "description"
+      ]
     },
     "AttendanceRecord": {
-        "title": "Attendance Record",
-        "type": "object",
-        "description": "Represents an employee's attendance record for a day.",
-        "properties": {
-            "employeeId": { "type": "string" },
-            "date": { "type": "string", "format": "date" },
-            "checkIn": { "type": "string", "format": "time" },
-            "checkOut": { "type": "string", "format": "time" },
-            "status": { "type": "string", "enum": ["Present", "Absent", "Late", "On Leave"] },
-            "notes": { "type": "string" }
+      "title": "Attendance Record",
+      "type": "object",
+      "description": "Represents an employee's attendance record for a day.",
+      "properties": {
+        "employeeId": {
+          "type": "string"
         },
-        "required": ["employeeId", "date", "status"]
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "checkIn": {
+          "type": "string",
+          "format": "time"
+        },
+        "checkOut": {
+          "type": "string",
+          "format": "time"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Present",
+            "Absent",
+            "Late",
+            "On Leave"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "employeeId",
+        "date",
+        "status"
+      ]
     },
     "EmergencyFailure": {
       "title": "Emergency Failure",
       "type": "object",
       "description": "Represents an emergency failure report.",
       "properties": {
-        "contractName": { "type": "string" },
-        "failureType": { "type": "string", "description": "Type of failure." },
-        "category": { "type": "string", "description": "Category of the failure." },
-        "failureNumber": { "type": "string" },
-        "failureDate": { "type": "string", "format": "date" },
-        "warehouse": { "type": "string" },
-        "workOrderNumber": { "type": "string" },
-        "teamId": { "type": "string" },
-        "status": { "type": "string" },
-        "completionPercentage": { "type": "number" },
-        "materialsPercentage": { "type": "number" },
-        "itemsCount": { "type": "number" }
+        "contractName": {
+          "type": "string"
+        },
+        "failureType": {
+          "type": "string",
+          "description": "Type of failure."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the failure."
+        },
+        "failureNumber": {
+          "type": "string"
+        },
+        "failureDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "warehouse": {
+          "type": "string"
+        },
+        "workOrderNumber": {
+          "type": "string"
+        },
+        "teamId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "completionPercentage": {
+          "type": "number"
+        },
+        "materialsPercentage": {
+          "type": "number"
+        },
+        "itemsCount": {
+          "type": "number"
+        }
       },
-      "required": ["contractName", "failureNumber", "failureDate", "teamId", "failureType", "category", "status"]
+      "required": [
+        "contractName",
+        "failureNumber",
+        "failureDate",
+        "teamId",
+        "failureType",
+        "category",
+        "status"
+      ]
     },
     "Stocktake": {
       "title": "Stocktake",
@@ -1107,7 +1223,11 @@
           "description": "The ID of the user who created the stocktake."
         }
       },
-      "required": ["title", "date", "authorId"]
+      "required": [
+        "title",
+        "date",
+        "authorId"
+      ]
     },
     "Comment": {
       "title": "Comment",
@@ -1150,26 +1270,82 @@
       "description": "Represents a financial extract or invoice for a set of measurements/assays.",
       "type": "object",
       "properties": {
-        "invoiceNumber": { "type": "string", "description": "The invoice number, if any." },
-        "invoiceDate": { "type": "string", "format": "date", "description": "The date of the invoice." },
-        "extractNumber": { "type": "string", "description": "The unique number for this extract." },
-        "extractDate": { "type": "string", "format": "date", "description": "The date the extract was created." },
+        "invoiceNumber": {
+          "type": "string",
+          "description": "The invoice number, if any."
+        },
+        "invoiceDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The date of the invoice."
+        },
+        "extractNumber": {
+          "type": "string",
+          "description": "The unique number for this extract."
+        },
+        "extractDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The date the extract was created."
+        },
         "status": {
           "type": "string",
-          "enum": ["riyadh_electric_admin", "financial_accounts", "paid"],
+          "enum": [
+            "riyadh_electric_admin",
+            "financial_accounts",
+            "paid"
+          ],
           "description": "The current status of the extract."
         },
-        "statusDate1": { "type": "string", "format": "date", "description": "Date for the 'Riyadh Electric Admin' status." },
-        "statusDate2": { "type": "string", "format": "date", "description": "Date for the 'Financial Accounts' status." },
-        "payDate": { "type": "string", "format": "date", "description": "The date the extract was paid." },
-        "discount": { "type": "number", "description": "Total discount amount." },
-        "increase": { "type": "number", "description": "Total incentive amount." },
-        "settlement": { "type": "number", "description": "Settlement amount." },
-        "measurementsCount": { "type": "number", "description": "The number of assays in this extract." },
-        "totalAmount": { "type": "number", "description": "The total financial amount of the extract after calculations." },
-        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation." }
+        "statusDate1": {
+          "type": "string",
+          "format": "date",
+          "description": "Date for the 'Riyadh Electric Admin' status."
+        },
+        "statusDate2": {
+          "type": "string",
+          "format": "date",
+          "description": "Date for the 'Financial Accounts' status."
+        },
+        "payDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The date the extract was paid."
+        },
+        "discount": {
+          "type": "number",
+          "description": "Total discount amount."
+        },
+        "increase": {
+          "type": "number",
+          "description": "Total incentive amount."
+        },
+        "settlement": {
+          "type": "number",
+          "description": "Settlement amount."
+        },
+        "measurementsCount": {
+          "type": "number",
+          "description": "The number of assays in this extract."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "The total financial amount of the extract after calculations."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of creation."
+        }
       },
-      "required": ["extractNumber", "extractDate", "status", "measurementsCount", "totalAmount", "createdAt"]
+      "required": [
+        "extractNumber",
+        "extractDate",
+        "status",
+        "measurementsCount",
+        "totalAmount",
+        "createdAt"
+      ]
     },
     "ExtractItem": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -1177,12 +1353,27 @@
       "description": "Represents a single measurement/assay included in an extract.",
       "type": "object",
       "properties": {
-        "assayId": { "type": "string", "description": "The ID of the project/measurement." },
-        "incentive": { "type": "number", "description": "Incentive amount for this item." },
-        "fine": { "type": "number", "description": "Fine/penalty amount for this item." },
-        "amount": { "type": "number", "description": "The base amount of the assay." }
+        "assayId": {
+          "type": "string",
+          "description": "The ID of the project/measurement."
+        },
+        "incentive": {
+          "type": "number",
+          "description": "Incentive amount for this item."
+        },
+        "fine": {
+          "type": "number",
+          "description": "Fine/penalty amount for this item."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The base amount of the assay."
+        }
       },
-      "required": ["assayId", "amount"]
+      "required": [
+        "assayId",
+        "amount"
+      ]
     }
   },
   "auth": {
@@ -1194,13 +1385,23 @@
   "firestore": {
     "structure": [
       {
+        "path": "/publications/{publicationId}",
+        "definition": {
+          "entityName": "Publication",
+          "schema": {
+            "$ref": "#/backend/entities/Publication"
+          },
+          "description": "Stores publication templates."
+        }
+      },
+      {
         "path": "/nationalities/{nationalityId}",
         "definition": {
-            "entityName": "Nationality",
-            "schema": {
-                "$ref": "#/backend/entities/Nationality"
-            },
-            "description": "Stores nationality data."
+          "entityName": "Nationality",
+          "schema": {
+            "$ref": "#/backend/entities/Nationality"
+          },
+          "description": "Stores nationality data."
         }
       },
       {
@@ -1601,7 +1802,9 @@
         "path": "/branches/{branchId}",
         "definition": {
           "entityName": "Branch",
-          "schema": { "$ref": "#/backend/entities/Branch" },
+          "schema": {
+            "$ref": "#/backend/entities/Branch"
+          },
           "description": "Stores company branch information."
         }
       },
@@ -1609,7 +1812,9 @@
         "path": "/vehicles/{vehicleId}",
         "definition": {
           "entityName": "Vehicle",
-          "schema": { "$ref": "#/backend/entities/Vehicle" },
+          "schema": {
+            "$ref": "#/backend/entities/Vehicle"
+          },
           "description": "Stores company vehicle information."
         }
       },
@@ -1617,7 +1822,9 @@
         "path": "/attendance/{attendanceId}",
         "definition": {
           "entityName": "AttendanceRecord",
-          "schema": { "$ref": "#/backend/entities/AttendanceRecord" },
+          "schema": {
+            "$ref": "#/backend/entities/AttendanceRecord"
+          },
           "description": "Stores daily employee attendance records."
         }
       },
@@ -1625,7 +1832,9 @@
         "path": "/emergencyFailures/{failureId}",
         "definition": {
           "entityName": "EmergencyFailure",
-          "schema": { "$ref": "#/backend/entities/EmergencyFailure" },
+          "schema": {
+            "$ref": "#/backend/entities/EmergencyFailure"
+          },
           "description": "Stores emergency failure reports."
         }
       },
@@ -1643,7 +1852,9 @@
         "path": "/extracts/{extractId}",
         "definition": {
           "entityName": "Extract",
-          "schema": { "$ref": "#/backend/entities/Extract" },
+          "schema": {
+            "$ref": "#/backend/entities/Extract"
+          },
           "description": "Stores financial extract documents."
         }
       },
@@ -1651,11 +1862,13 @@
         "path": "/extracts/{extractId}/items/{itemId}",
         "definition": {
           "entityName": "ExtractItem",
-          "schema": { "$ref": "#/backend/entities/ExtractItem" },
+          "schema": {
+            "$ref": "#/backend/entities/ExtractItem"
+          },
           "description": "Stores the individual assays included in an extract."
         }
       }
     ],
-    "reasoning": "This Firestore structure is designed to manage employees, warehouses, safety, and quality for contractors working with the Saudi Electricity Company (SEC). It adheres to the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters).  Authorization independence is achieved through denormalization. The data structure supports the required QAPs by segregating data based on ownership and project association and by utilizing membership maps where appropriate.\n\n**Key Structural Decisions and Justifications:**\n\n1.  **Employees:** Employees are stored under a top-level `/employees/{employeeId}` collection.  This allows easy access to employee data. The `projectId` is stored within the employee document, establishing the project association.\n\n2.  **Projects & Contractors:** Projects are stored under a top-level `/projects/{projectId}` collection and are associated with Contractors stored under `/contractors/{contractorId}`. This segregation enables efficient querying of all projects or projects by contractor.\n\n3.  **Warehouses and Materials:** Warehouses and materials are similarly stored under top-level collections (`/warehouses/{warehouseId}` and `/materials/{materialId}`). The `warehouseId` field within the `Material` document links materials to their respective warehouses. Stock movements are tracked under the `/stockMovements/{stockMovementId}` collection, with references to both `materialId` and `warehouseId`.\n\n4.  **HSE (Health, Safety, and Environment):** Accidents, NearMiss incidents, WorkPermits, and PPE (Personal Protective Equipment) are all associated with projects. These are stored under top-level collections `/accidents/{accidentId}`, `/nearMisses/{nearMissId}`, `/workPermits/{workPermitId}`, and `/ppe/{ppeId}`. Each document includes a `projectId` field to link it to the relevant project.  The association to employees (e.g., `employeeId` in `Accident`, `reportedBy` in `NearMiss`) is maintained within the document.\n\n5.  **Quality:** Quality reports, Non-Conformance Reports (NCRs), and Corrective Actions are stored under the top-level collections `/qualityReports/{qualityReportId}`, `/nonConformanceReports/{nonConformanceReportId}`, and `/correctiveActions/{correctiveActionId}`. These are linked to projects and/or other entities via foreign keys (e.g. `projectId` and `nonConformanceReportId`).\n\n6.  **User Interface Settings:** These settings are stored under the path `/userInterfaceSettings/{userId}`, representing a 1:1 relationship between a user and their settings. This ensures easy retrieval of user-specific preferences.\n\n**Authorization Independence (Denormalization):**\n\n*   **Project-related data (Accidents, NearMisses, WorkPermits, PPE, QualityReports, NonConformanceReports):** The `projectId` is denormalized into each of these documents, eliminating the need to perform a `get()` on the `/projects/{projectId}` document to authorize access.\n\n**QAPs (Rules are not Filters):**\n\n*   The segregation of data into distinct collections based on entity type and project enables efficient and secure `list` operations. Rules can be written to allow listing of all projects, all employees, or all accidents within a specific project without having to filter based on document content.\n\n**Additional Considerations:**\n\n*   **Global Roles:** If global roles (Admin, HR, Warehouse, etc.) are needed, a dedicated collection such as `/roles_admin/{uid}` can be used.  The existence of a document in this collection grants admin privileges.\n*   **Auditing:** For audit trails, consider adding timestamp fields (`createdAt`, `updatedAt`) to relevant documents and using Firebase extensions for auditing changes.\n*   **Scalability:** The use of top-level collections allows for sharding and scaling the database as the application grows."
+    "reasoning": "This Firestore structure is designed to manage employees, warehouses, safety, and quality for contractors working with the Saudi Electricity Company (SEC). It adheres to the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters).  Authorization independence is achieved through denormalization. The data structure supports the required QAPs by segregating data based on ownership and project association and by utilizing membership maps where appropriate.\n\n**Key Structural Decisions and Justifications:**\n\n1.  **Employees:** Employees are stored under a top-level `/employees/{employeeId}` collection.  This allows easy access to employee data. The `projectId` is stored within the employee document, establishing the project association.\n\n2.  **Projects & Contractors:** Projects are stored under a top-level `/projects/{projectId}` collection and are associated with Contractors stored under `/contractors/{contractorId}`. This segregation enables efficient querying of all projects or projects by contractor.\n\n3.  **Warehouses and Materials:** Warehouses and materials are similarly stored under top-level collections (`/warehouses/{warehouseId}` and `/materials/{materialId}`). The `warehouseId` field within the `Material` document links materials to their respective warehouses. Stock movements are tracked under the `/stockMovements/{stockMovementId}` collection, with references to both `materialId` and `warehouseId`.\n\n4.  **HSE (Health, Safety, and Environment):** Accidents, NearMisses, WorkPermits, and PPE (Personal Protective Equipment) are all associated with projects. These are stored under top-level collections `/accidents/{accidentId}`, `/nearMisses/{nearMissId}`, `/workPermits/{workPermitId}`, and `/ppe/{ppeId}`. Each document includes a `projectId` field to link it to the relevant project.  The association to employees (e.g., `employeeId` in `Accident`, `reportedBy` in `NearMiss`) is maintained within the document.\n\n5.  **Quality:** Quality reports, Non-Conformance Reports (NCRs), and Corrective Actions are stored under the top-level collections `/qualityReports/{qualityReportId}`, `/nonConformanceReports/{nonConformanceReportId}`, and `/correctiveActions/{correctiveActionId}`. These are linked to projects and/or other entities via foreign keys (e.g. `projectId` and `nonConformanceReportId`).\n\n6.  **User Interface Settings:** These settings are stored under the path `/userInterfaceSettings/{userId}`, representing a 1:1 relationship between a user and their settings. This ensures easy retrieval of user-specific preferences.\n\n**Authorization Independence (Denormalization):**\n\n*   **Project-related data (Accidents, NearMisses, WorkPermits, PPE, QualityReports, NonConformanceReports):** The `projectId` is denormalized into each of these documents, eliminating the need to perform a `get()` on the `/projects/{projectId}` document to authorize access.\n\n**QAPs (Rules are not Filters):**\n\n*   The segregation of data into distinct collections based on entity type and project enables efficient and secure `list` operations. Rules can be written to allow listing of all projects, all employees, or all accidents within a specific project without having to filter based on document content.\n\n**Additional Considerations:**\n\n*   **Global Roles:** If global roles (Admin, HR, Warehouse, etc.) are needed, a dedicated collection such as `/roles_admin/{uid}` can be used.  The existence of a document in this collection grants admin privileges.\n*   **Auditing:** For audit trails, consider adding timestamp fields (`createdAt`, `updatedAt`) to relevant documents and using Firebase extensions for auditing changes.\n*   **Scalability:** The use of top-level collections allows for sharding and scaling the database as the application grows."
   }
 }

@@ -1560,7 +1560,7 @@
             "admin_team": "اداري"
         }
     },
-     "nationalities_page": {
+    "nationalities_page": {
         "title": "الجنسيات",
         "add_button": "إضافة جنسية",
         "table": {
@@ -1594,6 +1594,49 @@
             "toast": {
                 "success_title": "تم تحديث الجنسية",
                 "success_description": "تم تحديث بيانات الجنسية بنجاح."
+            }
+        }
+    },
+    "publications_page": {
+        "title": "المطبوعات",
+        "add_button": "إضافة مطبوعة",
+        "table": {
+            "title": "عنوان المطبوعة",
+            "actions": "الإجراءات"
+        },
+        "no_data": "لا توجد مطبوعات.",
+        "loading": "جاري تحميل المطبوعات...",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذه المطبوعة؟",
+        "delete_toast": {
+            "success_title": "تم حذف المطبوعة",
+            "success_description": "تم حذف المطبوعة بنجاح."
+        },
+        "add_page": {
+            "title": "إضافة مطبوعة جديدة",
+            "breadcrumb": "إضافة مطبوعة",
+            "form": {
+                "title": "عنوان المطبوعة",
+                "title_placeholder": "أدخل عنوان المطبوعة",
+                "content": "المحتوى",
+                "content_placeholder": "أدخل محتوى المطبوعة...",
+                "save_button": "حفظ المطبوعة",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة المطبوعة",
+                "success_description": "تمت إضافة المطبوعة الجديدة بنجاح."
+            }
+        },
+        "edit_page": {
+            "title": "تعديل المطبوعة",
+            "breadcrumb": "تعديل",
+            "loading": "جاري تحميل المطبوعة...",
+            "form": {
+                "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث المطبوعة",
+                "success_description": "تم تحديث المطبوعة بنجاح."
             }
         }
     }

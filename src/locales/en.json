@@ -202,11 +202,13 @@
         },
         "filters": {
             "search": "Search...",
+            "search_label": "Search",
             "status": "Status",
             "team": "Team",
             "job_title": "Job Title",
             "nationality": "Nationality",
             "sort_by": "Sort by",
+            "sort_by_label": "Sort by",
             "sort_order": "Sort order",
             "all": "All",
             "active_in_company": "Active in company",

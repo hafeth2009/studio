@@ -252,6 +252,7 @@
                 "job_title": "المسمى الوظيفي",
                 "job_title_placeholder": "اختر المسمى الوظيفي",
                 "team": "اسم الفريق",
+                "team_name": "اسم الفرقة",
                 "team_placeholder": "اختر الفريق",
                 "choose_photo": "اختر صورة",
                 "identity_number": "رقم الهوية",
@@ -326,6 +327,7 @@
             "loading": "جاري تحميل بيانات الموظف..."
         },
         "view_page": {
+            "print": "طباعة",
             "permissions": "الصلاحيات",
             "loading": "جاري تحميل الملف الشخصي للموظف...",
             "not_found": "لم يتم العثور على الموظف.",

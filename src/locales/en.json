@@ -252,6 +252,7 @@
                 "job_title": "Job Title",
                 "job_title_placeholder": "Select job title",
                 "team": "Team Name",
+                "team_name": "Team Name",
                 "team_placeholder": "Select team",
                 "choose_photo": "Choose Photo",
                 "identity_number": "Identity Number",
@@ -326,6 +327,7 @@
             "loading": "Loading employee data..."
         },
         "view_page": {
+            "print": "Print",
             "permissions": "Permissions",
             "loading": "Loading employee profile...",
             "not_found": "Employee not found.",

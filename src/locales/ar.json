@@ -289,6 +289,18 @@
                 "address": "العنوان",
                 "address_placeholder": "العنوان"
             },
+            "residence": {
+                "type": "نوع البطاقة",
+                "type_placeholder": "اختر نوع البطاقة",
+                "id_card": "بطاقة احوال",
+                "residence_permit": "إقامة",
+                "issue_place": "مكان الاصدار",
+                "issue_place_placeholder": "أدخل مكان الاصدار",
+                "issue_date": "تاريخ الاصدار",
+                "expiry_date": "تاريخ الانتهاء",
+                "id_photo": "صورة البطاقة",
+                "choose_photo": "اختار الصورة"
+            },
             "passport": {
                 "number": "رقم جواز السفر",
                 "number_placeholder": "أدخل رقم جواز السفر",
@@ -318,7 +330,7 @@
                 "save_button": "حفظ التغييرات",
                 "cancel_button": "إلغاء"
             },
-            "toast": {
+             "toast": {
                 "success_title": "تم تحديث الموظف",
                 "success_description": "تم تحديث بيانات الموظف بنجاح.",
                 "error_title": "فشل التحديث",
@@ -438,3 +450,4 @@
         }
     }
 }
+

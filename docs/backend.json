@@ -192,6 +192,33 @@
           "type": "string",
           "description": "The employee's national or residence ID number."
         },
+        "identityType": {
+          "type": "string",
+          "description": "Type of official ID (e.g., National ID, Residence Permit).",
+          "enum": [
+            "id_card",
+            "residence_permit"
+          ]
+        },
+        "identityIssuePlace": {
+          "type": "string",
+          "description": "The place where the ID was issued."
+        },
+        "identityIssueDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The issue date of the ID."
+        },
+        "identityExpiryDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The expiry date of the ID."
+        },
+        "identityPhotoUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the ID photo."
+        },
         "passportNumber": {
           "type": "string",
           "description": "The employee's passport number."

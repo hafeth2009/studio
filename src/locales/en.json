@@ -289,6 +289,18 @@
                 "address": "Address",
                 "address_placeholder": "Address"
             },
+            "residence": {
+                "type": "ID Type",
+                "type_placeholder": "Select ID type",
+                "id_card": "National ID",
+                "residence_permit": "Residence Permit",
+                "issue_place": "Place of Issue",
+                "issue_place_placeholder": "Enter place of issue",
+                "issue_date": "Issue Date",
+                "expiry_date": "Expiry Date",
+                "id_photo": "ID Photo",
+                "choose_photo": "Choose Photo"
+            },
             "passport": {
                 "number": "Passport Number",
                 "number_placeholder": "Enter passport number",
@@ -438,3 +450,4 @@
         }
     }
 }
+

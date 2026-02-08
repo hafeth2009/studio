@@ -30,8 +30,8 @@ import {
 import { cn } from '@/lib/utils';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('abdulazeez');
-  const [password, setPassword] = useState('1234');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const auth = useAuth();
@@ -61,7 +61,7 @@ export default function LoginPage() {
           <Leaf className="h-10 w-10 text-green-400 md:h-12 md:w-12" />
           <h1>ERP Application</h1>
         </div>
-        <p className="mt-2 text-xl text-blue-400">Alinjaz ERP</p>
+        <p className="mt-2 text-xl text-blue-400">ERP</p>
       </div>
 
       <Card className="w-full max-w-sm border-slate-700 bg-slate-100 text-slate-900 dark:bg-slate-800/80 dark:text-slate-50">
@@ -83,7 +83,7 @@ export default function LoginPage() {
                 />
                 <Input
                   id="email"
-                  placeholder="abdulazeez"
+                  placeholder={t('auth.email_label') as string}
                   type="text"
                   className={cn(
                     'border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white',
@@ -107,7 +107,7 @@ export default function LoginPage() {
                 <Input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
-                  placeholder="••••"
+                  placeholder={t('auth.password_label') as string}
                   className={cn(
                     'border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white',
                     dir === 'rtl' ? 'px-10 text-right' : 'px-10'

@@ -240,9 +240,9 @@
             "breadcrumb": "إضافة موظف",
             "photo_alt": "معاينة صورة الموظف",
             "form": {
-                "name_ar": "الاسم (بالعربية)",
+                "name_ar": "الاسم بالعربي",
                 "name_ar_placeholder": "الاسم باللغة العربية",
-                "name_en": "الاسم (بالإنجليزية)",
+                "name_en": "الاسم بالانجليزي",
                 "name_en_placeholder": "الاسم باللغة الإنجليزية",
                 "branch": "اسم الفرع",
                 "branch_placeholder": "اختر الفرع",
@@ -425,6 +425,13 @@
             "toast": {
                 "success_title": "تم تحديث السجل",
                 "success_description": "تم تحديث سجل الحضور."
+            }
+        }
+    },
+    "teams_page": {
+        "add_page": {
+            "form": {
+                "team_name": "اسم الفريق"
             }
         }
     }

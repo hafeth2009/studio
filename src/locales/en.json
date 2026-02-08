@@ -427,5 +427,12 @@
                 "success_description": "The attendance record has been updated."
             }
         }
+    },
+    "teams_page": {
+        "add_page": {
+            "form": {
+                "team_name": "Team Name"
+            }
+        }
     }
 }

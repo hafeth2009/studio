@@ -1,41 +1,24 @@
 'use client';
 
-import { useFirestore, useDoc, useMemoFirebase, deleteDocumentNonBlocking, WithId } from '@/firebase';
+import { useFirestore, useDoc, useMemoFirebase, deleteDocumentNonBlocking } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { useParams, useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+  Button
+} from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { useLocale } from '@/hooks/use-locale';
 import {
   Home,
   LoaderCircle,
   FilePen,
-  Trash2,
-  Building,
-  MapPin,
-  Calendar,
-  Hourglass,
-  Tag,
-  List,
-  CheckCircle,
-  Wrench,
   Printer,
   FileText,
   BookUser,
   Shield,
-  Key,
   GraduationCap,
   Paperclip,
-  GitBranch,
   Mail,
   CreditCard,
   HeartPulse,
@@ -47,30 +30,18 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import type { Measurement } from '@/app/projects/page';
-import { ProgressCircle } from '@/components/ui/progress-circle';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 
-function DetailItem({ label, value, icon }: { label: string; value?: string | number | null; icon?: React.ElementType }) {
-    const Icon = icon;
-    if (!value && typeof value !== 'number') return null;
+
+const InfoField = ({ label, value }: { label: string; value?: string | number | null }) => {
+    if (!value && value !== 0) return null;
     return (
-      <div className="flex items-start gap-2">
-        {Icon && <Icon className="size-4 text-muted-foreground mt-1" />}
-        <div className="grid gap-1">
-          <p className="text-sm font-semibold">{label}</p>
-          <p className="text-sm text-muted-foreground">{value}</p>
+        <div>
+            <span className="text-sm text-muted-foreground">{label}: </span>
+            <span className="font-semibold">{value}</span>
         </div>
-      </div>
     );
-  }
-  
-  const InfoField = ({ label, value }: { label: string; value?: string | number | null }) => (
-    <div>
-        <p className="text-sm text-muted-foreground">{label}:</p>
-        <p className="font-semibold">{value || 'N/A'}</p>
-    </div>
-  );
+};
 
 export type Employee = {
     nameAr: string;
@@ -114,21 +85,6 @@ export default function ViewEmployeePage() {
   );
   const { data: employee, isLoading } = useDoc<Employee>(employeeDocRef);
 
-  const handleDelete = async () => {
-    if (!employeeDocRef) return;
-    if (window.confirm(t('employees_page.delete_confirm'))) {
-      try {
-        await deleteDocumentNonBlocking(employeeDocRef);
-        toast({
-          title: t('employees_page.delete_toast.success_title'),
-          description: t('employees_page.delete_toast.success_description'),
-        });
-        router.push('/employees');
-      } catch (error) {
-        // Error is handled globally
-      }
-    }
-  };
 
   if (isLoading) {
     return (
@@ -206,14 +162,18 @@ export default function ViewEmployeePage() {
         </TabsList>
         <TabsContent value="contact">
             <Card>
-                <CardContent className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <InfoField label={t('employees_page.add_page.contact.mobile')} value={employee.mobile} />
-                    <InfoField label={t('employees_page.add_page.contact.phone')} value={employee.phone} />
-                    <InfoField label={t('employees_page.add_page.contact.email')} value={employee.email} />
-                    <InfoField label={t('employees_page.add_page.contact.neighborhood')} value={employee.neighborhood} />
-                    <InfoField label={t('employees_page.add_page.contact.city')} value={employee.city} />
-                    <InfoField label={t('employees_page.add_page.contact.street')} value={employee.street} />
-                    <InfoField label={t('employees_page.add_page.contact.address')} value={employee.address} />
+                <CardContent className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-4 gap-x-8">
+                   <div className="space-y-4">
+                     <InfoField label={t('employees_page.add_page.contact.mobile')} value={employee.mobile} />
+                     <InfoField label={t('employees_page.add_page.contact.email')} value={employee.email} />
+                     <InfoField label={t('employees_page.add_page.contact.city')} value={employee.city} />
+                     <InfoField label={t('employees_page.add_page.contact.street')} value={employee.street} />
+                   </div>
+                   <div className="space-y-4">
+                     <InfoField label={t('employees_page.add_page.contact.phone')} value={employee.phone} />
+                     <InfoField label={t('employees_page.add_page.contact.neighborhood')} value={employee.neighborhood} />
+                     <InfoField label={t('employees_page.add_page.contact.address')} value={employee.address} />
+                   </div>
                 </CardContent>
             </Card>
         </TabsContent>

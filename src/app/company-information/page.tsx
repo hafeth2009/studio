@@ -36,6 +36,7 @@ import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
+  brandName: z.string().optional(),
   companyName: z.string(),
   crNumber: z.string(),
   contractorNumber: z.string(),
@@ -67,6 +68,7 @@ export default function CompanyInformationPage() {
   const form = useForm<CompanyProfile>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      brandName: 'ERP',
       companyName: '',
       crNumber: '',
       contractorNumber: '',
@@ -173,6 +175,18 @@ export default function CompanyInformationPage() {
                     <TabsContent value="company_info">
                       <div className="grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2">
                         <div className="space-y-6">
+                           <FormField
+                            control={form.control}
+                            name="brandName"
+                            render={({ field }) => (
+                              <FormItem className="grid grid-cols-3 items-center">
+                                <FormLabel className="text-end me-4">{t('company_information_page.form.brand_name')}</FormLabel>
+                                <FormControl className="col-span-2">
+                                  <Input {...field} />
+                                </FormControl>
+                              </FormItem>
+                            )}
+                          />
                            <FormField
                             control={form.control}
                             name="companyName"
@@ -309,3 +323,4 @@ export default function CompanyInformationPage() {
     </div>
   );
 }
+

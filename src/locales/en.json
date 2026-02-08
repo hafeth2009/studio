@@ -1873,6 +1873,7 @@
             "contact_info": "Contact Information"
         },
         "form": {
+            "brand_name": "Brand Name",
             "company_name": "Company Name",
             "address": "Address",
             "neighborhood": "Neighborhood",
@@ -1890,3 +1891,4 @@
         }
     }
 }
+

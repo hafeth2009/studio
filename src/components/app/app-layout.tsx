@@ -22,10 +22,13 @@ import {
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useLocale } from '@/hooks/use-locale';
-import { useUser } from '@/firebase';
+import { useUser, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import React from 'react';
 import { SidebarShortcuts } from './sidebar-shortcuts';
+import type { CompanyProfile } from '@/app/company-information/page';
+import Image from 'next/image';
 
 const AUTH_ROUTES = ['/login', '/signup'];
 
@@ -62,6 +65,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+
+  const profileDocRef = useMemoFirebase(
+    () => (firestore ? doc(firestore, 'companyProfile', 'main') : null),
+    [firestore]
+  );
+  const { data: profile } = useDoc<CompanyProfile>(profileDocRef);
+
 
   const isAuthRoute = AUTH_ROUTES.includes(pathname);
 
@@ -93,10 +104,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <SidebarHeader>
               <div className="flex items-center gap-2">
                 <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <Leaf className="size-5" />
+                  {profile?.logoUrl ? (
+                      <Image src={profile.logoUrl} alt={profile.companyName || ''} width={20} height={20} className='rounded-sm object-contain' />
+                    ) : (
+                      <Leaf className="size-5" />
+                    )}
                 </div>
                 <h1 className="font-headline text-xl font-semibold text-foreground">
-                  ERP
+                  {profile?.brandName || 'ERP'}
                 </h1>
               </div>
             </SidebarHeader>
@@ -119,3 +134,4 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     </>
   );
 }
+

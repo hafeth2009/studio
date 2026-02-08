@@ -896,6 +896,10 @@
       "type": "object",
       "description": "Stores the main profile information for the contracting company.",
       "properties": {
+        "brandName": {
+            "type": "string",
+            "description": "The brand name of the company, displayed in the header."
+        },
         "companyName": {
           "type": "string",
           "description": "The legal name of the company or foundation."

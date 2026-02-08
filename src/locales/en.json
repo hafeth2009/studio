@@ -62,7 +62,9 @@
         "emergency_failures_reports": "Emergency Reports",
         "daily_program_programs": "Work Programs",
         "daily_program_setup": "Setup Daily Program",
-        "daily_program_reports": "Separation Reports"
+        "daily_program_reports": "Separation Reports",
+        "extracts_list": "Extracts List",
+        "extracts_add": "Add Extract"
     },
     "header": {
         "search_placeholder": "Search...",
@@ -1282,13 +1284,13 @@
             "sort_by_date": "Sort by Date"
         },
         "table": {
-            "measurement_number": "رقم المقايسة",
-            "name": "الاسم",
-            "receipt_date": "تاريخ الاستلام",
-            "duration": "المدة",
-            "status": "الحالة",
-            "actions": "الإجراءات",
-            "days": "{count} أيام"
+            "measurement_number": "Measurement No.",
+            "name": "Name",
+            "receipt_date": "Receipt Date",
+            "duration": "Duration",
+            "status": "Status",
+            "actions": "Actions",
+            "days": "{count} days"
         }
     },
     "purchases_page": {
@@ -1488,6 +1490,47 @@
             "financial_accounts": "Financial Accounts",
             "disbursement_date": "Disbursement Date"
         },
-        "riyadh_electric_admin": "Riyadh Electricity Admin"
+        "riyadh_electric_admin": "Riyadh Electricity Admin",
+        "add": {
+            "title": "Add Extract",
+            "validation": {
+                "number_required": "Extract number is required.",
+                "date_required": "Extract date is required.",
+                "assay_required": "At least one assay must be selected."
+            },
+            "form": {
+                "invoice_number": "Invoice Number",
+                "invoice_date": "Invoice Date",
+                "extract_number": "Extract Number",
+                "extract_date": "Extract Date",
+                "status": "Extract Status",
+                "riyadh_admin": "Riyadh Electricity Admin",
+                "date": "Date",
+                "financial_accounts": "Financial Accounts",
+                "paid": "Paid",
+                "adjustments": "Adjustments",
+                "discounts": "Discounts",
+                "incentives": "Completion Incentives",
+                "settlement": "Settlement",
+                "save_button": "Save",
+                "cancel_button": "Cancel"
+            },
+            "search_assay_placeholder": "Search by assay number...",
+            "table": {
+                "assay_number": "Assay Number",
+                "name": "Name",
+                "district": "District",
+                "amount": "Amount",
+                "incentive": "Incentive",
+                "fine": "Fine",
+                "total": "Total"
+            },
+            "toast": {
+                "success_title": "Extract Created",
+                "success_description": "The new extract has been saved successfully.",
+                "error_title": "Error",
+                "error_description": "An error occurred while saving the extract."
+            }
+        }
     }
 }

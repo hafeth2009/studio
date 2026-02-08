@@ -27,7 +27,7 @@
         "covenants_properties": "العهد والممتلكات",
         "company_vehicles": "مركبات الشركة",
         "company_branches": "فروع الشركة",
-        "attendance_absence": "الحضور والغياب",
+        "attendance_absence": "الحاضر والغياب",
         "company_departments": "أقسام الشركة",
         "teams": "الفرق",
         "job_titles": "المسميات الوظيفية",
@@ -62,7 +62,9 @@
         "emergency_failures_reports": "تقارير الطوارئ",
         "daily_program_programs": "برامج العمل",
         "daily_program_setup": "اعداد البرنامج اليومي",
-        "daily_program_reports": "تقارير الفصل"
+        "daily_program_reports": "تقارير الفصل",
+        "extracts_list": "قائمة المستخلصات",
+        "extracts_add": "اضافة مستخلص"
     },
     "header": {
         "search_placeholder": "بحث...",
@@ -1488,6 +1490,47 @@
             "financial_accounts": "الحسابات المالية",
             "disbursement_date": "تاريخ الصرف"
         },
-        "riyadh_electric_admin": "ادارة كهرباء الرياض"
+        "riyadh_electric_admin": "ادارة كهرباء الرياض",
+        "add": {
+            "title": "اضافة مستخلص",
+            "validation": {
+                "number_required": "رقم المستخلص مطلوب.",
+                "date_required": "تاريخ المستخلص مطلوب.",
+                "assay_required": "يجب تحديد مقايسة واحدة على الأقل."
+            },
+            "form": {
+                "invoice_number": "رقم الفاتورة",
+                "invoice_date": "تاريخ الفاتورة",
+                "extract_number": "رقم المستخلص",
+                "extract_date": "تاريخ المستخلص",
+                "status": "حالة المستخلص",
+                "riyadh_admin": "ادارة كهرباء الرياض",
+                "date": "التاريخ",
+                "financial_accounts": "الحسابات المالية",
+                "paid": "تم الصرف",
+                "adjustments": "التسويات",
+                "discounts": "الخصومات",
+                "incentives": "حوافز الانجاز",
+                "settlement": "تسوية ذمة",
+                "save_button": "حفظ",
+                "cancel_button": "إلغاء"
+            },
+            "search_assay_placeholder": "بحث برقم المقايسة...",
+            "table": {
+                "assay_number": "رقم المقايسة",
+                "name": "الاسم",
+                "district": "الحي",
+                "amount": "المبلغ",
+                "incentive": "الحافز",
+                "fine": "الغرامة",
+                "total": "الاجمالي"
+            },
+            "toast": {
+                "success_title": "تم إنشاء المستخلص",
+                "success_description": "تم حفظ المستخلص الجديد بنجاح.",
+                "error_title": "خطأ",
+                "error_description": "حدث خطأ أثناء حفظ المستخلص."
+            }
+        }
     }
 }

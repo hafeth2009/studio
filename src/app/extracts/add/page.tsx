@@ -52,6 +52,7 @@ import Link from 'next/link';
 import { Home, LoaderCircle, Search } from 'lucide-react';
 import type { Measurement } from '@/app/projects/page';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Separator } from '@/components/ui/separator';
 
 const assaySchema = z.object({
   assayId: z.string(),
@@ -183,11 +184,6 @@ export default function AddExtractPage() {
         });
     }
   };
-  
-  const filteredAssays = React.useMemo(() => {
-    if (!searchTerm) return fields;
-    return fields.filter(field => field.measurementNumber.includes(searchTerm));
-  }, [searchTerm, fields]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -207,7 +203,7 @@ export default function AddExtractPage() {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>{t('nav.extracts_add')}</BreadcrumbPage>
+              <BreadcrumbPage>{t('extracts_page.add.title')}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -219,135 +215,117 @@ export default function AddExtractPage() {
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-          <Card>
-            <CardContent className="p-6">
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <FormField
-                  control={form.control}
-                  name="invoiceNumber"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('extracts_page.add.form.invoice_number')}</FormLabel>
-                      <FormControl>
-                        <Input {...field} placeholder={t('extracts_page.add.form.invoice_number')}/>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="invoiceDate"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('extracts_page.add.form.invoice_date')}</FormLabel>
-                      <FormControl>
-                        <Input type="date" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="extractNumber"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('extracts_page.add.form.extract_number')}</FormLabel>
-                      <FormControl>
-                        <Input {...field} placeholder={t('extracts_page.add.form.extract_number')} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="extractDate"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('extracts_page.add.form.extract_date')}</FormLabel>
-                      <FormControl>
-                        <Input type="date" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardHeader>
-                <CardTitle>{t('extracts_page.add.form.status')}</CardTitle>
-            </CardHeader>
-             <CardContent>
-                <FormField
+            <div className="grid grid-cols-2 gap-x-16 gap-y-4">
+                <div className="flex flex-col justify-between gap-4">
+                    <FormField control={form.control} name="invoiceDate" render={({ field }) => (
+                         <FormItem className="grid grid-cols-3 items-center">
+                            <FormLabel className="text-end">{t('extracts_page.add.form.invoice_date')}</FormLabel>
+                            <div className="col-span-2"><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></div>
+                        </FormItem>
+                    )} />
+                     <FormField control={form.control} name="extractDate" render={({ field }) => (
+                         <FormItem className="grid grid-cols-3 items-center">
+                            <FormLabel className="text-end">{t('extracts_page.add.form.extract_date')}</FormLabel>
+                            <div className="col-span-2"><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></div>
+                        </FormItem>
+                    )} />
+                </div>
+
+                <div className="flex flex-col justify-between gap-4">
+                    <FormField control={form.control} name="invoiceNumber" render={({ field }) => (
+                        <FormItem className="grid grid-cols-3 items-center">
+                            <FormLabel className="text-end">{t('extracts_page.add.form.invoice_number')}</FormLabel>
+                            <div className="col-span-2"><FormControl><Input {...field} placeholder={t('extracts_page.add.form.invoice_number')} /></FormControl><FormMessage /></div>
+                        </FormItem>
+                    )} />
+                    <FormField control={form.control} name="extractNumber" render={({ field }) => (
+                         <FormItem className="grid grid-cols-3 items-center">
+                            <FormLabel className="text-end">{t('extracts_page.add.form.extract_number')}</FormLabel>
+                            <div className="col-span-2"><FormControl><Input {...field} placeholder={t('extracts_page.add.form.extract_number')} /></FormControl><FormMessage /></div>
+                        </FormItem>
+                    )} />
+                </div>
+            </div>
+            
+            <Separator />
+
+            <FormField
                 control={form.control}
                 name="status"
                 render={({ field }) => (
                     <FormItem>
-                        <FormControl>
-                            <RadioGroup
-                                onValueChange={field.onChange}
-                                defaultValue={field.value}
-                                className="grid grid-cols-1 md:grid-cols-3 gap-4"
-                            >
-                                <div className="flex items-center gap-4 rounded-md border p-4">
-                                     <RadioGroupItem value="riyadh_electric_admin" id="status-1" />
-                                    <div className="flex flex-col gap-2 w-full">
-                                        <FormLabel htmlFor="status-1">{t('extracts_page.add.form.riyadh_admin')}</FormLabel>
-                                        <FormField control={form.control} name="statusDate1" render={({ field }) => (
-                                            <FormItem><FormControl><Input type="date" {...field} /></FormControl></FormItem>
-                                        )}/>
-                                    </div>
+                        <RadioGroup
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                            className="grid grid-cols-1"
+                            dir="rtl"
+                        >
+                            <div className="grid grid-cols-3 items-center gap-4">
+                                <FormField control={form.control} name="statusDate1" render={({ field: dateField }) => (
+                                    <FormItem className="col-start-2">
+                                        <div className="relative">
+                                            <FormLabel className="absolute -top-3 left-1/2 -translate-x-1/2 bg-background px-1 text-xs text-muted-foreground">{t('extracts_page.add.form.date')}</FormLabel>
+                                            <FormControl><Input type="date" {...dateField} /></FormControl>
+                                        </div>
+                                    </FormItem>
+                                )}/>
+                                <div className="flex items-center justify-end gap-4">
+                                    <FormLabel htmlFor="status-1" className="text-base">{t('extracts_page.add.form.riyadh_admin')}</FormLabel>
+                                    <FormControl><RadioGroupItem value="riyadh_electric_admin" id="status-1" /></FormControl>
                                 </div>
-                                <div className="flex items-center gap-4 rounded-md border p-4">
-                                     <RadioGroupItem value="financial_accounts" id="status-2" />
-                                    <div className="flex flex-col gap-2 w-full">
-                                        <FormLabel htmlFor="status-2">{t('extracts_page.add.form.financial_accounts')}</FormLabel>
-                                        <FormField control={form.control} name="statusDate2" render={({ field }) => (
-                                            <FormItem><FormControl><Input type="date" {...field} /></FormControl></FormItem>
-                                        )}/>
-                                    </div>
+                            </div>
+                             <div className="grid grid-cols-3 items-center gap-4">
+                                <FormField control={form.control} name="statusDate2" render={({ field: dateField }) => (
+                                    <FormItem className="col-start-2">
+                                        <FormControl><Input type="date" {...dateField} /></FormControl>
+                                    </FormItem>
+                                )}/>
+                                <div className="flex items-center justify-end gap-4">
+                                    <FormLabel htmlFor="status-2" className="text-base">{t('extracts_page.add.form.financial_accounts')}</FormLabel>
+                                    <FormControl><RadioGroupItem value="financial_accounts" id="status-2" /></FormControl>
                                 </div>
-                                <div className="flex items-center gap-4 rounded-md border p-4">
-                                     <RadioGroupItem value="paid" id="status-3" />
-                                    <div className="flex flex-col gap-2 w-full">
-                                        <FormLabel htmlFor="status-3">{t('extracts_page.add.form.paid')}</FormLabel>
-                                        <FormField control={form.control} name="payDate" render={({ field }) => (
-                                            <FormItem><FormControl><Input type="date" {...field} /></FormControl></FormItem>
-                                        )}/>
-                                    </div>
+                            </div>
+                             <div className="grid grid-cols-3 items-center gap-4">
+                                 <FormField control={form.control} name="payDate" render={({ field: dateField }) => (
+                                    <FormItem className="col-start-2">
+                                        <FormControl><Input type="date" {...dateField} /></FormControl>
+                                    </FormItem>
+                                )}/>
+                                <div className="flex items-center justify-end gap-4">
+                                    <FormLabel htmlFor="status-3" className="text-base">{t('extracts_page.add.form.paid')}</FormLabel>
+                                     <FormControl><RadioGroupItem value="paid" id="status-3" /></FormControl>
                                 </div>
-                            </RadioGroup>
-                        </FormControl>
+                            </div>
+                        </RadioGroup>
                          <FormMessage />
                     </FormItem>
                 )}
-                />
-             </CardContent>
-          </Card>
+            />
+
+            <Separator />
           
-          <Card>
-            <CardHeader>
-                <CardTitle>{t('extracts_page.add.form.adjustments')}</CardTitle>
-            </CardHeader>
-             <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <FormField control={form.control} name="discount" render={({ field }) => (
-                        <FormItem><FormLabel>{t('extracts_page.add.form.discounts')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                    <FormField control={form.control} name="increase" render={({ field }) => (
-                        <FormItem><FormLabel>{t('extracts_page.add.form.incentives')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                    <FormField control={form.control} name="settlement" render={({ field }) => (
-                        <FormItem><FormLabel>{t('extracts_page.add.form.settlement')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                </div>
-             </CardContent>
-          </Card>
+            <div className="grid grid-cols-3 gap-8">
+                 <FormField control={form.control} name="discount" render={({ field }) => (
+                    <FormItem className="grid grid-cols-2 items-center">
+                        <FormLabel className="text-end">{t('extracts_page.add.form.discounts')}</FormLabel>
+                        <FormControl><Input type="number" {...field} /></FormControl><FormMessage />
+                    </FormItem>
+                )} />
+                <FormField control={form.control} name="increase" render={({ field }) => (
+                    <FormItem className="grid grid-cols-2 items-center">
+                        <FormLabel className="text-end">{t('extracts_page.add.form.incentives')}</FormLabel>
+                        <FormControl><Input type="number" {...field} /></FormControl><FormMessage />
+                    </FormItem>
+                )} />
+                <FormField control={form.control} name="settlement" render={({ field }) => (
+                    <FormItem className="grid grid-cols-2 items-center">
+                        <FormLabel className="text-end">{t('extracts_page.add.form.settlement')}</FormLabel>
+                        <FormControl><Input type="number" {...field} /></FormControl><FormMessage />
+                    </FormItem>
+                )} />
+            </div>
+
+            <Separator />
 
           <Card>
             <CardHeader>
@@ -360,7 +338,7 @@ export default function AddExtractPage() {
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
                 </div>
-                 <FormMessage>{form.formState.errors.assays?.message}</FormMessage>
+                 <FormMessage>{form.formState.errors.assays?.message || form.formState.errors.assays?.root?.message}</FormMessage>
             </CardHeader>
             <CardContent className="p-0">
               <ScrollArea className="h-96">
@@ -369,7 +347,7 @@ export default function AddExtractPage() {
                     <TableRow>
                       <TableHead className="w-12"><Checkbox onCheckedChange={checked => {
                         const newAssays = form.getValues('assays').map(a => ({...a, selected: !!checked}));
-                        form.setValue('assays', newAssays);
+                        replace(newAssays);
                       }} /></TableHead>
                       <TableHead>{t('extracts_page.add.table.assay_number')}</TableHead>
                       <TableHead>{t('extracts_page.add.table.name')}</TableHead>
@@ -383,24 +361,27 @@ export default function AddExtractPage() {
                   <TableBody>
                     {isLoading ? (
                         <TableRow><TableCell colSpan={8} className="h-60 text-center"><LoaderCircle className="animate-spin mx-auto"/></TableCell></TableRow>
-                    ) : filteredAssays.length > 0 ? (
-                        filteredAssays.map((field, index) => {
+                    ) : fields.length > 0 ? (
+                        fields.map((field, index) => {
                             const assay = form.watch(`assays.${index}`);
+                            if (searchTerm && !assay.measurementNumber.includes(searchTerm)) {
+                                return null;
+                            }
                             const total = (assay.amount || 0) + (assay.incentive || 0) - (assay.fine || 0);
                             return (
                                 <TableRow key={field.id}>
-                                    <TableCell><FormField control={form.control} name={`assays.${index}.selected`} render={({field}) => (
-                                        <FormItem><FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl></FormItem>
+                                    <TableCell><FormField control={form.control} name={`assays.${index}.selected`} render={({field: checkboxField}) => (
+                                        <FormItem><FormControl><Checkbox checked={checkboxField.value} onCheckedChange={checkboxField.onChange} /></FormControl></FormItem>
                                     )}/></TableCell>
                                     <TableCell>{field.measurementNumber}</TableCell>
                                     <TableCell>{field.name}</TableCell>
                                     <TableCell>{field.district}</TableCell>
                                     <TableCell>{field.amount.toFixed(2)}</TableCell>
-                                    <TableCell><FormField control={form.control} name={`assays.${index}.incentive`} render={({field}) => (
-                                        <FormItem><FormControl><Input type="number" className="w-24" {...field} /></FormControl></FormItem>
+                                    <TableCell><FormField control={form.control} name={`assays.${index}.incentive`} render={({field: inputField}) => (
+                                        <FormItem><FormControl><Input type="number" className="w-24" {...inputField} /></FormControl></FormItem>
                                     )}/></TableCell>
-                                    <TableCell><FormField control={form.control} name={`assays.${index}.fine`} render={({field}) => (
-                                        <FormItem><FormControl><Input type="number" className="w-24" {...field} /></FormControl></FormItem>
+                                    <TableCell><FormField control={form.control} name={`assays.${index}.fine`} render={({field: inputField}) => (
+                                        <FormItem><FormControl><Input type="number" className="w-24" {...inputField} /></FormControl></FormItem>
                                     )}/></TableCell>
                                     <TableCell>{total.toFixed(2)}</TableCell>
                                 </TableRow>
@@ -415,7 +396,7 @@ export default function AddExtractPage() {
             </CardContent>
           </Card>
 
-          <div className="flex justify-end gap-2">
+          <div className="flex justify-start gap-2">
             <Button
               type="button"
               variant="outline"

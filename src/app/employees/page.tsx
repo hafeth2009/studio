@@ -36,27 +36,8 @@ import { useFirestore, useCollection, useMemoFirebase, WithId, deleteDocumentNon
 import { collection, query, orderBy, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import type { Employee } from './view/[id]/page';
 
-export type Employee = {
-    id: string;
-    nameAr: string;
-    nameEn: string;
-    branch: string;
-    department: string;
-    jobTitle: string;
-    team: string;
-    nationality: string;
-    email?: string;
-    phone?: string;
-    status: string;
-    photoUrl?: string;
-    mobile?: string;
-    city?: string;
-    neighborhood?: string;
-    street?: string;
-    address?: string;
-    identityNumber?: string;
-  };
 
 export default function EmployeesPage() {
   const { t } = useLocale();
@@ -276,3 +257,4 @@ export default function EmployeesPage() {
     </div>
   );
 }
+

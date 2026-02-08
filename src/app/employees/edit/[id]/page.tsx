@@ -244,162 +244,158 @@ export default function EditEmployeePage() {
       </header>
        <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <Card>
-            <CardContent className="p-6">
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-                <div className="order-last flex flex-col items-center gap-4 md:order-first">
-                  <div className="relative size-48 rounded-md border bg-muted/50">
-                    {photoUrl ? (
-                      <Image
-                        src={photoUrl}
-                        alt={t('employees_page.add_page.photo_alt')}
-                        fill
-                        className="rounded-md object-cover"
-                      />
-                    ) : (
-                      <div className="flex size-full items-center justify-center">
-                        <ImageIcon className="size-16 text-muted-foreground" />
-                      </div>
-                    )}
-                  </div>
-                  <Label
-                    htmlFor="picture"
-                    className={cn(
-                      buttonVariants({ variant: 'outline' }),
-                      'cursor-pointer'
-                    )}
-                  >
-                    <FilePen className="me-2" />
-                    {t('employees_page.add_page.form.choose_photo')}
-                  </Label>
-                  <Input
-                    id="picture"
-                    type="file"
-                    accept="image/*"
-                    onChange={handlePhotoChange}
-                    className="sr-only"
-                  />
+        <Card>
+            <CardContent className="p-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+              <div className="md:col-span-1 flex flex-col items-center justify-start gap-4">
+                <div className="relative size-48 rounded-md border bg-muted/50">
+                  {photoUrl ? (
+                    <Image
+                      src={photoUrl}
+                      alt={t('employees_page.add_page.photo_alt')}
+                      fill
+                      className="rounded-md object-cover"
+                    />
+                  ) : (
+                    <div className="flex size-full items-center justify-center">
+                      <ImageIcon className="size-16 text-muted-foreground" />
+                    </div>
+                  )}
                 </div>
-                <div className="grid grid-cols-1 gap-6 md:col-span-2">
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <FormField
-                      control={form.control}
-                      name="nameAr"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t('employees_page.add_page.form.name_ar')}</FormLabel>
-                          <FormControl>
-                            <Input {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="nameEn"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t('employees_page.add_page.form.name_en')}</FormLabel>
-                          <FormControl>
-                            <Input {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="branch"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t('employees_page.add_page.form.branch')}</FormLabel>
-                          <Select onValueChange={field.onChange} value={field.value || ''} dir={dir}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder={t('employees_page.add_page.form.branch_placeholder')} />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <SelectItem value="main">{t('employees_page.add_page.form.main_branch')}</SelectItem>
-                               <SelectItem value="شقراء">شقراء</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                     <FormField
-                      control={form.control}
-                      name="department"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t('employees_page.add_page.form.department')}</FormLabel>
-                           <Select onValueChange={field.onChange} value={field.value || ''} dir={dir}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder={t('employees_page.add_page.form.department_placeholder')} />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                                <SelectItem value="hr">HR</SelectItem>
-                                <SelectItem value="it">IT</SelectItem>
-                                <SelectItem value="اداري">اداري</SelectItem>
-                                <SelectItem value="ارضي">ارضي</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="jobTitle"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t('employees_page.add_page.form.job_title')}</FormLabel>
-                           <Select onValueChange={field.onChange} value={field.value || ''} dir={dir}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder={t('employees_page.add_page.form.job_title_placeholder')} />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                                 <SelectItem value="Manager">Manager</SelectItem>
-                                 <SelectItem value="Developer">Developer</SelectItem>
-                                 <SelectItem value="مدير القسم">مدير القسم</SelectItem>
-                                 <SelectItem value="سكرتير">سكرتير</SelectItem>
-                                 <SelectItem value="عامل">عامل</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="team"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t('employees_page.add_page.form.team')}</FormLabel>
-                          <Select onValueChange={field.onChange} value={field.value || ''} dir={dir}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder={t('employees_page.add_page.form.team_placeholder')} />
-                              </SelectTrigger>
-                            </FormControl>
-                             <SelectContent>
-                                 <SelectItem value="Team A">Team A</SelectItem>
-                                 <SelectItem value="Team B">Team B</SelectItem>
-                                 <SelectItem value="اداري">اداري</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-                </div>
+                <Label
+                  htmlFor="picture"
+                  className={cn(
+                    buttonVariants({ variant: 'outline' }),
+                    'cursor-pointer'
+                  )}
+                >
+                  <FilePen className="me-2" />
+                  {t('employees_page.add_page.form.choose_photo')}
+                </Label>
+                <Input
+                  id="picture"
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePhotoChange}
+                  className="sr-only"
+                />
+              </div>
+              <div className="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <FormField
+                  control={form.control}
+                  name="nameAr"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('employees_page.add_page.form.name_ar')}</FormLabel>
+                      <FormControl>
+                        <Input {...field} value={field.value || ''} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="nameEn"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('employees_page.add_page.form.name_en')}</FormLabel>
+                      <FormControl>
+                        <Input {...field} value={field.value || ''} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="branch"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('employees_page.add_page.form.branch')}</FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value || ''} dir={dir}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder={t('employees_page.add_page.form.branch_placeholder')} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="main">{t('employees_page.add_page.form.main_branch')}</SelectItem>
+                          <SelectItem value="شقراء">شقراء</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="department"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('employees_page.add_page.form.department')}</FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value || ''} dir={dir}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder={t('employees_page.add_page.form.department_placeholder')} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="hr">HR</SelectItem>
+                          <SelectItem value="it">IT</SelectItem>
+                          <SelectItem value="اداري">اداري</SelectItem>
+                          <SelectItem value="ارضي">ارضي</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="jobTitle"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('employees_page.add_page.form.job_title')}</FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value || ''} dir={dir}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder={t('employees_page.add_page.form.job_title_placeholder')} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="Manager">Manager</SelectItem>
+                          <SelectItem value="Developer">Developer</SelectItem>
+                          <SelectItem value="مدير القسم">مدير القسم</SelectItem>
+                          <SelectItem value="سكرتير">سكرتير</SelectItem>
+                          <SelectItem value="عامل">عامل</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="team"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('employees_page.add_page.form.team')}</FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value || ''} dir={dir}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder={t('employees_page.add_page.form.team_placeholder')} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="Team A">Team A</SelectItem>
+                          <SelectItem value="Team B">Team B</SelectItem>
+                          <SelectItem value="اداري">اداري</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
             </CardContent>
           </Card>
@@ -454,7 +450,7 @@ export default function EditEmployeePage() {
                             <FormItem>
                             <FormLabel>{t('employees_page.add_page.contact.mobile')}</FormLabel>
                             <FormControl>
-                                <Input {...field} />
+                                <Input {...field} value={field.value || ''} />
                             </FormControl>
                             <FormMessage />
                             </FormItem>
@@ -467,7 +463,7 @@ export default function EditEmployeePage() {
                             <FormItem>
                             <FormLabel>{t('employees_page.add_page.contact.phone')}</FormLabel>
                             <FormControl>
-                                <Input {...field} />
+                                <Input {...field} value={field.value || ''} />
                             </FormControl>
                             <FormMessage />
                             </FormItem>
@@ -480,7 +476,7 @@ export default function EditEmployeePage() {
                             <FormItem>
                             <FormLabel>{t('employees_page.add_page.contact.email')}</FormLabel>
                             <FormControl>
-                                <Input type="email" {...field} />
+                                <Input type="email" {...field} value={field.value || ''} />
                             </FormControl>
                             <FormMessage />
                             </FormItem>
@@ -514,7 +510,7 @@ export default function EditEmployeePage() {
                             <FormItem>
                             <FormLabel>{t('employees_page.add_page.contact.neighborhood')}</FormLabel>
                             <FormControl>
-                                <Input {...field} />
+                                <Input {...field} value={field.value || ''} />
                             </FormControl>
                             <FormMessage />
                             </FormItem>
@@ -527,7 +523,7 @@ export default function EditEmployeePage() {
                             <FormItem>
                             <FormLabel>{t('employees_page.add_page.contact.street')}</FormLabel>
                             <FormControl>
-                                <Input {...field} />
+                                <Input {...field} value={field.value || ''} />
                             </FormControl>
                             <FormMessage />
                             </FormItem>
@@ -540,7 +536,7 @@ export default function EditEmployeePage() {
                             <FormItem className="sm:col-span-2 md:col-span-1">
                             <FormLabel>{t('employees_page.add_page.contact.address')}</FormLabel>
                             <FormControl>
-                                <Input {...field} />
+                                <Input {...field} value={field.value || ''} />
                             </FormControl>
                             <FormMessage />
                             </FormItem>
@@ -561,7 +557,7 @@ export default function EditEmployeePage() {
                           <FormItem>
                           <FormLabel>{t('employees_page.add_page.form.identity_number')}</FormLabel>
                           <FormControl>
-                              <Input placeholder={t('employees_page.add_page.form.identity_number_placeholder')} {...field} />
+                              <Input placeholder={t('employees_page.add_page.form.identity_number_placeholder')} {...field} value={field.value || ''} />
                           </FormControl>
                           <FormMessage />
                           </FormItem>
@@ -574,7 +570,7 @@ export default function EditEmployeePage() {
                           <FormItem>
                           <FormLabel>{t('employees_page.add_page.form.nationality')}</FormLabel>
                           <FormControl>
-                              <Input placeholder={t('employees_page.add_page.form.nationality_placeholder')} {...field} />
+                              <Input placeholder={t('employees_page.add_page.form.nationality_placeholder')} {...field} value={field.value || ''} />
                           </FormControl>
                           <FormMessage />
                           </FormItem>
@@ -598,7 +594,7 @@ export default function EditEmployeePage() {
                           <FormItem>
                           <FormLabel>{t('employees_page.add_page.passport.number')}</FormLabel>
                           <FormControl>
-                              <Input placeholder={t('employees_page.add_page.passport.number_placeholder')} {...field} />
+                              <Input placeholder={t('employees_page.add_page.passport.number_placeholder')} {...field} value={field.value || ''} />
                           </FormControl>
                           <FormMessage />
                           </FormItem>
@@ -611,7 +607,7 @@ export default function EditEmployeePage() {
                           <FormItem>
                           <FormLabel>{t('employees_page.add_page.passport.expiry')}</FormLabel>
                           <FormControl>
-                              <Input type="date" {...field} />
+                              <Input type="date" {...field} value={field.value || ''} />
                           </FormControl>
                           <FormMessage />
                           </FormItem>
@@ -635,7 +631,7 @@ export default function EditEmployeePage() {
                           <FormItem>
                           <FormLabel>{t('employees_page.add_page.insurance.provider')}</FormLabel>
                           <FormControl>
-                              <Input placeholder={t('employees_page.add_page.insurance.provider_placeholder')} {...field} />
+                              <Input placeholder={t('employees_page.add_page.insurance.provider_placeholder')} {...field} value={field.value || ''} />
                           </FormControl>
                           <FormMessage />
                           </FormItem>
@@ -648,7 +644,7 @@ export default function EditEmployeePage() {
                           <FormItem>
                           <FormLabel>{t('employees_page.add_page.insurance.policy_number')}</FormLabel>
                           <FormControl>
-                              <Input placeholder={t('employees_page.add_page.insurance.policy_number_placeholder')} {...field} />
+                              <Input placeholder={t('employees_page.add_page.insurance.policy_number_placeholder')} {...field} value={field.value || ''} />
                           </FormControl>
                           <FormMessage />
                           </FormItem>
@@ -672,7 +668,7 @@ export default function EditEmployeePage() {
                                     <FormItem>
                                     <FormLabel>{t('employees_page.add_page.financial.bank_name')}</FormLabel>
                                     <FormControl>
-                                        <Input placeholder={t('employees_page.add_page.financial.bank_name_placeholder')} {...field} />
+                                        <Input placeholder={t('employees_page.add_page.financial.bank_name_placeholder')} {...field} value={field.value || ''} />
                                     </FormControl>
                                     <FormMessage />
                                     </FormItem>
@@ -685,7 +681,7 @@ export default function EditEmployeePage() {
                                     <FormItem>
                                     <FormLabel>{t('employees_page.add_page.financial.iban')}</FormLabel>
                                     <FormControl>
-                                        <Input placeholder={t('employees_page.add_page.financial.iban_placeholder')} {...field} />
+                                        <Input placeholder={t('employees_page.add_page.financial.iban_placeholder')} {...field} value={field.value || ''} />
                                     </FormControl>
                                     <FormMessage />
                                     </FormItem>

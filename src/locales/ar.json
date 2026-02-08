@@ -97,7 +97,8 @@
     },
     "dashboard": {
         "main_screen_title": "الشاشة الرئيسية",
-        "welcome_back": "أهلاً بعودتك، إليك ملخص سريع ليومك.",
+        "welcome_back_name": "أهلاً بعودتك، {name}!",
+        "welcome_back": "إليك ملخص سريع ليومك.",
         "search_placeholder": "ابحث برقم المقايسة",
         "company_info": {
             "company_name": "اسم الشركة / المؤسسة",
@@ -124,8 +125,13 @@
         },
         "stats": {
             "total_employees": "إجمالي الموظفين",
+            "employees_description": "جميع الموظفين في النظام",
             "total_projects": "إجمالي المشاريع",
+            "projects_description": "جميع المشاريع النشطة والمكتملة",
             "active_alerts": "التنبيهات النشطة",
+            "alerts_description": "إعلانات على مستوى النظام",
+            "open_ncr": "تقارير عدم المطابقة المفتوحة",
+            "ncr_description": "تقارير الجودة المعلقة",
             "low_stock_items": "أصناف قليلة المخزون",
             "open_safety_reports": "تقارير السلامة المفتوحة",
             "pending_quality_checks": "فحوصات الجودة المعلقة",
@@ -138,6 +144,8 @@
         },
         "recent_activity": {
             "title": "النشاط الأخير",
+            "new_alert": "تنبيه جديد",
+            "by": "بواسطة {author}",
             "ncr_raised": "تم رفع تقرير عدم مطابقة جديد (#NCR-015) للمشروع X.",
             "employee_added": "تمت إضافة الموظف أحمد علي إلى النظام.",
             "low_stock": "مخزون \"خوذات السلامة\" أقل من الحد الأدنى."

@@ -97,7 +97,8 @@
     },
     "dashboard": {
         "main_screen_title": "Main Screen",
-        "welcome_back": "Welcome back, here's a quick summary for your day.",
+        "welcome_back_name": "Welcome back, {name}!",
+        "welcome_back": "Here's a quick summary for your day.",
         "search_placeholder": "Search by measurement number",
         "company_info": {
             "company_name": "Company / Foundation Name",
@@ -124,8 +125,13 @@
         },
         "stats": {
             "total_employees": "Total Employees",
+            "employees_description": "All employees in the system",
             "total_projects": "Total Projects",
+            "projects_description": "All active and completed projects",
             "active_alerts": "Active Alerts",
+            "alerts_description": "System-wide announcements",
+            "open_ncr": "Open NCRs",
+            "ncr_description": "Pending quality reports",
             "low_stock_items": "Low Stock Items",
             "open_safety_reports": "Open Safety Reports",
             "pending_quality_checks": "Pending Quality Checks",
@@ -138,6 +144,8 @@
         },
         "recent_activity": {
             "title": "Recent Activity",
+            "new_alert": "New Alert",
+            "by": "by {author}",
             "ncr_raised": "New NCR (#NCR-015) was raised for Project X.",
             "employee_added": "Employee Ahmed Ali was added to the system.",
             "low_stock": "Stock for \"Safety Helmets\" is below the minimum level."

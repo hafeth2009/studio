@@ -696,27 +696,6 @@
                 "closed": "Closed"
             }
         },
-        "ncr_add_page": {
-            "title": "Add Non-Conformance Report",
-            "breadcrumb": "Add NCR",
-            "form": {
-                "ncr_number": "NCR Number",
-                "ncr_number_placeholder": "Enter NCR number",
-                "date": "Date Raised",
-                "project": "Project",
-                "project_placeholder": "Select a project",
-                "responsible_person": "Responsible Person",
-                "responsible_person_placeholder": "Select an employee",
-                "description": "Description",
-                "description_placeholder": "Describe the non-conformance",
-                "save_button": "Save NCR",
-                "cancel_button": "Cancel"
-            },
-            "toast": {
-                "success_title": "NCR Added",
-                "success_description": "The new Non-Conformance Report has been added."
-            }
-        },
         "team": {
             "title": "Quality Team",
             "description": "Manage your quality assurance team members.",
@@ -1279,7 +1258,7 @@
             },
             "toast": {
                 "success_title": "Job Title Added",
-                "success_description": "The new job title has been added successfully."
+                "success_description": "The new job title has been successfully added."
             }
         },
         "edit_page": {
@@ -1580,6 +1559,43 @@
             "team": "Team",
             "search_button": "Search",
             "admin_team": "Admin"
+        }
+    },
+     "nationalities_page": {
+        "title": "Nationalities",
+        "add_button": "Add Nationality",
+        "table": {
+            "name": "Nationality Name",
+            "actions": "Actions"
+        },
+        "no_data": "No nationalities found.",
+        "delete_confirm": "Are you sure you want to delete this nationality?",
+        "delete_toast": {
+            "success_title": "Nationality Deleted",
+            "success_description": "The nationality has been successfully deleted."
+        },
+        "add_page": {
+            "title": "Add New Nationality",
+            "breadcrumb": "Add Nationality",
+            "form": {
+                "name": "Nationality Name",
+                "name_placeholder": "Enter nationality name",
+                "save_button": "Save",
+                "cancel_button": "Cancel"
+            },
+            "toast": {
+                "success_title": "Nationality Added",
+                "success_description": "The new nationality has been successfully added."
+            }
+        },
+        "edit_page": {
+            "title": "Edit Nationality",
+            "breadcrumb": "Edit",
+            "loading": "Loading nationality data...",
+            "toast": {
+                "success_title": "Nationality Updated",
+                "success_description": "The nationality data has been successfully updated."
+            }
         }
     }
 }

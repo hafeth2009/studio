@@ -339,7 +339,7 @@
         }
     },
     "attendance_page": {
-        "title": "الحضور والانصراف",
+        "title": "الحاضر والغياب",
         "add_record": "إضافة سجل",
         "print": "طباعة",
         "filters": {
@@ -1558,6 +1558,43 @@
             "team": "الفريق",
             "search_button": "بحث",
             "admin_team": "اداري"
+        }
+    },
+     "nationalities_page": {
+        "title": "الجنسيات",
+        "add_button": "إضافة جنسية",
+        "table": {
+            "name": "اسم الجنسية",
+            "actions": "الإجراءات"
+        },
+        "no_data": "لا توجد جنسيات.",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذه الجنسية؟",
+        "delete_toast": {
+            "success_title": "تم حذف الجنسية",
+            "success_description": "تم حذف الجنسية بنجاح."
+        },
+        "add_page": {
+            "title": "إضافة جنسية جديدة",
+            "breadcrumb": "إضافة جنسية",
+            "form": {
+                "name": "اسم الجنسية",
+                "name_placeholder": "أدخل اسم الجنسية",
+                "save_button": "حفظ",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة الجنسية",
+                "success_description": "تمت إضافة الجنسية الجديدة بنجاح."
+            }
+        },
+        "edit_page": {
+            "title": "تعديل الجنسية",
+            "breadcrumb": "تعديل",
+            "loading": "جاري تحميل بيانات الجنسية...",
+            "toast": {
+                "success_title": "تم تحديث الجنسية",
+                "success_description": "تم تحديث بيانات الجنسية بنجاح."
+            }
         }
     }
 }

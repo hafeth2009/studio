@@ -104,6 +104,10 @@ service cloud.firestore {
     // Business Data Collections (Public Read, Authenticated Write)
     // -------------------------------------------------------------------------
 
+     match /nationalities/{nationalityId} {
+      allow read, write: if isSignedIn() || isAdmin();
+    }
+    
     /**
      * @description Stores employee data.
      * @path /employees/{employeeId}
@@ -524,5 +528,3 @@ service cloud.firestore {
     }
   }
 }
-
-    

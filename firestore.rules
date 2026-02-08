@@ -112,6 +112,10 @@ service cloud.firestore {
       allow read, write: if isSignedIn() || isAdmin();
     }
     
+     match /banks/{bankId} {
+      allow read, write: if isSignedIn() || isAdmin();
+    }
+    
     match /publications/{publicationId} {
       allow read: if true;
       allow write: if isSignedIn() || isAdmin();

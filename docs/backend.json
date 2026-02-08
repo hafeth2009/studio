@@ -1466,6 +1466,18 @@
             }
         },
         "required": ["name", "contractNumber"]
+    },
+    "Bank": {
+        "title": "Bank",
+        "type": "object",
+        "description": "Represents a bank.",
+        "properties": {
+            "name": {
+                "type": "string",
+                "description": "The name of the bank."
+            }
+        },
+        "required": ["name"]
     }
   },
   "auth": {
@@ -1504,6 +1516,16 @@
             "$ref": "#/backend/entities/LeaveType"
           },
           "description": "Stores different types of employee leaves."
+        }
+      },
+       {
+        "path": "/banks/{bankId}",
+        "definition": {
+          "entityName": "Bank",
+          "schema": {
+            "$ref": "#/backend/entities/Bank"
+          },
+          "description": "Stores bank data."
         }
       },
       {

@@ -27,7 +27,7 @@
         "covenants_properties": "العهد والممتلكات",
         "company_vehicles": "مركبات الشركة",
         "company_branches": "فروع الشركة",
-        "attendance_absence": "الحضور والغياب",
+        "attendance_absence": "الحاضرون والغائبون",
         "company_departments": "أقسام الشركة",
         "teams": "الفرق",
         "job_titles": "المسميات الوظيفية",
@@ -1752,6 +1752,43 @@
             "toast": {
                 "success_title": "تم تحديث المدينة",
                 "success_description": "تم تحديث بيانات المدينة بنجاح."
+            }
+        }
+    },
+    "banks_page": {
+        "title": "البنوك",
+        "add_button": "إضافة بنك",
+        "table": {
+            "name": "اسم البنك",
+            "actions": "الإجراءات"
+        },
+        "no_data": "لا توجد بنوك.",
+        "delete_confirm": "هل أنت متأكد أنك تريد حذف هذا البنك؟",
+        "delete_toast": {
+            "success_title": "تم حذف البنك",
+            "success_description": "تم حذف البنك بنجاح."
+        },
+        "add_page": {
+            "title": "إضافة بنك جديد",
+            "breadcrumb": "إضافة بنك",
+            "form": {
+                "name": "اسم البنك",
+                "name_placeholder": "أدخل اسم البنك",
+                "save_button": "حفظ",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تمت إضافة البنك",
+                "success_description": "تمت إضافة البنك الجديد بنجاح."
+            }
+        },
+        "edit_page": {
+            "title": "تعديل البنك",
+            "breadcrumb": "تعديل",
+            "loading": "جاري تحميل بيانات البنك...",
+            "toast": {
+                "success_title": "تم تحديث البنك",
+                "success_description": "تم تحديث بيانات البنك بنجاح."
             }
         }
     }

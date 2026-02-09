@@ -772,25 +772,295 @@
     "hse_page": {
         "accidents": {
             "delete_confirm": "هل أنت متأكد من حذف تقرير الحادث هذا؟",
-            "delete_toast_success_title": "تم حذف الحادث"
+            "delete_toast_success_title": "تم حذف الحادث",
+            "title": "الحوادث",
+            "description": "سجل وتتبع حوادث مكان العمل.",
+            "add_button": "إضافة حادث",
+            "table": {
+                "project": "المشروع",
+                "employee": "الموظف",
+                "date": "التاريخ",
+                "severity": "الخطورة",
+                "description": "الوصف"
+            }
         },
         "near_misses": {
             "delete_confirm": "هل أنت متأكد من حذف تقرير الحادث الوشيك هذا؟",
-            "delete_toast_success_title": "تم حذف الحادث الوشيك"
+            "delete_toast_success_title": "تم حذف الحادث الوشيك",
+            "title": "الحوادث الوشيكة",
+            "description": "توثيق الحوادث الوشيكة لمنع الحوادث المستقبلية.",
+            "add_button": "إضافة حادث وشيك",
+            "table": {
+                "project": "المشروع",
+                "date": "التاريخ",
+                "reported_by": "المبلغ",
+                "description": "الوصف"
+            }
         },
         "work_permits": {
             "delete_confirm": "هل أنت متأكد من حذف تصريح العمل هذا؟",
-            "delete_toast_success_title": "تم حذف تصريح العمل"
+            "delete_toast_success_title": "تم حذف تصريح العمل",
+            "title": "تصاريح العمل",
+            "description": "إدارة تصاريح العمل للمهام عالية الخطورة.",
+            "add_button": "إضافة تصريح",
+            "table": {
+                "project": "المشروع",
+                "type": "النوع",
+                "expiry_date": "تاريخ الانتهاء",
+                "status": "الحالة"
+            },
+            "status": {
+                "active": "نشط",
+                "expired": "منتهي"
+            },
+            "add_page": {
+                "breadcrumb": "إضافة تصريح عمل",
+                "title": "إضافة تصريح عمل جديد",
+                "permit_number": "رقم التصريح",
+                "permit_number_placeholder": "أدخل رقم التصريح",
+                "upload_image": "تحميل صورة",
+                "issuer": "جهة الإصدار",
+                "select_employee_placeholder": "اختر موظفًا",
+                "receiver": "المستلم",
+                "start_date": "تاريخ البدء",
+                "end_date": "تاريخ الانتهاء",
+                "cancel_button": "إلغاء",
+                "save_button": "حفظ"
+            }
+        },
+        "accidents_add_page": {
+            "toast": {
+                "success_title": "تمت إضافة الحادث",
+                "success_description": "تم تسجيل تقرير الحادث الجديد بنجاح."
+            },
+            "breadcrumb": "إضافة حادث",
+            "title": "إضافة تقرير حادث جديد",
+            "form": {
+                "project": "المشروع",
+                "project_placeholder": "اختر مشروعًا",
+                "employee": "الموظف المصاب",
+                "employee_placeholder": "اختر موظفًا",
+                "date": "تاريخ الحادث",
+                "severity": "مستوى الخطورة",
+                "description": "وصف الحادث",
+                "description_placeholder": "أدخل وصفًا تفصيليًا للحادث"
+            }
+        },
+        "near_misses_add_page": {
+            "toast": {
+                "success_title": "تمت إضافة حادث وشيك",
+                "success_description": "تم تسجيل تقرير الحادث الوشيك الجديد بنجاح."
+            },
+            "breadcrumb": "إضافة حادث وشيك",
+            "title": "إضافة تقرير حادث وشيك جديد",
+            "form": {
+                "project": "المشروع",
+                "project_placeholder": "اختر مشروعًا",
+                "reported_by": "تم الإبلاغ بواسطة",
+                "reported_by_placeholder": "اختر الموظف المبلغ",
+                "date": "تاريخ الحادث",
+                "description": "وصف الحادث الوشيك",
+                "description_placeholder": "أدخل وصفًا تفصيليًا للحادث الوشيك"
+            }
+        },
+        "tabs": {
+            "accidents": "الحوادث",
+            "near_misses": "الحوادث الوشيكة",
+            "work_permits": "تصاريح العمل"
+        },
+        "table": {
+            "actions": "الإجراءات"
+        },
+        "severity": {
+            "high": "مرتفع",
+            "medium": "متوسط",
+            "low": "منخفض"
         }
     },
     "quality_page": {
         "reports": {
             "delete_confirm": "هل أنت متأكد من حذف هذا التقرير؟",
-            "delete_toast_success_title": "تم حذف التقرير"
+            "delete_toast_success_title": "تم حذف التقرير",
+            "title": "تقارير الفحص",
+            "description": "إدارة وتتبع تقارير فحص الجودة.",
+            "add_button": "إضافة تقرير",
+            "table": {
+                "report_number": "رقم التقرير",
+                "project": "المشروع",
+                "date": "تاريخ الفحص",
+                "inspector": "المفتش",
+                "status": "الحالة"
+            },
+            "status": {
+                "passed": "ناجح",
+                "failed": "فاشل"
+            }
         },
         "ncr": {
             "delete_confirm": "هل أنت متأكد من حذف تقرير عدم المطابقة هذا؟",
-            "delete_toast_success_title": "تم حذف تقرير عدم المطابقة"
+            "delete_toast_success_title": "تم حذف تقرير عدم المطابقة",
+            "title": "تقارير عدم المطابقة (NCR)",
+            "description": "تتبع وإدارة حالات عدم المطابقة.",
+            "add_button": "إضافة NCR",
+            "table": {
+                "id": "رقم NCR",
+                "project": "المشروع",
+                "date": "تاريخ الرفع",
+                "responsible": "المسؤول",
+                "status": "الحالة"
+            },
+            "status": {
+                "open": "مفتوح",
+                "closed": "مغلق"
+            }
+        },
+        "team": {
+            "delete_confirm": "هل أنت متأكد من حذف هذا العضو؟",
+            "delete_toast_success_title": "تم حذف العضو",
+            "delete_toast_success_description": "تم حذف عضو فريق الجودة بنجاح.",
+            "title": "فريق الجودة",
+            "description": "إدارة أعضاء فريق الجودة وأدوارهم.",
+            "add_button": "إضافة عضو",
+            "table": {
+                "name": "الاسم",
+                "role": "الدور"
+            }
+        },
+        "specifications": {
+            "delete_confirm": "هل أنت متأكد من حذف هذه المواصفة؟",
+            "delete_toast_success_title": "تم حذف المواصفة",
+            "delete_toast_success_description": "تم حذف مواصفة العمل بنجاح.",
+            "title": "مواصفات العمل",
+            "description": "مكتبة لمواصفات العمل الفنية.",
+            "add_button": "إضافة مواصفة",
+            "table": {
+                "title": "العنوان",
+                "type": "النوع",
+                "created_at": "تاريخ الإنشاء"
+            },
+            "types": {
+                "electrical": "كهرباء",
+                "civil": "مدني"
+            }
+        },
+        "tabs": {
+            "reports": "تقارير الفحص",
+            "ncr": "عدم المطابقة",
+            "team": "فريق الجودة",
+            "specifications": "مواصفات العمل"
+        },
+        "table": {
+            "actions": "الإجراءات"
+        },
+        "reports_add_page": {
+            "breadcrumb": "إضافة تقرير فحص",
+            "title": "إضافة تقرير فحص جديد",
+            "form": {
+                "report_number": "رقم التقرير",
+                "report_number_placeholder": "أدخل رقم التقرير",
+                "inspection_date": "تاريخ الفحص",
+                "project": "المشروع",
+                "project_placeholder": "اختر مشروعًا",
+                "inspector": "المفتش",
+                "inspector_placeholder": "اختر المفتش",
+                "status": "الحالة",
+                "description": "الوصف",
+                "description_placeholder": "أدخل وصفًا لنتائج الفحص",
+                "cancel_button": "إلغاء",
+                "save_button": "حفظ"
+            },
+            "toast": {
+                "success_title": "تمت إضافة التقرير",
+                "success_description": "تم إنشاء تقرير الفحص الجديد بنجاح."
+            }
+        },
+        "ncr_add_page": {
+            "breadcrumb": "إضافة تقرير عدم مطابقة",
+            "title": "إضافة تقرير عدم مطابقة جديد",
+            "form": {
+                "ncr_number": "رقم NCR",
+                "ncr_number_placeholder": "أدخل رقم NCR",
+                "date": "تاريخ الرفع",
+                "project": "المشروع",
+                "project_placeholder": "اختر مشروعًا",
+                "responsible_person": "الشخص المسؤول",
+                "responsible_person_placeholder": "اختر الشخص المسؤول",
+                "description": "وصف عدم المطابقة",
+                "description_placeholder": "أدخل وصفًا تفصيليًا"
+            },
+            "toast": {
+                "success_title": "تمت إضافة تقرير عدم المطابقة",
+                "success_description": "تم إنشاء تقرير عدم المطابقة الجديد بنجاح."
+            }
+        },
+        "team_add_page": {
+            "breadcrumb": "إضافة عضو للفريق",
+            "title": "إضافة عضو جديد لفريق الجودة",
+            "form": {
+                "name": "الاسم",
+                "name_placeholder": "أدخل اسم العضو",
+                "role": "الدور",
+                "role_placeholder": "اختر دورًا",
+                "roles": {
+                    "quality_engineer": "مهندس جودة",
+                    "electrical_supervisor": "مشرف أعمال كهربائية",
+                    "civil_supervisor": "مشرف أعمال مدنية"
+                },
+                "cancel_button": "إلغاء",
+                "save_button": "حفظ"
+            },
+            "toast": {
+                "success_title": "تمت إضافة العضو",
+                "success_description": "تمت إضافة عضو فريق الجودة الجديد بنجاح."
+            }
+        },
+        "team_edit_page": {
+            "breadcrumb": "تعديل عضو الفريق",
+            "title": "تعديل عضو فريق الجودة",
+            "loading": "جاري تحميل بيانات العضو...",
+            "form": {
+                "cancel_button": "إلغاء",
+                "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث العضو",
+                "success_description": "تم تحديث بيانات عضو الفريق بنجاح."
+            }
+        },
+        "spec_add_page": {
+            "breadcrumb": "إضافة مواصفة",
+            "title": "إضافة مواصفة عمل جديدة",
+            "form": {
+                "title": "العنوان",
+                "title_placeholder": "أدخل عنوان المواصفة",
+                "type": "النوع",
+                "type_placeholder": "اختر النوع",
+                "types": {
+                    "electrical": "كهربائية",
+                    "civil": "مدنية"
+                },
+                "description": "الوصف",
+                "description_placeholder": "أدخل وصفًا مختصرًا",
+                "cancel_button": "إلغاء",
+                "save_button": "حفظ"
+            },
+            "toast": {
+                "success_title": "تمت إضافة المواصفة",
+                "success_description": "تمت إضافة مواصفة العمل الجديدة بنجاح."
+            }
+        },
+        "spec_edit_page": {
+            "breadcrumb": "تعديل مواصفة",
+            "title": "تعديل مواصفة عمل",
+            "loading": "جاري تحميل بيانات المواصفة...",
+            "form": {
+                "cancel_button": "إلغاء",
+                "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث المواصفة",
+                "success_description": "تم تحديث مواصفة العمل بنجاح."
+            }
         }
     }
 }

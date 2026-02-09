@@ -772,25 +772,295 @@
     "hse_page": {
         "accidents": {
             "delete_confirm": "Are you sure you want to delete this accident report?",
-            "delete_toast_success_title": "Accident Deleted"
+            "delete_toast_success_title": "Accident Deleted",
+            "title": "Accidents",
+            "description": "Log and track workplace accidents.",
+            "add_button": "Add Accident",
+            "table": {
+                "project": "Project",
+                "employee": "Employee",
+                "date": "Date",
+                "severity": "Severity",
+                "description": "Description"
+            }
         },
         "near_misses": {
             "delete_confirm": "Are you sure you want to delete this near-miss report?",
-            "delete_toast_success_title": "Near-Miss Deleted"
+            "delete_toast_success_title": "Near-Miss Deleted",
+            "title": "Near Misses",
+            "description": "Document near-miss incidents to prevent future accidents.",
+            "add_button": "Add Near Miss",
+            "table": {
+                "project": "Project",
+                "date": "Date",
+                "reported_by": "Reported By",
+                "description": "Description"
+            }
         },
         "work_permits": {
             "delete_confirm": "Are you sure you want to delete this work permit?",
-            "delete_toast_success_title": "Work Permit Deleted"
+            "delete_toast_success_title": "Work Permit Deleted",
+            "title": "Work Permits",
+            "description": "Manage work permits for high-risk tasks.",
+            "add_button": "Add Permit",
+            "table": {
+                "project": "Project",
+                "type": "Type",
+                "expiry_date": "Expiry Date",
+                "status": "Status"
+            },
+            "status": {
+                "active": "Active",
+                "expired": "Expired"
+            },
+            "add_page": {
+                "breadcrumb": "Add Work Permit",
+                "title": "Add New Work Permit",
+                "permit_number": "Permit Number",
+                "permit_number_placeholder": "Enter permit number",
+                "upload_image": "Upload Image",
+                "issuer": "Issuer",
+                "select_employee_placeholder": "Select an employee",
+                "receiver": "Receiver",
+                "start_date": "Start Date",
+                "end_date": "End Date",
+                "cancel_button": "Cancel",
+                "save_button": "Save"
+            }
+        },
+        "accidents_add_page": {
+            "toast": {
+                "success_title": "Accident Added",
+                "success_description": "The new accident report has been successfully logged."
+            },
+            "breadcrumb": "Add Accident",
+            "title": "Add New Accident Report",
+            "form": {
+                "project": "Project",
+                "project_placeholder": "Select a project",
+                "employee": "Injured Employee",
+                "employee_placeholder": "Select an employee",
+                "date": "Date of Accident",
+                "severity": "Severity Level",
+                "description": "Description of Accident",
+                "description_placeholder": "Enter a detailed description of the accident"
+            }
+        },
+        "near_misses_add_page": {
+            "toast": {
+                "success_title": "Near Miss Added",
+                "success_description": "The new near-miss report has been successfully logged."
+            },
+            "breadcrumb": "Add Near Miss",
+            "title": "Add New Near-Miss Report",
+            "form": {
+                "project": "Project",
+                "project_placeholder": "Select a project",
+                "reported_by": "Reported By",
+                "reported_by_placeholder": "Select the reporting employee",
+                "date": "Date of Incident",
+                "description": "Description of Near Miss",
+                "description_placeholder": "Enter a detailed description of the near miss"
+            }
+        },
+        "tabs": {
+            "accidents": "Accidents",
+            "near_misses": "Near Misses",
+            "work_permits": "Work Permits"
+        },
+        "table": {
+            "actions": "Actions"
+        },
+        "severity": {
+            "high": "High",
+            "medium": "Medium",
+            "low": "Low"
         }
     },
     "quality_page": {
         "reports": {
             "delete_confirm": "Are you sure you want to delete this report?",
-            "delete_toast_success_title": "Report Deleted"
+            "delete_toast_success_title": "Report Deleted",
+            "title": "Inspection Reports",
+            "description": "Manage and track quality inspection reports.",
+            "add_button": "Add Report",
+            "table": {
+                "report_number": "Report No.",
+                "project": "Project",
+                "date": "Inspection Date",
+                "inspector": "Inspector",
+                "status": "Status"
+            },
+            "status": {
+                "passed": "Passed",
+                "failed": "Failed"
+            }
         },
         "ncr": {
             "delete_confirm": "Are you sure you want to delete this NCR?",
-            "delete_toast_success_title": "NCR Deleted"
+            "delete_toast_success_title": "NCR Deleted",
+            "title": "Non-Conformance Reports (NCR)",
+            "description": "Track and manage non-conformances.",
+            "add_button": "Add NCR",
+            "table": {
+                "id": "NCR No.",
+                "project": "Project",
+                "date": "Date Raised",
+                "responsible": "Responsible",
+                "status": "Status"
+            },
+            "status": {
+                "open": "Open",
+                "closed": "Closed"
+            }
+        },
+        "team": {
+            "delete_confirm": "Are you sure you want to delete this member?",
+            "delete_toast_success_title": "Member Deleted",
+            "delete_toast_success_description": "The quality team member has been deleted.",
+            "title": "Quality Team",
+            "description": "Manage members of the quality team and their roles.",
+            "add_button": "Add Member",
+            "table": {
+                "name": "Name",
+                "role": "Role"
+            }
+        },
+        "specifications": {
+            "delete_confirm": "Are you sure you want to delete this specification?",
+            "delete_toast_success_title": "Specification Deleted",
+            "delete_toast_success_description": "The work specification has been deleted.",
+            "title": "Work Specifications",
+            "description": "A library of technical work specifications.",
+            "add_button": "Add Specification",
+            "table": {
+                "title": "Title",
+                "type": "Type",
+                "created_at": "Date Created"
+            },
+            "types": {
+                "electrical": "Electrical",
+                "civil": "Civil"
+            }
+        },
+        "tabs": {
+            "reports": "Inspection Reports",
+            "ncr": "NCR",
+            "team": "Quality Team",
+            "specifications": "Specifications"
+        },
+        "table": {
+            "actions": "Actions"
+        },
+        "reports_add_page": {
+            "breadcrumb": "Add Inspection Report",
+            "title": "Add New Inspection Report",
+            "form": {
+                "report_number": "Report Number",
+                "report_number_placeholder": "Enter report number",
+                "inspection_date": "Inspection Date",
+                "project": "Project",
+                "project_placeholder": "Select a project",
+                "inspector": "Inspector",
+                "inspector_placeholder": "Select an inspector",
+                "status": "Status",
+                "description": "Description",
+                "description_placeholder": "Enter a description of inspection findings",
+                "cancel_button": "Cancel",
+                "save_button": "Save"
+            },
+            "toast": {
+                "success_title": "Report Added",
+                "success_description": "The new inspection report has been created."
+            }
+        },
+        "ncr_add_page": {
+            "breadcrumb": "Add NCR",
+            "title": "Add New Non-Conformance Report",
+            "form": {
+                "ncr_number": "NCR Number",
+                "ncr_number_placeholder": "Enter NCR number",
+                "date": "Date Raised",
+                "project": "Project",
+                "project_placeholder": "Select a project",
+                "responsible_person": "Responsible Person",
+                "responsible_person_placeholder": "Select a responsible person",
+                "description": "Description of Non-Conformance",
+                "description_placeholder": "Enter a detailed description"
+            },
+            "toast": {
+                "success_title": "NCR Added",
+                "success_description": "The new NCR has been created successfully."
+            }
+        },
+        "team_add_page": {
+            "breadcrumb": "Add Team Member",
+            "title": "Add New Quality Team Member",
+            "form": {
+                "name": "Name",
+                "name_placeholder": "Enter member's name",
+                "role": "Role",
+                "role_placeholder": "Select a role",
+                "roles": {
+                    "quality_engineer": "Quality Engineer",
+                    "electrical_supervisor": "Electrical Works Supervisor",
+                    "civil_supervisor": "Civil Works Supervisor"
+                },
+                "cancel_button": "Cancel",
+                "save_button": "Save"
+            },
+            "toast": {
+                "success_title": "Member Added",
+                "success_description": "The new quality team member has been added."
+            }
+        },
+        "team_edit_page": {
+            "breadcrumb": "Edit Team Member",
+            "title": "Edit Quality Team Member",
+            "loading": "Loading member data...",
+            "form": {
+                "cancel_button": "Cancel",
+                "save_button": "Save Changes"
+            },
+            "toast": {
+                "success_title": "Member Updated",
+                "success_description": "The team member has been updated successfully."
+            }
+        },
+        "spec_add_page": {
+            "breadcrumb": "Add Specification",
+            "title": "Add New Work Specification",
+            "form": {
+                "title": "Title",
+                "title_placeholder": "Enter the specification title",
+                "type": "Type",
+                "type_placeholder": "Select a type",
+                "types": {
+                    "electrical": "Electrical",
+                    "civil": "Civil"
+                },
+                "description": "Description",
+                "description_placeholder": "Enter a brief description",
+                "cancel_button": "Cancel",
+                "save_button": "Save"
+            },
+            "toast": {
+                "success_title": "Specification Added",
+                "success_description": "The new work specification has been added."
+            }
+        },
+        "spec_edit_page": {
+            "breadcrumb": "Edit Specification",
+            "title": "Edit Work Specification",
+            "loading": "Loading specification data...",
+            "form": {
+                "cancel_button": "Cancel",
+                "save_button": "Save Changes"
+            },
+            "toast": {
+                "success_title": "Specification Updated",
+                "success_description": "The work specification has been updated."
+            }
         }
     }
 }

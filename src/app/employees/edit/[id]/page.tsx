@@ -560,19 +560,15 @@ export default function EditEmployeePage() {
               <TabsTrigger value="job"> <Briefcase className="me-2" /> {t('employees_page.add_page.tabs.job_data')} </TabsTrigger>
             </TabsList>
             <TabsContent value="contact">
-              <Card>
-                <CardContent className="p-6">
-                <div className="grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2">
-                    <FormField control={form.control} name="mobile" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.mobile')}</FormLabel><FormControl className="col-span-2"><Input {...field} value={field.value || ''} /></FormControl></FormItem>)} />
-                    <FormField control={form.control} name="phone" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.phone')}</FormLabel><FormControl className="col-span-2"><Input {...field} value={field.value || ''} /></FormControl></FormItem>)} />
-                    <FormField control={form.control} name="email" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.email')}</FormLabel><FormControl className="col-span-2"><Input type="email" {...field} value={field.value || ''} /></FormControl></FormItem>)} />
-                    <FormField control={form.control} name="city" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.city')}</FormLabel><Select onValueChange={field.onChange} value={field.value || ''} dir={dir}><FormControl className="col-span-2"><SelectTrigger><SelectValue placeholder={t('employees_page.add_page.contact.city_placeholder')} /></SelectTrigger></FormControl><SelectContent><SelectItem value="الارطاويه">الارطاويه</SelectItem><SelectItem value="riyadh">Riyadh</SelectItem><SelectItem value="jeddah">Jeddah</SelectItem></SelectContent></Select></FormItem>)} />
-                    <FormField control={form.control} name="neighborhood" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.neighborhood')}</FormLabel><FormControl className="col-span-2"><Input {...field} value={field.value || ''} /></FormControl></FormItem>)} />
-                    <FormField control={form.control} name="street" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.street')}</FormLabel><FormControl className="col-span-2"><Input {...field} value={field.value || ''} /></FormControl></FormItem>)} />
-                    <FormField control={form.control} name="address" render={({ field }) => ( <FormItem className="grid grid-cols-3 items-center"><FormLabel className="text-end me-4">{t('employees_page.add_page.contact.address')}</FormLabel><FormControl className="col-span-2"><Input {...field} value={field.value || ''} /></FormControl></FormItem>)} />
-                  </div>
-                </CardContent>
-              </Card>
+              <Card><CardContent className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <FormField control={form.control} name="mobile" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.add_page.contact.mobile')}</FormLabel><FormControl><Input {...field} value={field.value || ''} /></FormControl></FormItem>)} />
+                <FormField control={form.control} name="phone" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.add_page.contact.phone')}</FormLabel><FormControl><Input {...field} value={field.value || ''} /></FormControl></FormItem>)} />
+                <FormField control={form.control} name="email" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.add_page.contact.email')}</FormLabel><FormControl><Input type="email" {...field} value={field.value || ''} /></FormControl></FormItem>)} />
+                <FormField control={form.control} name="city" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.add_page.contact.city')}</FormLabel><Select onValueChange={field.onChange} value={field.value || ''} dir={dir}><FormControl><SelectTrigger><SelectValue placeholder={t('employees_page.add_page.contact.city_placeholder')} /></SelectTrigger></FormControl><SelectContent><SelectItem value="الارطاويه">الارطاويه</SelectItem><SelectItem value="riyadh">Riyadh</SelectItem><SelectItem value="jeddah">Jeddah</SelectItem></SelectContent></Select></FormItem>)} />
+                <FormField control={form.control} name="neighborhood" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.add_page.contact.neighborhood')}</FormLabel><FormControl><Input {...field} value={field.value || ''} /></FormControl></FormItem>)} />
+                <FormField control={form.control} name="street" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.add_page.contact.street')}</FormLabel><FormControl><Input {...field} value={field.value || ''} /></FormControl></FormItem>)} />
+                <FormField control={form.control} name="address" render={({ field }) => ( <FormItem className="md:col-span-2"><FormLabel>{t('employees_page.add_page.contact.address')}</FormLabel><FormControl><Input {...field} value={field.value || ''} /></FormControl></FormItem>)} />
+              </CardContent></Card>
             </TabsContent>
             <TabsContent value="residence">
                <Card>
@@ -674,20 +670,18 @@ export default function EditEmployeePage() {
             <TabsContent value="personal">
                 <Card>
                     <CardHeader><CardTitle>{t('employees_page.add_page.tabs.personal_info')}</CardTitle></CardHeader>
-                    <CardContent className="p-6">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <CardContent className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                             <FormField control={form.control} name="dateOfBirth" render={({ field }) => (<FormItem><FormLabel>{t('auth.dob_label')}</FormLabel><FormControl><Input type="date" {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
                             <FormField control={form.control} name="placeOfBirth" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.personal_info.place_of_birth')}</FormLabel><FormControl><Input {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
                             <FormField control={form.control} name="gender" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.personal_info.gender')}</FormLabel><Select onValueChange={field.onChange} value={field.value} dir={dir}><FormControl><SelectTrigger><SelectValue placeholder={t('employees_page.personal_info.gender_placeholder')} /></SelectTrigger></FormControl><SelectContent><SelectItem value="male">{t('employees_page.personal_info.genders.male')}</SelectItem><SelectItem value="female">{t('employees_page.personal_info.genders.female')}</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
                             <FormField control={form.control} name="maritalStatus" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.personal_info.marital_status')}</FormLabel><Select onValueChange={field.onChange} value={field.value} dir={dir}><FormControl><SelectTrigger><SelectValue placeholder={t('employees_page.personal_info.marital_status_placeholder')} /></SelectTrigger></FormControl><SelectContent><SelectItem value="single">{t('employees_page.personal_info.marital_statuses.single')}</SelectItem><SelectItem value="married">{t('employees_page.personal_info.marital_statuses.married')}</SelectItem><SelectItem value="divorced">{t('employees_page.personal_info.marital_statuses.divorced')}</SelectItem><SelectItem value="widowed">{t('employees_page.personal_info.marital_statuses.widowed')}</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
-                        </div>
-                        <div className="mt-8">
-                            <h3 className="text-lg font-semibold mb-4">{t('employees_page.personal_info.emergency_contact')}</h3>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                 <FormField control={form.control} name="emergencyContactName" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.personal_info.emergency_contact_name')}</FormLabel><FormControl><Input {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
-                                 <FormField control={form.control} name="emergencyContactPhone" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.personal_info.emergency_contact_phone')}</FormLabel><FormControl><Input {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
+                            <div className="md:col-span-2 mt-4">
+                                <h3 className="text-lg font-semibold mb-4">{t('employees_page.personal_info.emergency_contact')}</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <FormField control={form.control} name="emergencyContactName" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.personal_info.emergency_contact_name')}</FormLabel><FormControl><Input {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
+                                    <FormField control={form.control} name="emergencyContactPhone" render={({ field }) => (<FormItem><FormLabel>{t('employees_page.personal_info.emergency_contact_phone')}</FormLabel><FormControl><Input {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
+                                </div>
                             </div>
-                        </div>
                     </CardContent>
                 </Card>
             </TabsContent>
@@ -696,54 +690,22 @@ export default function EditEmployeePage() {
                     <CardHeader>
                         <CardTitle>{t('employees_page.add_page.tabs.financial_info')}</CardTitle>
                     </CardHeader>
-                    <CardContent className="p-6">
-                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                             <FormField
-                                control={form.control}
-                                name="bankName"
-                                render={({ field }) => (
-                                    <FormItem>
-                                    <FormLabel>{t('employees_page.add_page.financial.bank_name')}</FormLabel>
-                                    <FormControl>
-                                        <Input placeholder={t('employees_page.add_page.financial.bank_name_placeholder')} {...field} value={field.value || ''} />
-                                    </FormControl>
-                                    <FormMessage />
-                                    </FormItem>
-                                )}
-                                />
-                             <FormField
-                                control={form.control}
-                                name="iban"
-                                render={({ field }) => (
-                                    <FormItem>
-                                    <FormLabel>{t('employees_page.add_page.financial.iban')}</FormLabel>
-                                    <FormControl>
-                                        <Input placeholder={t('employees_page.add_page.financial.iban_placeholder')} {...field} value={field.value || ''} />
-                                    </FormControl>
-                                    <FormMessage />
-                                    </FormItem>
-                                )}
-                                />
-                        </div>
+                    <CardContent className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                         <FormField control={form.control} name="bankName" render={({ field }) => ( <FormItem> <FormLabel>{t('employees_page.add_page.financial.bank_name')}</FormLabel> <FormControl> <Input placeholder={t('employees_page.add_page.financial.bank_name_placeholder')} {...field} value={field.value || ''} /> </FormControl> <FormMessage /> </FormItem> )}/>
+                         <FormField control={form.control} name="iban" render={({ field }) => ( <FormItem> <FormLabel>{t('employees_page.add_page.financial.iban')}</FormLabel> <FormControl> <Input placeholder={t('employees_page.add_page.financial.iban_placeholder')} {...field} value={field.value || ''} /> </FormControl> <FormMessage /> </FormItem> )}/>
                     </CardContent>
                 </Card>
             </TabsContent>
             <TabsContent value="job">
                 <Card>
-                    <CardHeader>
-                        <CardTitle>{t('employees_page.add_page.tabs.job_data')}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="p-6">
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <CardHeader><CardTitle>{t('employees_page.add_page.tabs.job_data')}</CardTitle></CardHeader>
+                    <CardContent className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                         <FormField control={form.control} name="fileNumber" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.job_data.file_number')}</FormLabel><FormControl><Input {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
                         <FormField control={form.control} name="username" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.job_data.username')}</FormLabel><FormControl><Input {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
                         <FormField control={form.control} name="hireDate" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.job_data.hire_date')}</FormLabel><FormControl><Input type="date" {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
                         <FormField control={form.control} name="endDate" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.job_data.end_date')}</FormLabel><FormControl><Input type="date" {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
-                        <div className="flex items-center space-x-2 pt-6">
-                           <FormField control={form.control} name="isSeconded" render={({ field }) => ( <FormItem className="flex flex-row items-center space-x-3 space-y-0 rtl:space-x-reverse"><FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl><FormLabel className="font-normal">{t('employees_page.job_data.is_seconded')}</FormLabel></FormItem>)} />
-                        </div>
+                        <FormField control={form.control} name="isSeconded" render={({ field }) => ( <FormItem className="flex flex-row items-center space-x-3 space-y-0 pt-8 rtl:space-x-reverse"><FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl><FormLabel className="font-normal">{t('employees_page.job_data.is_seconded')}</FormLabel></FormItem>)} />
                         <FormField control={form.control} name="secondmentEntity" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.job_data.secondment_entity')}</FormLabel><FormControl><Input {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
-                    </div>
                     </CardContent>
                 </Card>
             </TabsContent>

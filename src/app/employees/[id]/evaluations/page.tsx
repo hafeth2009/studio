@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import dayjs from 'dayjs';
 import { useToast } from '@/hooks/use-toast';
+import { EmployeeViewHeader } from '../../components/employee-view-header';
 
 export type EvaluationRecord = {
     title: string;
@@ -73,8 +74,12 @@ export default function EmployeeEvaluationsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <Breadcrumb>
+      <EmployeeViewHeader
+        employeeId={employeeId}
+        employeeNameAr={employee?.nameAr}
+        employeeNameEn={employee?.nameEn}
+      />
+      <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
               <BreadcrumbLink asChild>
@@ -102,11 +107,10 @@ export default function EmployeeEvaluationsPage() {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-      </header>
 
       <div className="flex items-center justify-between">
          <h1 className="font-headline text-2xl font-semibold">
-            {t('evaluations_page.title')} - {employee?.nameAr}
+            {t('evaluations_page.title')}
         </h1>
         <Button asChild>
             <Link href={`/employees/${employeeId}/evaluations/add`}>

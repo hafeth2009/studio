@@ -40,6 +40,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { useEffect } from 'react';
 import dayjs from 'dayjs';
+import { EmployeeViewHeader } from '../../../components/employee-view-header';
 
 const leaveRequestSchema = z.object({
   leaveTypeId: z.string().min(1, 'Leave type is required'),
@@ -135,44 +136,42 @@ export default function AddLeaveRequestPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex items-start justify-between">
-        <div>
-            <h1 className="font-headline text-2xl font-semibold text-primary">
-                {employee?.nameAr || '...'}
-            </h1>
-            <Breadcrumb>
-                <BreadcrumbList>
-                <BreadcrumbItem>
-                    <BreadcrumbLink asChild>
-                    <Link href="/" className="flex items-center gap-2">
-                        <Home className="size-4" />
-                        {t('nav.main_screen')}
-                    </Link>
-                    </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                    <BreadcrumbLink asChild>
-                        <Link href="/employees">{t('nav.employees')}</Link>
-                    </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                    <BreadcrumbLink asChild>
-                        <Link href={`/employees/view/${employeeId}`}>{employee?.nameAr || '...'}</Link>
-                    </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                    <BreadcrumbPage>
-                    {t('leaves_page.add_page.breadcrumb')}
-                    </BreadcrumbPage>
-                </BreadcrumbItem>
-                </BreadcrumbList>
-            </Breadcrumb>
-        </div>
-      </header>
-
+      <EmployeeViewHeader
+        employeeId={employeeId}
+        employeeNameAr={employee?.nameAr}
+        employeeNameEn={employee?.nameEn}
+      />
+        <Breadcrumb>
+            <BreadcrumbList>
+            <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                <Link href="/" className="flex items-center gap-2">
+                    <Home className="size-4" />
+                    {t('nav.main_screen')}
+                </Link>
+                </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                    <Link href="/employees">{t('nav.employees')}</Link>
+                </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                    <Link href={`/employees/view/${employeeId}`}>{employee?.nameAr || '...'}</Link>
+                </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+                <BreadcrumbPage>
+                {t('leaves_page.add_page.breadcrumb')}
+                </BreadcrumbPage>
+            </BreadcrumbItem>
+            </BreadcrumbList>
+        </Breadcrumb>
+    
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border rounded-lg p-6">

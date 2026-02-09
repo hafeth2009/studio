@@ -14,14 +14,6 @@ import { collection, doc } from 'firebase/firestore';
 import { useParams, useRouter } from 'next/navigation';
 import { useLocale } from '@/hooks/use-locale';
 import { useToast } from '@/hooks/use-toast';
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
@@ -40,11 +32,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import Link from 'next/link';
-import { Home, LoaderCircle, FilePen, Printer, Star, CalendarDays, Cog } from 'lucide-react';
+import { LoaderCircle } from 'lucide-react';
 import type { Employee } from '@/app/employees/view/[id]/page';
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
-import { ChevronDown } from 'lucide-react';
+import { EmployeeViewHeader } from '../../../components/employee-view-header';
 
 const evaluationSchema = z.object({
   templateUsed: z.string().min(1, 'Template is required'),
@@ -106,82 +96,11 @@ export default function AddEmployeeEvaluationPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold text-primary">
-          {employee?.nameAr} <span className="text-muted-foreground">&raquo;</span> {employee?.nameEn}
-        </h1>
-        <div className="flex items-center gap-2">
-            <Button variant="outline" asChild><Link href="/"><Home /></Link></Button>
-            <Button variant="outline" asChild><Link href={`/employees/edit/${employeeId}`}><FilePen /></Link></Button>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild><Button variant="outline">{t('employees_page.view_page.print')} <ChevronDown className="ms-2 size-4" /></Button></DropdownMenuTrigger>
-              <DropdownMenuContent><DropdownMenuItem>...</DropdownMenuItem></DropdownMenuContent>
-            </DropdownMenu>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button className="bg-rose-600 text-white hover:bg-rose-700">
-                  <Star className="me-2 size-4" />
-                  {t('nav.evaluations')}
-                  <ChevronDown className="ms-2 size-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem asChild>
-                  <Link href={`/employees/${employeeId}/evaluations/add`}>
-                    {t('evaluations_page.add_evaluation')}
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href={`/employees/${employeeId}/evaluations`}>
-                    {t('evaluations_page.view_all_evaluations')}
-                  </Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button className="bg-red-500 text-white hover:bg-red-600">
-                  <CalendarDays className="me-2 size-4" />
-                  {t('nav.leaves')}
-                  <ChevronDown className="ms-2 size-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem asChild>
-                  <Link href={`/employees/${employeeId}/leaves/add`}>
-                    {t('leaves_page.add_leave')}
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href={`/employees/${employeeId}/leaves`}>
-                    {t('leaves_page.all_leaves')}
-                  </Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button className="bg-yellow-500 text-white hover:bg-yellow-600">
-                  <Cog className="me-2 size-4" />
-                  {t('employees_page.view_page.permissions')}
-                  <ChevronDown className="ms-2 size-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem asChild>
-                  <Link href="#">
-                    {t('employees_page.view_page.user_permissions')}
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href={`/employees/permissions/${employeeId}`}>
-                    {t('employees_page.view_page.manage_permissions')}
-                  </Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-        </div>
-      </header>
+      <EmployeeViewHeader
+        employeeId={employeeId}
+        employeeNameAr={employee?.nameAr}
+        employeeNameEn={employee?.nameEn}
+      />
 
       <Card>
         <CardContent className="p-6">

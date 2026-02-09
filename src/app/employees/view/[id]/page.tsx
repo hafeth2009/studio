@@ -54,6 +54,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { CertificatesTab } from '@/app/employees/components/certificates-tab';
 import { Separator } from '@/components/ui/separator';
+import { EmployeeViewHeader } from '../../components/employee-view-header';
 
 
 const InfoRow = ({ label, value }: { label: string; value?: string | number | null }) => {
@@ -147,13 +148,6 @@ export default function ViewEmployeePage() {
   );
   const { data: employee, isLoading } = useDoc<Employee>(employeeDocRef);
 
-  const leavesQuery = useMemoFirebase(() => {
-    if (!firestore || !employeeId) return null;
-    return query(collection(firestore, `employees/${employeeId}/leaves`));
-}, [firestore, employeeId]);
-const { data: leaves } = useCollection(leavesQuery);
-
-
   if (isLoading) {
     return (
       <div className="flex h-64 items-center justify-center">
@@ -176,82 +170,33 @@ const { data: leaves } = useCollection(leavesQuery);
 
   return (
     <div className="flex flex-col gap-4">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold text-primary">
-            {employee.nameAr} <span className="text-muted-foreground">&raquo;</span> {employee.nameEn}
-        </h1>
-        <div className="flex items-center gap-2">
-            <Button variant="outline" asChild><Link href="/"><Home /></Link></Button>
-            <Button variant="outline" asChild><Link href={`/employees/edit/${employeeId}`}><FilePen /></Link></Button>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild><Button variant="outline">{t('employees_page.view_page.print')} <ChevronDown className="ms-2 size-4" /></Button></DropdownMenuTrigger>
-              <DropdownMenuContent><DropdownMenuItem>...</DropdownMenuItem></DropdownMenuContent>
-            </DropdownMenu>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button className="bg-rose-600 text-white hover:bg-rose-700">
-                  <Star className="me-2 size-4" />
-                  {t('nav.evaluations')}
-                  <ChevronDown className="ms-2 size-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem asChild>
-                  <Link href={`/employees/${employeeId}/evaluations/add`}>
-                    {t('evaluations_page.add_evaluation')}
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href={`/employees/${employeeId}/evaluations`}>
-                    {t('evaluations_page.view_all_evaluations')}
-                  </Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button className="bg-red-500 text-white hover:bg-red-600">
-                  <CalendarDays className="me-2 size-4" />
-                  {t('nav.leaves')}
-                  <ChevronDown className="ms-2 size-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem asChild>
-                  <Link href={`/employees/${employeeId}/leaves/add`}>
-                    {t('leaves_page.add_leave')}
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href={`/employees/${employeeId}/leaves`}>
-                    {t('leaves_page.all_leaves')} {leaves ? `(${leaves.length})` : ''}
-                  </Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button className="bg-yellow-500 text-white hover:bg-yellow-600">
-                  <Cog className="me-2 size-4" />
-                  {t('employees_page.view_page.permissions')}
-                  <ChevronDown className="ms-2 size-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem asChild>
-                  <Link href={`/employees/permissions/${employeeId}/view`}>
-                    {t('employees_page.view_page.user_permissions')}
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href={`/employees/permissions/${employeeId}`}>
-                    {t('employees_page.view_page.manage_permissions')}
-                  </Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-        </div>
-      </header>
+      <EmployeeViewHeader
+        employeeId={employeeId}
+        employeeNameAr={employee.nameAr}
+        employeeNameEn={employee.nameEn}
+      />
+       <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link href="/" className="flex items-center gap-2">
+                <Home className="size-4" />
+                {t('nav.main_screen')}
+              </Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link href="/employees">{t('nav.employees')}</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{employee.nameAr}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <div className="md:col-span-3">

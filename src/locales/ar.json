@@ -403,7 +403,10 @@
             "toast": {
                 "success_title": "تم تحديث الصلاحيات",
                 "success_description": "تم تحديث صلاحيات الموظف بنجاح."
-            }
+            },
+            "view_description": "عرض الصلاحيات الممنوحة للموظف {name}.",
+            "no_permissions": "هذا المستخدم ليس لديه أي صلاحيات خاصة.",
+            "back_button": "العودة"
         },
         "job_data": {
             "employee_number": "الرقم الوظيفي",

@@ -175,7 +175,7 @@ export default function EmployeePermissionsPage() {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem asChild>
-                  <Link href="#">
+                  <Link href={`/employees/permissions/${employeeId}/view`}>
                     {t('employees_page.view_page.user_permissions')}
                   </Link>
                 </DropdownMenuItem>

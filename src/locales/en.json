@@ -403,7 +403,10 @@
             "toast": {
                 "success_title": "Permissions Updated",
                 "success_description": "The employee's permissions have been successfully updated."
-            }
+            },
+            "view_description": "Viewing permissions granted to the employee {name}.",
+            "no_permissions": "This user has no special permissions.",
+            "back_button": "Back"
         },
         "job_data": {
             "employee_number": "Employee Number",

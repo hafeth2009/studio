@@ -21,8 +21,6 @@ import {
 import {
   Card,
   CardContent,
-  CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
@@ -99,33 +97,31 @@ export default function AddMeasurementPage() {
   return (
     <div className="flex flex-col gap-6">
        <header className="flex items-center justify-between">
-         <div>
-            <h1 className="font-headline text-2xl font-semibold text-primary">
-                {t('projects_page.add_page.title')}
-            </h1>
-            <Breadcrumb>
-                <BreadcrumbList>
-                <BreadcrumbItem>
-                    <BreadcrumbLink asChild>
-                    <Link href="/" className="flex items-center gap-2">
-                        <Home className="size-4" />
-                        {t('nav.main_screen')}
-                    </Link>
-                    </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                    <BreadcrumbLink asChild>
-                    <Link href="/projects">{t('projects_page.title')}</Link>
-                    </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                    <BreadcrumbPage>{t('projects_page.add_page.breadcrumb')}</BreadcrumbPage>
-                </BreadcrumbItem>
-                </BreadcrumbList>
-            </Breadcrumb>
-        </div>
+        <h1 className="font-headline text-2xl font-semibold text-primary">
+            {t('projects_page.add_page.title')}
+        </h1>
+        <Breadcrumb>
+            <BreadcrumbList>
+            <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                <Link href="/" className="flex items-center gap-2">
+                    <Home className="size-4" />
+                    {t('nav.main_screen')}
+                </Link>
+                </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                <Link href="/projects">{t('projects_page.title')}</Link>
+                </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+                <BreadcrumbPage>{t('projects_page.add_page.breadcrumb')}</BreadcrumbPage>
+            </BreadcrumbItem>
+            </BreadcrumbList>
+        </Breadcrumb>
       </header>
 
       <Card>
@@ -260,7 +256,7 @@ export default function AddMeasurementPage() {
                 />
               </div>
 
-              <div className="flex justify-end gap-2">
+              <div className="flex justify-start gap-2">
                 <Button type="button" variant="outline" onClick={() => router.back()}>
                   {t('projects_page.add_page.form.cancel_button')}
                 </Button>

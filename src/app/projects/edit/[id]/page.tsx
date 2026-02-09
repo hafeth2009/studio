@@ -101,7 +101,7 @@ export default function EditMeasurementPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header>
+      <header className="flex items-center justify-between">
         <h1 className="font-headline text-2xl font-semibold text-primary">
           {t('projects_page.edit_page.title')}
         </h1>
@@ -299,7 +299,7 @@ export default function EditMeasurementPage() {
                 />
               </div>
 
-              <div className="flex justify-end gap-2">
+              <div className="flex justify-start gap-2">
                 <Button type="button" variant="outline" onClick={() => router.back()}>
                   {t('projects_page.add_page.form.cancel_button')}
                 </Button>

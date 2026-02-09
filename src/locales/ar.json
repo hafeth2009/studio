@@ -578,10 +578,13 @@
                 "leave_type_placeholder": "اختر نوع الإجازة",
                 "start_date": "تاريخ البدء",
                 "end_date": "تاريخ الانتهاء",
-                "reason": "السبب",
+                "reason": "الوصف والملاحظات",
                 "reason_placeholder": "أدخل سبب الإجازة",
-                "save_button": "إرسال الطلب",
-                "cancel_button": "إلغاء"
+                "save_button": "حفظ التغييرات",
+                "cancel_button": "إلغاء",
+                "days": "عدد الأيام",
+                "attachments": "مرفقات",
+                "validation_end_date": "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء أو مطابقاً له"
             },
             "toast": {
                 "success_title": "تم إرسال طلب الإجازة",

@@ -581,7 +581,10 @@
                 "reason": "Reason",
                 "reason_placeholder": "Enter the reason for the leave",
                 "save_button": "Submit Request",
-                "cancel_button": "Cancel"
+                "cancel_button": "Cancel",
+                "days": "Number of Days",
+                "attachments": "Attachments",
+                "validation_end_date": "End date must be after or same as start date"
             },
             "toast": {
                 "success_title": "Leave Request Submitted",

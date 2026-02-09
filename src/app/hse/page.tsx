@@ -25,10 +25,12 @@ import {
   useCollection,
   useMemoFirebase,
   WithId,
+  deleteDocumentNonBlocking,
 } from '@/firebase';
-import { collection, query, orderBy } from 'firebase/firestore';
+import { collection, query, orderBy, doc } from 'firebase/firestore';
 import React from 'react';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
+import { useToast } from '@/hooks/use-toast';
 
 // Types
 export type Accident = {
@@ -138,6 +140,7 @@ export default function HsePage() {
 function AccidentsTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { projectMap: Map<string, string>, employeeMap: Map<string, string>, isLoading: boolean }) {
   const { t } = useLocale();
   const firestore = useFirestore();
+  const { toast } = useToast();
   const accidentsQuery = useMemoFirebase(
     () =>
       firestore
@@ -147,6 +150,16 @@ function AccidentsTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { p
   );
   const { data: accidents, isLoading: isLoadingAccidents } = useCollection<Accident>(accidentsQuery);
   const isLoading = isLoadingMaps || isLoadingAccidents;
+
+  const handleDelete = (id: string) => {
+    if (!firestore) return;
+    if (window.confirm(t('hse_page.accidents.delete_confirm'))) {
+      deleteDocumentNonBlocking(doc(firestore, 'accidents', id));
+      toast({
+        title: t('hse_page.accidents.delete_toast_success_title'),
+      });
+    }
+  };
 
   return (
     <Card>
@@ -232,6 +245,7 @@ function AccidentsTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { p
                         variant="ghost"
                         size="icon"
                         className="text-destructive hover:text-destructive"
+                        onClick={() => handleDelete(accident.id)}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -256,6 +270,7 @@ function AccidentsTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { p
 function NearMissesTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { projectMap: Map<string, string>, employeeMap: Map<string, string>, isLoading: boolean }) {
     const { t } = useLocale();
     const firestore = useFirestore();
+    const { toast } = useToast();
     const nearMissesQuery = useMemoFirebase(
       () =>
         firestore
@@ -266,6 +281,16 @@ function NearMissesTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { 
     const { data: nearMisses, isLoading: isLoadingNearMisses } = useCollection<NearMiss>(nearMissesQuery);
     const isLoading = isLoadingMaps || isLoadingNearMisses;
   
+    const handleDelete = (id: string) => {
+        if (!firestore) return;
+        if (window.confirm(t('hse_page.near_misses.delete_confirm'))) {
+            deleteDocumentNonBlocking(doc(firestore, 'nearMisses', id));
+            toast({
+                title: t('hse_page.near_misses.delete_toast_success_title'),
+            });
+        }
+    };
+
     return (
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
@@ -336,6 +361,7 @@ function NearMissesTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { 
                         variant="ghost"
                         size="icon"
                         className="text-destructive hover:text-destructive"
+                        onClick={() => handleDelete(incident.id)}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -360,6 +386,7 @@ function NearMissesTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { 
   function WorkPermitsTab({ projectMap, isLoading: isLoadingMaps }: { projectMap: Map<string, string>, isLoading: boolean }) {
     const { t } = useLocale();
     const firestore = useFirestore();
+    const { toast } = useToast();
     const workPermitsQuery = useMemoFirebase(
       () =>
         firestore
@@ -369,6 +396,16 @@ function NearMissesTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { 
     );
     const { data: workPermits, isLoading: isLoadingWorkPermits } = useCollection<WorkPermit>(workPermitsQuery);
     const isLoading = isLoadingMaps || isLoadingWorkPermits;
+
+    const handleDelete = (id: string) => {
+        if (!firestore) return;
+        if (window.confirm(t('hse_page.work_permits.delete_confirm'))) {
+            deleteDocumentNonBlocking(doc(firestore, 'workPermits', id));
+            toast({
+                title: t('hse_page.work_permits.delete_toast_success_title'),
+            });
+        }
+    };
 
     return (
       <Card>
@@ -444,6 +481,7 @@ function NearMissesTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { 
                         variant="ghost"
                         size="icon"
                         className="text-destructive hover:text-destructive"
+                        onClick={() => handleDelete(permit.id)}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>

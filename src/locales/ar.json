@@ -768,5 +768,29 @@
                 "success_title": "تم إنشاء التقييم"
             }
         }
+    },
+    "hse_page": {
+        "accidents": {
+            "delete_confirm": "هل أنت متأكد من حذف تقرير الحادث هذا؟",
+            "delete_toast_success_title": "تم حذف الحادث"
+        },
+        "near_misses": {
+            "delete_confirm": "هل أنت متأكد من حذف تقرير الحادث الوشيك هذا؟",
+            "delete_toast_success_title": "تم حذف الحادث الوشيك"
+        },
+        "work_permits": {
+            "delete_confirm": "هل أنت متأكد من حذف تصريح العمل هذا؟",
+            "delete_toast_success_title": "تم حذف تصريح العمل"
+        }
+    },
+    "quality_page": {
+        "reports": {
+            "delete_confirm": "هل أنت متأكد من حذف هذا التقرير؟",
+            "delete_toast_success_title": "تم حذف التقرير"
+        },
+        "ncr": {
+            "delete_confirm": "هل أنت متأكد من حذف تقرير عدم المطابقة هذا؟",
+            "delete_toast_success_title": "تم حذف تقرير عدم المطابقة"
+        }
     }
 }

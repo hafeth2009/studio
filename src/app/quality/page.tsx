@@ -152,6 +152,7 @@ export default function QualityPage() {
 function InspectionReportsTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { projectMap: Map<string, string>, employeeMap: Map<string, string>, isLoading: boolean }) {
   const { t } = useLocale();
   const firestore = useFirestore();
+  const { toast } = useToast();
   const reportsQuery = useMemoFirebase(
     () =>
       firestore
@@ -162,6 +163,16 @@ function InspectionReportsTab({ projectMap, employeeMap, isLoading: isLoadingMap
   const { data: qualityReports, isLoading: isLoadingReports } = useCollection<QualityReport>(reportsQuery);
 
   const isLoading = isLoadingMaps || isLoadingReports;
+
+  const handleDelete = (id: string) => {
+    if (!firestore) return;
+    if (window.confirm(t('quality_page.reports.delete_confirm'))) {
+      deleteDocumentNonBlocking(doc(firestore, 'qualityReports', id));
+      toast({
+        title: t('quality_page.reports.delete_toast_success_title'),
+      });
+    }
+  };
 
 
   return (
@@ -243,6 +254,7 @@ function InspectionReportsTab({ projectMap, employeeMap, isLoading: isLoadingMap
                       variant="ghost"
                       size="icon"
                       className="text-destructive hover:text-destructive"
+                      onClick={() => handleDelete(report.id)}
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -267,6 +279,7 @@ function InspectionReportsTab({ projectMap, employeeMap, isLoading: isLoadingMap
 function NcrTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { projectMap: Map<string, string>, employeeMap: Map<string, string>, isLoading: boolean }) {
   const { t } = useLocale();
   const firestore = useFirestore();
+  const { toast } = useToast();
   const ncrQuery = useMemoFirebase(
     () =>
       firestore
@@ -276,6 +289,16 @@ function NcrTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { project
   );
   const { data: nonConformanceReports, isLoading: isLoadingReports } = useCollection<NonConformanceReport>(ncrQuery);
   const isLoading = isLoadingMaps || isLoadingReports;
+
+  const handleDelete = (id: string) => {
+    if (!firestore) return;
+    if (window.confirm(t('quality_page.ncr.delete_confirm'))) {
+      deleteDocumentNonBlocking(doc(firestore, 'nonConformanceReports', id));
+      toast({
+        title: t('quality_page.ncr.delete_toast_success_title'),
+      });
+    }
+  };
 
   return (
     <Card>
@@ -349,6 +372,7 @@ function NcrTab({ projectMap, employeeMap, isLoading: isLoadingMaps }: { project
                         variant="ghost"
                         size="icon"
                         className="text-destructive hover:text-destructive"
+                        onClick={() => handleDelete(report.id)}
                         >
                         <Trash2 className="h-4 w-4" />
                         </Button>

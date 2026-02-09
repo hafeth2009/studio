@@ -701,8 +701,7 @@
                 "validation_end_date": "End date must be after or same as start date"
             },
             "toast": {
-                "success_title": "Leave Request Submitted",
-                "success_description": "Your leave request has been submitted successfully."
+                "success_title": "Leave Request Submitted"
             }
         },
         "edit_page": {
@@ -712,14 +711,12 @@
                 "save_button": "Save Changes"
             },
             "toast": {
-                "success_title": "Leave Request Updated",
-                "success_description": "Your leave request has been updated."
+                "success_title": "Leave Request Updated"
             },
             "loading": "Loading leave request..."
         },
         "delete_toast": {
-            "success_title": "Leave Request Deleted",
-            "success_description": "The leave request has been deleted."
+            "success_title": "Leave Request Deleted"
         },
         "table": {
             "leave_type": "Leave Type",
@@ -770,6 +767,30 @@
             "toast": {
                 "success_title": "Evaluation Created"
             }
+        }
+    },
+    "hse_page": {
+        "accidents": {
+            "delete_confirm": "Are you sure you want to delete this accident report?",
+            "delete_toast_success_title": "Accident Deleted"
+        },
+        "near_misses": {
+            "delete_confirm": "Are you sure you want to delete this near-miss report?",
+            "delete_toast_success_title": "Near-Miss Deleted"
+        },
+        "work_permits": {
+            "delete_confirm": "Are you sure you want to delete this work permit?",
+            "delete_toast_success_title": "Work Permit Deleted"
+        }
+    },
+    "quality_page": {
+        "reports": {
+            "delete_confirm": "Are you sure you want to delete this report?",
+            "delete_toast_success_title": "Report Deleted"
+        },
+        "ncr": {
+            "delete_confirm": "Are you sure you want to delete this NCR?",
+            "delete_toast_success_title": "NCR Deleted"
         }
     }
 }

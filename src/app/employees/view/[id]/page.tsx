@@ -1,7 +1,7 @@
 'use client';
 
-import { useFirestore, useDoc, useMemoFirebase, deleteDocumentNonBlocking, WithId } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { useFirestore, useDoc, useMemoFirebase, deleteDocumentNonBlocking, WithId, useCollection } from '@/firebase';
+import { doc, collection, query } from 'firebase/firestore';
 import { useParams, useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import {
@@ -45,6 +45,7 @@ import {
   Printer,
   Lock,
   ImageIcon,
+  CalendarDays,
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -145,6 +146,12 @@ export default function ViewEmployeePage() {
   );
   const { data: employee, isLoading } = useDoc<Employee>(employeeDocRef);
 
+  const leavesQuery = useMemoFirebase(() => {
+    if (!firestore || !employeeId) return null;
+    return query(collection(firestore, `employees/${employeeId}/leaves`));
+}, [firestore, employeeId]);
+const { data: leaves } = useCollection(leavesQuery);
+
 
   if (isLoading) {
     return (
@@ -180,8 +187,25 @@ export default function ViewEmployeePage() {
               <DropdownMenuContent><DropdownMenuItem>...</DropdownMenuItem></DropdownMenuContent>
             </DropdownMenu>
             <DropdownMenu>
-              <DropdownMenuTrigger asChild><Button className="bg-red-500 text-white hover:bg-red-600">{t('nav.leaves')} <ChevronDown className="ms-2 size-4" /></Button></DropdownMenuTrigger>
-              <DropdownMenuContent><DropdownMenuItem>...</DropdownMenuItem></DropdownMenuContent>
+              <DropdownMenuTrigger asChild>
+                <Button className="bg-red-500 text-white hover:bg-red-600">
+                  <CalendarDays className="me-2 size-4" />
+                  {t('nav.leaves')}
+                  <ChevronDown className="ms-2 size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem asChild>
+                  <Link href={`/employees/${employeeId}/leaves/add`}>
+                    {t('leaves_page.add_leave')}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href={`/employees/${employeeId}/leaves`}>
+                    {t('leaves_page.all_leaves')} {leaves ? `(${leaves.length})` : ''}
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
             </DropdownMenu>
             <DropdownMenu>
                 <DropdownMenuTrigger asChild><Button className="bg-blue-500 text-white hover:bg-blue-600">{t('nav.evaluations')} <ChevronDown className="ms-2 size-4" /></Button></DropdownMenuTrigger>

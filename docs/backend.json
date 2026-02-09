@@ -398,6 +398,25 @@
         "emergencyContactPhone": {
           "type": "string",
           "description": "The phone number of the emergency contact person."
+        },
+        "securityCardNumber": {
+          "type": "string",
+          "description": "The number of the industrial security card."
+        },
+        "securityCardIssueDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The issue date of the industrial security card."
+        },
+        "securityCardExpiryDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The expiry date of the industrial security card."
+        },
+        "securityCardPhotoUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the industrial security card photo."
         }
       },
       "required": [
@@ -410,6 +429,49 @@
         "status",
         "identityNumber",
         "nationality"
+      ]
+    },
+    "LeaveRequest": {
+      "title": "Leave Request",
+      "type": "object",
+      "description": "Represents an employee's leave request.",
+      "properties": {
+        "employeeId": {
+          "type": "string",
+          "description": "The ID of the employee requesting the leave."
+        },
+        "leaveTypeId": {
+          "type": "string",
+          "description": "The ID of the leave type."
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "reason": {
+          "type": "string",
+          "description": "The reason for the leave request."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Pending",
+            "Approved",
+            "Rejected"
+          ],
+          "description": "The status of the leave request."
+        }
+      },
+      "required": [
+        "employeeId",
+        "leaveTypeId",
+        "startDate",
+        "endDate",
+        "status"
       ]
     },
     "Project": {
@@ -1773,6 +1835,16 @@
             "$ref": "#/backend/entities/Certificate"
           },
           "description": "Stores academic and professional certificates for an employee."
+        }
+      },
+      {
+        "path": "/employees/{employeeId}/leaves/{leaveId}",
+        "definition": {
+          "entityName": "LeaveRequest",
+          "schema": {
+            "$ref": "#/backend/entities/LeaveRequest"
+          },
+          "description": "Stores leave requests for a specific employee."
         }
       },
       {

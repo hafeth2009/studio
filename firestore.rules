@@ -138,6 +138,10 @@ service cloud.firestore {
       match /certificates/{certificateId} {
         allow read, write: if isSignedIn() || isAdmin();
       }
+
+      match /leaves/{leaveId} {
+        allow read, write: if isOwner(employeeId) || isAdmin();
+      }
     }
 
     /**

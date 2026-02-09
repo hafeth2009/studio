@@ -473,7 +473,8 @@
             "card_number": "رقم البطاقة",
             "issue_date": "تاريخ الإصدار",
             "expiry_date": "تاريخ الانتهاء",
-            "choose_photo": "اختر صورة البطاقة"
+            "choose_photo": "اختر صورة البطاقة",
+            "photo_alt": "صورة بطاقة الأمن الصناعي"
         }
     },
     "attendance_page": {
@@ -562,5 +563,58 @@
         "work_program": "برنامج العمل"
     },
     "yes": "نعم",
-    "no": "لا"
+    "no": "لا",
+    "leaves_page": {
+        "title": "الإجازات",
+        "all_leaves": "كل الإجازات",
+        "add_leave": "إضافة إجازة",
+        "delete_confirm": "هل أنت متأكد من حذف طلب الإجازة هذا؟",
+        "no_data": "لم يتم العثور على طلبات إجازة.",
+        "add_page": {
+            "title": "إضافة طلب إجازة",
+            "breadcrumb": "إضافة إجازة",
+            "form": {
+                "leave_type": "نوع الإجازة",
+                "leave_type_placeholder": "اختر نوع الإجازة",
+                "start_date": "تاريخ البدء",
+                "end_date": "تاريخ الانتهاء",
+                "reason": "السبب",
+                "reason_placeholder": "أدخل سبب الإجازة",
+                "save_button": "إرسال الطلب",
+                "cancel_button": "إلغاء"
+            },
+            "toast": {
+                "success_title": "تم إرسال طلب الإجازة",
+                "success_description": "تم إرسال طلب الإجازة الخاص بك بنجاح."
+            }
+        },
+        "edit_page": {
+            "title": "تعديل طلب إجازة",
+            "breadcrumb": "تعديل إجازة",
+            "form": {
+                "save_button": "حفظ التغييرات"
+            },
+            "toast": {
+                "success_title": "تم تحديث طلب الإجازة",
+                "success_description": "تم تحديث طلب الإجازة الخاص بك."
+            },
+            "loading": "جاري تحميل طلب الإجازة..."
+        },
+        "delete_toast": {
+            "success_title": "تم حذف طلب الإجازة",
+            "success_description": "تم حذف طلب الإجازة."
+        },
+        "table": {
+            "leave_type": "نوع الإجازة",
+            "start_date": "تاريخ البدء",
+            "end_date": "تاريخ الانتهاء",
+            "status": "الحالة",
+            "actions": "الإجراءات"
+        },
+        "statuses": {
+            "pending": "قيد المراجعة",
+            "approved": "مقبول",
+            "rejected": "مرفوض"
+        }
+    }
 }

@@ -236,13 +236,20 @@ export default function ViewEmployeePage() {
             </div>
         </div>
         <div className="flex items-start justify-center">
-            <Image
-                src={employee.photoUrl || `https://picsum.photos/seed/${employeeId}/200`}
-                alt={employee.nameEn}
-                width={130}
-                height={150}
-                className="rounded-md object-cover border"
-            />
+            <div className="relative h-[150px] w-[130px] overflow-hidden rounded-md border bg-muted">
+                {employee.photoUrl ? (
+                    <Image
+                        src={employee.photoUrl}
+                        alt={employee.nameEn}
+                        fill
+                        className="object-cover"
+                    />
+                ) : (
+                    <div className="flex size-full items-center justify-center">
+                        <ImageIcon className="size-16 text-muted-foreground" />
+                    </div>
+                )}
+            </div>
         </div>
       </div>
       

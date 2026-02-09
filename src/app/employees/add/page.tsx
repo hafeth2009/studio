@@ -199,14 +199,12 @@ export default function AddEmployeePage() {
       const dataToSave: { [key: string]: any } = {
         ...values,
         status: 'Active',
-        // Do not save base64 data URIs to Firestore to avoid exceeding document size limit.
-        // A proper solution would use a file storage service.
-        photoUrl: null,
-        identityPhotoUrl: null,
-        passportPhotoUrl1: null,
-        passportPhotoUrl2: null,
-        insurancePhotoUrl: null,
-        licensePhotoUrl: null,
+        photoUrl: photoUrl,
+        identityPhotoUrl: idPhotoUrl,
+        passportPhotoUrl1: passportPhotoUrl1,
+        passportPhotoUrl2: passportPhotoUrl2,
+        insurancePhotoUrl: insurancePhotoUrl,
+        licensePhotoUrl: licensePhotoUrl,
       };
 
       Object.keys(dataToSave).forEach(key => {

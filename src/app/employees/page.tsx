@@ -209,7 +209,7 @@ export default function EmployeesPage() {
                             </span>
                         </Link>
                          <Avatar className="size-8">
-                          <AvatarImage src={employee.photoUrl || `https://picsum.photos/seed/${employee.id}/32`} alt={employee.nameEn} />
+                          <AvatarImage src={employee.photoUrl || undefined} alt={employee.nameEn} />
                           <AvatarFallback>{employee.nameEn?.charAt(0)}</AvatarFallback>
                         </Avatar>
                     </div>

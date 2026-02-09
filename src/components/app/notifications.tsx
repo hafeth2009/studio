@@ -62,7 +62,7 @@ export function Notifications() {
     return (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="relative text-purple-300 hover:bg-purple-500/10 hover:text-purple-300">
+          <Button className="relative h-14 w-14 rounded-none bg-notifications text-white hover:bg-notifications/90">
             <Bell className="h-5 w-5" />
             {!isLoading && unreadAlerts && unreadAlerts.length > 0 && (
               <Badge

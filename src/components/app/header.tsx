@@ -21,25 +21,37 @@ export function AppHeader() {
   const { data: profile } = useDoc<CompanyProfile>(profileDocRef);
 
   return (
-    <header className="sticky top-0 z-40 flex h-14 w-full items-center gap-4 border-b bg-header px-4 text-header-foreground shadow-sm sm:px-6">
-      <SidebarTrigger className="sm:hidden" />
-      <div className="flex items-center gap-2 font-headline text-lg font-bold group">
-        <div className="transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
-          {profile?.logoUrl ? (
-            <Image src={profile.logoUrl} alt={profile.companyName || ''} width={28} height={28} className="rounded-sm object-contain" />
-          ) : (
-            <Leaf />
-          )}
+    <header className="sticky top-0 z-40 flex h-14 w-full items-center justify-between bg-header text-header-foreground shadow-sm">
+      <div className="flex items-center gap-4 px-4">
+        <SidebarTrigger />
+        <div className="hidden items-center gap-2 font-headline text-lg font-bold group sm:flex">
+          <span>{profile?.brandName || 'Alinjaz ERP'}</span>
+          <div className="transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
+            {profile?.logoUrl ? (
+              <Image
+                src={profile.logoUrl}
+                alt={profile.companyName || ''}
+                width={28}
+                height={28}
+                className="rounded-sm object-contain"
+              />
+            ) : (
+              <Leaf />
+            )}
+          </div>
         </div>
-        <span>{profile?.brandName || 'ERP'}</span>
       </div>
-      <div className="flex flex-1 items-center justify-center">
+
+      <div className="flex-1">
         <HijriDateDisplay />
       </div>
-      <div className="flex items-center gap-2">
-        <OnlineUsers />
+
+      <div className="flex h-full items-center">
         <Notifications />
-        <UserNav />
+        <OnlineUsers />
+        <div className="h-full bg-black/10">
+          <UserNav />
+        </div>
       </div>
     </header>
   );

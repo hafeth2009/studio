@@ -16,6 +16,7 @@ import {
   User as UserIcon,
   LoaderCircle,
   Lock,
+  ChevronDown,
 } from 'lucide-react';
 import {
   useUser,
@@ -67,40 +68,17 @@ export function UserNav() {
     );
   }
 
-  const getInitials = (name: string | null | undefined) => {
-    if (!name) return 'U';
-    const names = name.split(' ');
-    if (names.length > 1) {
-      return `${names[0][0]}${names[1][0]}`;
-    }
-    return name[0];
-  };
-
   const displayName =
     locale === 'ar'
       ? employeeProfile?.nameAr || user.displayName
       : employeeProfile?.nameEn || user.displayName;
 
-  const photoURL = employeeProfile?.photoUrl || user.photoURL;
-
   return (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-           <Button variant="ghost" className="relative h-10 gap-2 px-2 hover:bg-blue-500/10">
-            <Avatar className="h-8 w-8">
-              <AvatarImage src={photoURL || ''} alt={displayName || 'User'} />
-              <AvatarFallback>
-                {isLoadingProfile ? (
-                  <LoaderCircle className="size-4 animate-spin" />
-                ) : (
-                  getInitials(displayName)
-                )}
-              </AvatarFallback>
-            </Avatar>
-             <div className="hidden flex-col items-start text-left text-header-foreground lg:flex">
-                <span className="text-xs">{t('user_menu.my_account')}</span>
-                <span className="text-sm font-medium leading-none">{displayName}</span>
-             </div>
+           <Button variant="ghost" className="relative h-14 gap-2 px-4 rounded-none">
+             <span className="font-medium">{displayName}</span>
+             <ChevronDown className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-56" align="end" forceMount>

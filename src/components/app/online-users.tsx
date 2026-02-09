@@ -18,9 +18,9 @@ export function OnlineUsers() {
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="relative text-green-400 hover:bg-green-500/10 hover:text-green-400">
+                <Button className="relative h-14 w-14 rounded-none bg-online text-white hover:bg-online/90">
                     <Users />
-                    <Badge variant="default" className="absolute -top-1 -right-1 h-5 w-5 justify-center rounded-full p-0 text-xs bg-green-500 text-white">0</Badge>
+                    <Badge variant="default" className="absolute -top-1 -right-1 h-5 w-5 justify-center rounded-full p-0 text-xs bg-red-500 text-white">0</Badge>
                 </Button>
             </DropdownMenuTrigger>
              <DropdownMenuContent className="w-80" align="end">

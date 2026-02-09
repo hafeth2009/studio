@@ -28,8 +28,8 @@
     --chart-3: 220 70% 50%;
     --chart-4: 160 60% 45%;
     --chart-5: 30 80% 55%;
-    --online: 120 60% 45%;
-    --notifications: 270 50% 55%;
+    --online: 142 71% 45%;
+    --notifications: 262 80% 58%;
 
     /* Sidebar Light Theme */
     --sidebar-background: 0 0% 100%;
@@ -41,8 +41,8 @@
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 173 80% 38%;
     
-    --header-background: 0 0% 98%;
-    --header-foreground: 224 71.4% 4.1%;
+    --header-background: 214 41% 49%;
+    --header-foreground: 0 0% 100%;
   }
   .dark {
     --background: 224 71.4% 4.1%;
@@ -69,8 +69,8 @@
     --chart-3: 220 70% 50%;
     --chart-4: 160 60% 45%;
     --chart-5: 30 80% 55%;
-    --online: 120 60% 35%;
-    --notifications: 270 50% 60%;
+    --online: 142 71% 45%;
+    --notifications: 262 80% 58%;
 
     /* Sidebar Dark Theme */
     --sidebar-background: 224 71.4% 6.1%;
@@ -82,8 +82,8 @@
     --sidebar-border: 217.2 32.6% 25.5%;
     --sidebar-ring: 173 70% 45%;
     
-    --header-background: 224 71.4% 6.1%;
-    --header-foreground: 210 40% 98%;
+    --header-background: 214 41% 49%;
+    --header-foreground: 0 0% 100%;
   }
 }
 

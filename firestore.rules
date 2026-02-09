@@ -136,7 +136,7 @@ service cloud.firestore {
       allow update, delete: if (isOwner(employeeId) || isAdmin()) && resourceExists();
 
       match /certificates/{certificateId} {
-        allow read, create, update, delete: if isOwner(employeeId) || isAdmin();
+        allow read, write: if isSignedIn() || isAdmin();
       }
     }
 

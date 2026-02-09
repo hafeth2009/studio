@@ -66,7 +66,7 @@ export default function EmployeesPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-headline text-2xl font-semibold text-primary">
           {t('employees_page.title')}
         </h1>

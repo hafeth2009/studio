@@ -626,6 +626,20 @@
         "add_evaluation": "Add Evaluation",
         "all_evaluations": "View Evaluations",
         "view_all_evaluations": "View All Evaluations",
+        "title": "Evaluations",
+        "no_data": "No evaluations found for this employee.",
+        "delete_confirm": "Are you sure you want to delete this evaluation?",
+        "delete_toast": {
+            "success_title": "Evaluation Deleted"
+        },
+        "table": {
+            "title": "Title",
+            "period": "Period",
+            "evaluation_date": "Evaluation Date",
+            "evaluator": "Evaluator",
+            "rating": "Rating",
+            "actions": "Actions"
+        },
         "add_page": {
             "title": "Add Evaluation",
             "breadcrumb": "Add Evaluation",

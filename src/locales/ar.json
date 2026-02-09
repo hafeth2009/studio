@@ -589,8 +589,7 @@
                 "validation_end_date": "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء أو مطابقاً له"
             },
             "toast": {
-                "success_title": "تم إرسال طلب الإجازة",
-                "success_description": "تم إرسال طلب الإجازة الخاص بك بنجاح."
+                "success_title": "تم إرسال طلب الإجازة"
             }
         },
         "edit_page": {
@@ -600,14 +599,12 @@
                 "save_button": "حفظ التغييرات"
             },
             "toast": {
-                "success_title": "تم تحديث طلب الإجازة",
-                "success_description": "تم تحديث طلب الإجازة الخاص بك."
+                "success_title": "تم تحديث طلب الإجازة"
             },
             "loading": "جاري تحميل طلب الإجازة..."
         },
         "delete_toast": {
-            "success_title": "تم حذف طلب الإجازة",
-            "success_description": "تم حذف طلب الإجازة."
+            "success_title": "تم حذف طلب الإجازة"
         },
         "table": {
             "leave_type": "نوع الإجازة",
@@ -626,6 +623,20 @@
         "add_evaluation": "إضافة تقييم",
         "all_evaluations": "عرض التقييمات",
         "view_all_evaluations": "عرض كل التقييمات",
+        "title": "التقييمات",
+        "no_data": "لم يتم العثور على تقييمات لهذا الموظف.",
+        "delete_confirm": "هل أنت متأكد من حذف هذا التقييم؟",
+        "delete_toast": {
+            "success_title": "تم حذف التقييم"
+        },
+        "table": {
+            "title": "العنوان",
+            "period": "الفترة",
+            "evaluation_date": "تاريخ التقييم",
+            "evaluator": "المقيِّم",
+            "rating": "التقييم",
+            "actions": "الإجراءات"
+        },
         "add_page": {
             "title": "إضافة تقييم",
             "breadcrumb": "إضافة تقييم",

@@ -558,6 +558,32 @@
                 "program_number": "رقم البرنامج",
                 "program_date": "تاريخ البرنامج"
             }
+        },
+        "extracts": {
+            "add_extract": "اضافة مستخلص",
+            "failures_under_procedure": "اعطال تحت اجراء مستخلص",
+            "extracts_list": "قائمة المستخلصات",
+            "filters": {
+                "extract_number": "رقم المستخلص",
+                "work_order_number": "رقم امر العمل",
+                "status": "الحالة",
+                "sort_by": "ترتيب",
+                "sort_by_doc_number": "رقم المستند",
+                "sort_order_newest": "من الاحدث",
+                "total": "المجموع"
+            },
+            "table": {
+                "extract_number": "رقم المستخلص",
+                "invoice_number": "رقم الفاتورة",
+                "extract_date": "تاريخ المستخلص",
+                "failures_count": "عدد الاعطال",
+                "amount": "المبلغ",
+                "tax": "مبلغ الضريبة",
+                "discounts": "الخصومات",
+                "total": "الاجمالي",
+                "status_date_duration": "تاريخ الحالة / المدة",
+                "disbursement_date": "تاريخ الصرف"
+            }
         }
     },
     "attendance_page": {

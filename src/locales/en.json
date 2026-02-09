@@ -558,6 +558,32 @@
                 "program_number": "Program Number",
                 "program_date": "Program Date"
             }
+        },
+        "extracts": {
+            "add_extract": "Add Extract",
+            "failures_under_procedure": "Failures Under Procedure",
+            "extracts_list": "Extracts List",
+            "filters": {
+                "extract_number": "Extract Number",
+                "work_order_number": "Work Order Number",
+                "status": "Status",
+                "sort_by": "Sort by",
+                "sort_by_doc_number": "Document Number",
+                "sort_order_newest": "Newest",
+                "total": "Total"
+            },
+            "table": {
+                "extract_number": "Extract Number",
+                "invoice_number": "Invoice Number",
+                "extract_date": "Extract Date",
+                "failures_count": "Failures Count",
+                "amount": "Amount",
+                "tax": "Tax",
+                "discounts": "Discounts",
+                "total": "Total",
+                "status_date_duration": "Status Date / Duration",
+                "disbursement_date": "Disbursement Date"
+            }
         }
     },
     "attendance_page": {

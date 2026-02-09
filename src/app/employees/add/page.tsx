@@ -91,6 +91,10 @@ const employeeFormSchema = z.object({
   insuranceProvider: z.string().optional(),
   insurancePolicyNumber: z.string().optional(),
   insuranceExpiryDate: z.string().optional(),
+  // Security Card
+  securityCardNumber: z.string().optional(),
+  securityCardIssueDate: z.string().optional(),
+  securityCardExpiryDate: z.string().optional(),
   // License Tab
   licenseType: z.string().optional(),
   licenseRestrictions: z.string().optional(),
@@ -128,6 +132,8 @@ export default function AddEmployeePage() {
   const [passportPhotoUrl2, setPassportPhotoUrl2] = useState<string | null>(null);
   const [insurancePhotoUrl, setInsurancePhotoUrl] = useState<string | null>(null);
   const [licensePhotoUrl, setLicensePhotoUrl] = useState<string | null>(null);
+  const [securityCardPhotoUrl, setSecurityCardPhotoUrl] = useState<string | null>(null);
+
 
   const form = useForm<EmployeeFormData>({
     resolver: zodResolver(employeeFormSchema),
@@ -159,6 +165,9 @@ export default function AddEmployeePage() {
       insuranceProvider: '',
       insurancePolicyNumber: '',
       insuranceExpiryDate: '',
+      securityCardNumber: '',
+      securityCardIssueDate: '',
+      securityCardExpiryDate: '',
       licenseType: '',
       licenseRestrictions: '',
       licenseIssueDate: '',
@@ -205,6 +214,7 @@ export default function AddEmployeePage() {
         passportPhotoUrl2: passportPhotoUrl2,
         insurancePhotoUrl: insurancePhotoUrl,
         licensePhotoUrl: licensePhotoUrl,
+        securityCardPhotoUrl: securityCardPhotoUrl
       };
 
       Object.keys(dataToSave).forEach(key => {
@@ -557,6 +567,27 @@ export default function AddEmployeePage() {
                         </div>
                     </div>
                 </CardContent>
+                </Card>
+            </TabsContent>
+            <TabsContent value="security">
+                <Card>
+                    <CardHeader><CardTitle>{t('employees_page.security_card.title')}</CardTitle></CardHeader>
+                    <CardContent className="p-6">
+                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                        <div className="space-y-6">
+                            <FormField control={form.control} name="securityCardNumber" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.security_card.card_number')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem> )} />
+                            <FormField control={form.control} name="securityCardIssueDate" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.security_card.issue_date')}</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                            <FormField control={form.control} name="securityCardExpiryDate" render={({ field }) => ( <FormItem><FormLabel>{t('employees_page.security_card.expiry_date')}</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                        </div>
+                        <div className="flex flex-col items-center justify-center gap-4">
+                            <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
+                                {securityCardPhotoUrl ? ( <Image src={securityCardPhotoUrl} alt={t('employees_page.security_card.photo_alt')} fill className="object-contain rounded-md" />) : ( <ImageIcon className="size-16 text-muted-foreground" /> )}
+                            </div>
+                            <Label htmlFor="security-photo-upload" className={cn(buttonVariants({ variant: 'outline' }), 'cursor-pointer')}><FilePen className="me-2" />{t('employees_page.security_card.choose_photo')}</Label>
+                            <Input id="security-photo-upload" type="file" accept="image/*" onChange={handleFileChange(setSecurityCardPhotoUrl)} className="sr-only" />
+                        </div>
+                    </div>
+                    </CardContent>
                 </Card>
             </TabsContent>
             <TabsContent value="license">

@@ -55,6 +55,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { CertificatesTab } from '@/app/employees/components/certificates-tab';
 import { Separator } from '@/components/ui/separator';
 import { EmployeeViewHeader } from '../../components/employee-view-header';
+import { Badge } from '@/components/ui/badge';
 
 
 const InfoRow = ({ label, value }: { label: string; value?: string | number | null }) => {
@@ -197,61 +198,52 @@ export default function ViewEmployeePage() {
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="md:col-span-3">
-             <div className="space-y-2 text-sm">
-                <div className="flex justify-between border-b border-dotted py-2">
-                    <span className="font-semibold">{t('employees_page.add_page.form.name_ar')}:</span>
-                    <span>{employee.nameAr}</span>
+       <Card>
+        <CardHeader>
+            <div className="flex flex-col items-center gap-4 text-center md:flex-row md:text-start">
+                <div className="relative h-24 w-24 shrink-0">
+                    {employee.photoUrl ? (
+                        <Image
+                            src={employee.photoUrl}
+                            alt={employee.nameEn}
+                            fill
+                            className="rounded-full object-cover"
+                        />
+                    ) : (
+                        <div className="flex size-full items-center justify-center rounded-full bg-muted">
+                            <ImageIcon className="size-12 text-muted-foreground" />
+                        </div>
+                    )}
                 </div>
-                 <div className="flex justify-between border-b border-dotted py-2">
-                    <span className="font-semibold">{t('employees_page.add_page.form.name_en')}:</span>
-                    <span>{employee.nameEn}</span>
-                </div>
-                 <div className="flex justify-between border-b border-dotted py-2">
-                    <span className="font-semibold">{t('auth.employee_number_label')}:</span>
-                    <span>{employee.employeeNumber || '--'}</span>
-                </div>
-                <div className="grid grid-cols-2 gap-x-8 border-b border-dotted py-2">
-                    <div className="flex justify-between">
-                         <span className="font-semibold">{t('employees_page.add_page.form.branch')}:</span>
-                         <span>{employee.branch}</span>
-                    </div>
-                     <div className="flex justify-between">
-                         <span className="font-semibold">{t('teams_page.add_page.form.team_name')}:</span>
-                         <span>{employee.team || '--'}</span>
-                    </div>
-                </div>
-                 <div className="grid grid-cols-2 gap-x-8 border-b border-dotted py-2">
-                    <div className="flex justify-between">
-                         <span className="font-semibold">{t('employees_page.add_page.form.department')}:</span>
-                         <span>{employee.department}</span>
-                    </div>
-                     <div className="flex justify-between">
-                         <span className="font-semibold">{t('employees_page.add_page.form.job_title')}:</span>
-                         <span>{employee.jobTitle}</span>
-                    </div>
+                <div className="flex-1">
+                    <h2 className="text-2xl font-bold text-primary">{employee.nameAr}</h2>
+                    <p className="text-lg text-muted-foreground">{employee.nameEn}</p>
+                    <Badge variant="outline" className="mt-2">{employee.jobTitle}</Badge>
                 </div>
             </div>
-        </div>
-        <div className="flex items-start justify-center">
-            <div className="relative h-[150px] w-[130px] overflow-hidden rounded-md border bg-muted">
-                {employee.photoUrl ? (
-                    <Image
-                        src={employee.photoUrl}
-                        alt={employee.nameEn}
-                        fill
-                        className="object-cover"
-                    />
-                ) : (
-                    <div className="flex size-full items-center justify-center">
-                        <ImageIcon className="size-16 text-muted-foreground" />
-                    </div>
-                )}
+        </CardHeader>
+        <CardContent>
+            <Separator className="my-4" />
+            <div className="grid grid-cols-2 gap-4 text-sm md:grid-cols-4">
+                <div className="space-y-1">
+                    <p className="text-muted-foreground">{t('auth.employee_number_label')}</p>
+                    <p className="font-semibold">{employee.employeeNumber || '--'}</p>
+                </div>
+                 <div className="space-y-1">
+                    <p className="text-muted-foreground">{t('employees_page.add_page.form.branch')}</p>
+                    <p className="font-semibold">{employee.branch}</p>
+                </div>
+                <div className="space-y-1">
+                    <p className="text-muted-foreground">{t('employees_page.add_page.form.department')}</p>
+                    <p className="font-semibold">{employee.department}</p>
+                </div>
+                <div className="space-y-1">
+                    <p className="text-muted-foreground">{t('employees_page.add_page.form.team_name')}</p>
+                    <p className="font-semibold">{employee.team || '--'}</p>
+                </div>
             </div>
-        </div>
-      </div>
+        </CardContent>
+    </Card>
       
       <Tabs defaultValue="contact" dir={t('dir')}>
         <TabsList className="flex h-auto flex-wrap justify-start border-b-2 rounded-none bg-transparent p-0">

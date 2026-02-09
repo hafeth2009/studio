@@ -467,6 +467,13 @@
             "emergency_contact": "شخص مقرب للتواصل",
             "emergency_contact_name": "الاسم",
             "emergency_contact_phone": "رقم الجوال"
+        },
+        "security_card": {
+            "title": "بطاقة الأمن الصناعي",
+            "card_number": "رقم البطاقة",
+            "issue_date": "تاريخ الإصدار",
+            "expiry_date": "تاريخ الانتهاء",
+            "choose_photo": "اختر صورة البطاقة"
         }
     },
     "attendance_page": {

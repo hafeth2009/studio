@@ -467,6 +467,14 @@
             "emergency_contact": "Emergency Contact",
             "emergency_contact_name": "Name",
             "emergency_contact_phone": "Mobile Number"
+        },
+        "security_card": {
+            "title": "Industrial Security Card",
+            "card_number": "Card Number",
+            "issue_date": "Issue Date",
+            "expiry_date": "Expiry Date",
+            "choose_photo": "Choose Card Photo",
+            "photo_alt": "Industrial Security Card Photo"
         }
     },
     "attendance_page": {

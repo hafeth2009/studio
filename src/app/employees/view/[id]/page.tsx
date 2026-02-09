@@ -125,6 +125,10 @@ export type Employee = {
     maritalStatus?: 'single' | 'married' | 'divorced' | 'widowed';
     emergencyContactName?: string;
     emergencyContactPhone?: string;
+    securityCardNumber?: string;
+    securityCardIssueDate?: string;
+    securityCardExpiryDate?: string;
+    securityCardPhotoUrl?: string;
   };
 
 export default function ViewEmployeePage() {
@@ -342,7 +346,27 @@ export default function ViewEmployeePage() {
                     </CardContent>
                 </Card>
             </TabsContent>
-            <TabsContent value="security_card"><p>{t('coming_soon.title')}</p></TabsContent>
+            <TabsContent value="security_card">
+                 <Card>
+                    <CardHeader><CardTitle>{t('employees_page.security_card.title')}</CardTitle></CardHeader>
+                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                        <div className='space-y-4'>
+                            <InfoRow label={t('employees_page.security_card.card_number')} value={employee.securityCardNumber} />
+                            <InfoRow label={t('employees_page.security_card.issue_date')} value={employee.securityCardIssueDate} />
+                            <InfoRow label={t('employees_page.security_card.expiry_date')} value={employee.securityCardExpiryDate} />
+                        </div>
+                        <div>
+                            {employee.securityCardPhotoUrl ? (
+                                <Image src={employee.securityCardPhotoUrl} alt={t('employees_page.security_card.photo_alt')} width={300} height={180} className="rounded-md object-contain border" />
+                            ) : (
+                                <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
+                                    <ImageIcon className="size-16 text-muted-foreground" />
+                                </div>
+                            )}
+                        </div>
+                    </CardContent>
+                </Card>
+            </TabsContent>
             <TabsContent value="license">
                 <Card>
                     <CardHeader><CardTitle>{t('employees_page.view_page.tabs.driving_license')}</CardTitle></CardHeader>
@@ -355,7 +379,7 @@ export default function ViewEmployeePage() {
                         </div>
                         <div>
                             {employee.licensePhotoUrl ? (
-                                <Image src={employee.licensePhotoUrl} alt="License Photo" width={300} height={180} className="rounded-md object-contain border" />
+                                <Image src={employee.licensePhotoUrl} alt={t('employees_page.license.photo_alt')} width={300} height={180} className="rounded-md object-contain border" />
                             ) : (
                                 <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-md border-2 border-dashed">
                                     <ImageIcon className="size-16 text-muted-foreground" />

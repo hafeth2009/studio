@@ -1484,6 +1484,10 @@
         },
         "itemsCount": {
           "type": "number"
+        },
+        "completedCost": {
+            "type": "number",
+            "description": "The completed cost of the failure program."
         }
       },
       "required": [

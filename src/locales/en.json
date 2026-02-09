@@ -543,6 +543,21 @@
             "team_ground": "Ground",
             "team_aerial": "Aerial",
             "save_button": "Save"
+        },
+        "programs": {
+            "title": "Emergency Failures Programs",
+            "search_placeholder": "Search by date...",
+            "delete_confirm": "Are you sure you want to delete this program?",
+            "delete_toast": {
+                "success_title": "Program Deleted",
+                "error_title": "Error Deleting Program"
+            },
+            "table": {
+                "actions": "Actions",
+                "completed_cost": "Completed Cost",
+                "program_number": "Program Number",
+                "program_date": "Program Date"
+            }
         }
     },
     "attendance_page": {

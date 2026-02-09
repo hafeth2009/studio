@@ -543,6 +543,21 @@
             "team_ground": "ارضي",
             "team_aerial": "هوائي",
             "save_button": "حفظ"
+        },
+        "programs": {
+            "title": "برامج اعطال الطوارئ",
+            "search_placeholder": "ابحث بالتاريخ...",
+            "delete_confirm": "هل أنت متأكد من حذف هذا البرنامج؟",
+            "delete_toast": {
+                "success_title": "تم حذف البرنامج",
+                "error_title": "خطأ في حذف البرنامج"
+            },
+            "table": {
+                "actions": "الإجراءات",
+                "completed_cost": "التكلفة المنجزة",
+                "program_number": "رقم البرنامج",
+                "program_date": "تاريخ البرنامج"
+            }
         }
     },
     "attendance_page": {

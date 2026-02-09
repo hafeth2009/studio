@@ -49,10 +49,13 @@ import {
   useCollection,
   WithId,
   useMemoFirebase,
+  deleteDocumentNonBlocking,
 } from '@/firebase';
-import { collection, query, orderBy } from 'firebase/firestore';
+import { collection, query, orderBy, doc } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
 
 export type EmergencyFailure = {
+  id: string;
   failureNumber: string;
   workOrderNumber?: string;
   failureDate: string;
@@ -68,6 +71,7 @@ export type EmergencyFailure = {
 export default function EmergencyFailuresPage() {
   const { t, dir } = useLocale();
   const firestore = useFirestore();
+  const { toast } = useToast();
   const failuresQuery = useMemoFirebase(
     () =>
       firestore
@@ -77,34 +81,51 @@ export default function EmergencyFailuresPage() {
   );
   const { data: emergencyFailures, isLoading } = useCollection<EmergencyFailure>(failuresQuery);
 
+  const handleDelete = async (id: string) => {
+    if (!firestore) return;
+    if (window.confirm(t('emergency_failures_page.delete_confirm'))) {
+        try {
+            await deleteDocumentNonBlocking(doc(firestore, 'emergencyFailures', id));
+            toast({
+                title: t('emergency_failures_page.delete_toast.success_title'),
+            });
+        } catch (e) {
+            console.error(e);
+            toast({
+                variant: 'destructive',
+                title: t('emergency_failures_page.delete_toast.error_title'),
+            });
+        }
+    }
+  }
+
 
   return (
     <div className="flex flex-col gap-6">
       <header className="flex items-center justify-between">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link href="/" className="flex items-center gap-2">
-                  <Home className="size-4" />
-                  {t('nav.main_screen')}
-                </Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {t('emergency_failures_page.breadcrumb')}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </header>
-
-      <div className="flex items-center justify-between">
-        <h1 className="font-headline text-2xl font-semibold">
-          {t('emergency_failures_page.title')}
-        </h1>
+        <div>
+          <h1 className="font-headline text-2xl font-semibold">
+            {t('emergency_failures_page.title')}
+          </h1>
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                  <Link href="/" className="flex items-center gap-2">
+                    <Home className="size-4" />
+                    {t('nav.main_screen')}
+                  </Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>
+                  {t('emergency_failures_page.breadcrumb')}
+                </BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        </div>
         <div className="flex items-center gap-2">
           <Button variant="outline">
             <Printer className="me-2" />
@@ -117,7 +138,7 @@ export default function EmergencyFailuresPage() {
             </Link>
           </Button>
         </div>
-      </div>
+      </header>
 
       <Card>
         <CardHeader>
@@ -255,16 +276,16 @@ export default function EmergencyFailuresPage() {
                     <TableCell>{failure.itemsCount}</TableCell>
                     <TableCell>
                         <div className="flex items-center justify-center gap-1">
-                        <Button variant="ghost" size="icon">
+                        <Button variant="ghost" size="icon" title="Pin">
                             <Pin className="size-4" />
                         </Button>
-                        <Button variant="ghost" size="icon">
+                        <Button variant="ghost" size="icon" title={t('edit_page.form.save_button')}>
                             <FilePen className="size-4" />
                         </Button>
-                        <Button variant="ghost" size="icon">
+                        <Button variant="ghost" size="icon" title="Delete" onClick={() => handleDelete(failure.id)}>
                             <Trash2 className="size-4 text-destructive" />
                         </Button>
-                        <Button variant="ghost" size="icon">
+                        <Button variant="ghost" size="icon" title="View">
                             <Eye className="size-4" />
                         </Button>
                         </div>

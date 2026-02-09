@@ -36,7 +36,7 @@
         "measurements": "المقايسات",
         "material_distribution_plan": "خطة توزيع المواد",
         "unified_contract": "العقد الموحد",
-        "emergency_failures_main": "أعطال الطوارئ",
+        "emergency_failures_main": "قائمة الأعطال",
         "emergency_failures_programs": "برامج أعطال الطوارئ",
         "admin": "الإدارة",
         "stock_movements": "حركة الأصناف",
@@ -482,6 +482,67 @@
             "photo_alt": "صورة بطاقة الأمن الصناعي"
         }
     },
+    "emergency_failures_page": {
+        "title": "أعطال الطوارئ",
+        "breadcrumb": "أعطال الطوارئ",
+        "print_button": "طباعة",
+        "add_failure_button": "إضافة عطل",
+        "delete_confirm": "هل أنت متأكد من حذف هذا العطل؟",
+        "delete_toast": {
+            "success_title": "تم حذف العطل",
+            "error_title": "فشل حذف العطل"
+        },
+        "filters": {
+          "failure_number": "رقم العطل",
+          "work_order_number": "رقم أمر العمل",
+          "item": "الصنف",
+          "categories": "الفئات",
+          "failure_date": "تاريخ العطل",
+          "failures_count": "عدد الأعطال",
+          "failure_type": "نوع العطل",
+          "all": "الكل",
+          "status": "الحالة",
+          "work_finished": "أنجز العمل",
+          "contract": "العقد",
+          "warehouse": "المستودع"
+        },
+        "table": {
+          "select_all": "تحديد الكل",
+          "failure_number": "رقم العطل",
+          "work_order_number": "رقم أمر العمل",
+          "failure_date": "تاريخ العطل",
+          "failure_type": "نوع العطل",
+          "category": "الفئة",
+          "status": "الحالة",
+          "completion_percentage": "نسبة الإنجاز",
+          "materials_percentage": "نسبة المواد",
+          "items": "الأصناف",
+          "notes": "ملاحظات"
+        },
+        "add_failure": {
+          "title": "إضافة عطل",
+          "contract_name": "اسم العقد",
+          "contract_placeholder": "اختر العقد",
+          "riyadh_contract": "عقد الرياض - موحد",
+          "measurement_type": "نوع القياس",
+          "measurement_type_aerial": "هوائي",
+          "measurement_type_category": "فئة",
+          "failure_number": "رقم العطل",
+          "failure_number_placeholder": "رقم العطل",
+          "failure_date": "تاريخ العطل",
+          "failure_date_placeholder": "تاريخ العطل",
+          "warehouse": "المستودع",
+          "warehouse_none": "لا يوجد",
+          "work_order_number": "رقم أمر العمل",
+          "work_order_number_placeholder": "رقم أمر العمل",
+          "team": "الفريق",
+          "team_admin": "اداري",
+          "team_ground_admin": "اداري ارضي",
+          "team_ground": "ارضي",
+          "team_aerial": "هوائي",
+          "save_button": "حفظ"
+        }
+      },
     "attendance_page": {
         "title": "الحاضرون و الغياب",
         "add_record": "إضافة سجل",

@@ -46,6 +46,7 @@ import {
   Lock,
   ImageIcon,
   CalendarDays,
+  Star,
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -188,6 +189,27 @@ const { data: leaves } = useCollection(leavesQuery);
             </DropdownMenu>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
+                <Button className="bg-rose-600 text-white hover:bg-rose-700">
+                  <Star className="me-2 size-4" />
+                  {t('nav.evaluations')}
+                  <ChevronDown className="ms-2 size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem asChild>
+                  <Link href={`/employees/${employeeId}/evaluations/add`}>
+                    {t('evaluations_page.add_evaluation')}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href={`/employees/${employeeId}/evaluations`}>
+                    {t('evaluations_page.all_evaluations')}
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
                 <Button className="bg-red-500 text-white hover:bg-red-600">
                   <CalendarDays className="me-2 size-4" />
                   {t('nav.leaves')}
@@ -206,10 +228,6 @@ const { data: leaves } = useCollection(leavesQuery);
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
-            </DropdownMenu>
-            <DropdownMenu>
-                <DropdownMenuTrigger asChild><Button className="bg-blue-500 text-white hover:bg-blue-600">{t('nav.evaluations')} <ChevronDown className="ms-2 size-4" /></Button></DropdownMenuTrigger>
-                <DropdownMenuContent><DropdownMenuItem>...</DropdownMenuItem></DropdownMenuContent>
             </DropdownMenu>
             <Button asChild className="bg-yellow-500 text-white hover:bg-yellow-600">
                 <Link href={`/employees/permissions/${employeeId}`}>

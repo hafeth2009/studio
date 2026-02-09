@@ -1761,6 +1761,63 @@
       "required": [
         "name"
       ]
+    },
+    "Evaluation": {
+      "title": "Evaluation",
+      "type": "object",
+      "description": "Represents an employee performance evaluation.",
+      "properties": {
+        "employeeId": {
+          "type": "string",
+          "description": "The ID of the employee being evaluated."
+        },
+        "evaluatorId": {
+          "type": "string",
+          "description": "The ID of the user who conducted the evaluation."
+        },
+        "evaluatorName": {
+          "type": "string",
+          "description": "The name of the user who conducted the evaluation."
+        },
+        "evaluationDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The date the evaluation was conducted."
+        },
+        "period": {
+          "type": "string",
+          "description": "The evaluation period (e.g., Annual, Mid-year)."
+        },
+        "overallRating": {
+          "type": "number",
+          "description": "Overall performance rating (e.g., 1-5)."
+        },
+        "strengths": {
+          "type": "string",
+          "description": "Summary of the employee's strengths."
+        },
+        "areasForImprovement": {
+          "type": "string",
+          "description": "Areas identified for improvement."
+        },
+        "comments": {
+          "type": "string",
+          "description": "General comments from the evaluator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the evaluation was created."
+        }
+      },
+      "required": [
+        "employeeId",
+        "evaluatorId",
+        "evaluatorName",
+        "evaluationDate",
+        "overallRating",
+        "createdAt"
+      ]
     }
   },
   "auth": {
@@ -1845,6 +1902,16 @@
             "$ref": "#/backend/entities/LeaveRequest"
           },
           "description": "Stores leave requests for a specific employee."
+        }
+      },
+      {
+        "path": "/employees/{employeeId}/evaluations/{evaluationId}",
+        "definition": {
+          "entityName": "Evaluation",
+          "schema": {
+            "$ref": "#/backend/entities/Evaluation"
+          },
+          "description": "Stores performance evaluations for a specific employee."
         }
       },
       {

@@ -616,5 +616,9 @@
             "approved": "مقبول",
             "rejected": "مرفوض"
         }
+    },
+    "evaluations_page": {
+        "add_evaluation": "إضافة تقييم",
+        "all_evaluations": "عرض التقييم"
     }
 }

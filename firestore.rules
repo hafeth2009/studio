@@ -136,10 +136,15 @@ service cloud.firestore {
       allow update, delete: if (isOwner(employeeId) || isAdmin()) && resourceExists();
 
       match /certificates/{certificateId} {
-        allow read, write: if isSignedIn() || isAdmin();
+        allow read: if isSignedIn() || isAdmin();
+        allow write: if isOwner(employeeId) || isAdmin();
       }
 
       match /leaves/{leaveId} {
+        allow read, write: if isOwner(employeeId) || isAdmin();
+      }
+
+      match /evaluations/{evaluationId} {
         allow read, write: if isOwner(employeeId) || isAdmin();
       }
     }

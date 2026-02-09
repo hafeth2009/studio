@@ -616,5 +616,9 @@
             "approved": "Approved",
             "rejected": "Rejected"
         }
+    },
+    "evaluations_page": {
+        "add_evaluation": "Add Evaluation",
+        "all_evaluations": "View Evaluations"
     }
 }

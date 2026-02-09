@@ -233,11 +233,11 @@ export default function EmployeesPage() {
                       </Button>
                       <Button asChild size="icon" variant="ghost">
                         <Link href={`/employees/edit/${employee.id}`}>
-                          <FilePen className="h-4 w-4 text-green-600" />
+                          <FilePen className="h-4 w-4" />
                         </Link>
                       </Button>
                       <Button size="icon" variant="ghost">
-                        <Printer className="h-4 w-4 text-blue-600" />
+                        <Printer className="h-4 w-4" />
                       </Button>
                     </div>
                   </TableCell>

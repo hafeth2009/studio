@@ -95,7 +95,7 @@ export default function CompanyBranchesPage() {
                       <div className="flex justify-center gap-2">
                           <Button asChild variant="ghost" size="icon">
                             <Link href={`/company-branches/edit/${branch.id}`}>
-                              <FilePen className="h-4 w-4 text-blue-500" />
+                              <FilePen className="h-4 w-4" />
                             </Link>
                           </Button>
                           <Button variant="ghost" size="icon" onClick={() => handleDelete(branch.id)}>

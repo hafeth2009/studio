@@ -105,7 +105,7 @@ export default function JobTitlesPage() {
                       <div className="flex items-center justify-center gap-2">
                         <Button asChild size="icon" variant="ghost">
                           <Link href={`/job-titles/edit/${jobTitle.id}`}>
-                            <FilePen className="h-4 w-4 text-blue-500" />
+                            <FilePen className="h-4 w-4" />
                           </Link>
                         </Button>
                         <Button

@@ -106,7 +106,7 @@ export default function UnifiedContractPage() {
                       <div className="flex justify-center gap-2">
                         <Button asChild variant="ghost" size="icon">
                           <Link href={`/unified-contract/edit/${contract.id}`}>
-                            <FilePen className="h-4 w-4 text-blue-500" />
+                            <FilePen className="h-4 w-4" />
                           </Link>
                         </Button>
                         <Button

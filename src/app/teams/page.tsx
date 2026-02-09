@@ -149,7 +149,7 @@ export default function TeamsPage() {
                         </TeamDetailsDialog>
                         <Button asChild size="icon" variant="ghost">
                           <Link href={`/teams/edit/${team.id}`}>
-                            <FilePen className="h-4 w-4 text-blue-500" />
+                            <FilePen className="h-4 w-4" />
                           </Link>
                         </Button>
                         <Button

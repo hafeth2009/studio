@@ -130,7 +130,7 @@ export default function PublicationsPage() {
                       <div className="flex justify-center gap-2">
                         <Button asChild variant="ghost" size="icon">
                           <Link href={`/settings/publications/edit/${item.id}`}>
-                            <FilePen className="h-4 w-4 text-blue-500" />
+                            <FilePen className="h-4 w-4" />
                           </Link>
                         </Button>
                         <Button
@@ -162,4 +162,3 @@ export default function PublicationsPage() {
     </div>
   );
 }
-

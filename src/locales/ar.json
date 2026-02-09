@@ -121,7 +121,8 @@
             "expired_license": "رخصة قيادة منتهية",
             "no_alerts": "لا توجد تنبيهات في الوقت الحالي.",
             "loading": "جاري تحميل التنبيهات...",
-            "no_expired_passports": "لا توجد جوازات سفر منتهية."
+            "no_expired_passports": "لا توجد جوازات سفر منتهية.",
+            "no_expired_residences": "لا توجد إقامات منتهية."
         },
         "stats": {
             "total_employees": "إجمالي الموظفين",

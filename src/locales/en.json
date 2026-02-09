@@ -121,7 +121,8 @@
             "expired_license": "Expired License",
             "no_alerts": "No alerts at the moment.",
             "loading": "Loading alerts...",
-            "no_expired_passports": "No expired passports found."
+            "no_expired_passports": "No expired passports found.",
+            "no_expired_residences": "No expired residences found."
         },
         "stats": {
             "total_employees": "Total Employees",

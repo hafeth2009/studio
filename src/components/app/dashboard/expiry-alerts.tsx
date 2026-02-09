@@ -13,9 +13,14 @@ type Employee = {
     id: string;
     nameAr: string;
     passportExpiryDate?: string;
+    identityExpiryDate?: string;
+    licenseExpiryDate?: string;
 };
 
-function ExpiredItemsList({ title, employees, isLoading }: { title: string; employees: Employee[] | null; isLoading: boolean }) {
+type ExpiryDateField = 'passportExpiryDate' | 'identityExpiryDate' | 'licenseExpiryDate';
+
+
+function ExpiredItemsList({ title, employees, isLoading, noItemsMessage, dateField }: { title: string; employees: Employee[] | null; isLoading: boolean; noItemsMessage: string; dateField: ExpiryDateField }) {
     const { t } = useLocale();
 
     if (isLoading) {
@@ -27,7 +32,7 @@ function ExpiredItemsList({ title, employees, isLoading }: { title: string; empl
     }
     
     if (!employees || employees.length === 0) {
-        return <p className="p-4 text-center text-sm text-muted-foreground">{t('dashboard.alerts.no_expired_passports')}</p>;
+        return <p className="p-4 text-center text-sm text-muted-foreground">{noItemsMessage}</p>;
     }
 
     return (
@@ -36,7 +41,7 @@ function ExpiredItemsList({ title, employees, isLoading }: { title: string; empl
                 {employees.map(employee => (
                     <li key={employee.id} className="text-sm">
                         <Link href={`/employees/view/${employee.id}`} className="hover:underline">
-                            [{employee.passportExpiryDate}] {employee.nameAr}
+                            [{employee[dateField]}] {employee.nameAr}
                         </Link>
                     </li>
                 ))}
@@ -46,6 +51,7 @@ function ExpiredItemsList({ title, employees, isLoading }: { title: string; empl
 }
 
 function ExpiredPassportList() {
+    const { t } = useLocale();
     const firestore = useFirestore();
     const today = dayjs().format('YYYY-MM-DD');
     const employeesQuery = useMemoFirebase(
@@ -54,8 +60,53 @@ function ExpiredPassportList() {
     );
     const { data: employees, isLoading } = useCollection<Employee>(employeesQuery);
 
-    return <ExpiredItemsList title="Expired Passports" employees={employees} isLoading={isLoading} />;
+    return <ExpiredItemsList 
+        title="Expired Passports" 
+        employees={employees} 
+        isLoading={isLoading} 
+        noItemsMessage={t('dashboard.alerts.no_expired_passports')} 
+        dateField="passportExpiryDate" 
+    />;
 }
+
+function ExpiredResidenceList() {
+    const { t } = useLocale();
+    const firestore = useFirestore();
+    const today = dayjs().format('YYYY-MM-DD');
+    const employeesQuery = useMemoFirebase(
+        () => firestore ? query(collection(firestore, 'employees'), where('identityExpiryDate', '<', today)) : null,
+        [firestore, today]
+    );
+    const { data: employees, isLoading } = useCollection<Employee>(employeesQuery);
+
+    return <ExpiredItemsList 
+        title="Expired Residence" 
+        employees={employees} 
+        isLoading={isLoading} 
+        noItemsMessage={t('dashboard.alerts.no_expired_residences')} 
+        dateField="identityExpiryDate"
+    />;
+}
+
+function ExpiredLicenseList() {
+    const { t } = useLocale();
+    const firestore = useFirestore();
+    const today = dayjs().format('YYYY-MM-DD');
+    const employeesQuery = useMemoFirebase(
+        () => firestore ? query(collection(firestore, 'employees'), where('licenseExpiryDate', '<', today)) : null,
+        [firestore, today]
+    );
+    const { data: employees, isLoading } = useCollection<Employee>(employeesQuery);
+
+    return <ExpiredItemsList 
+        title={t('dashboard.alerts.expired_license')}
+        employees={employees} 
+        isLoading={isLoading} 
+        noItemsMessage={t('dashboard.alerts.no_expired_licenses')}
+        dateField="licenseExpiryDate"
+    />;
+}
+
 
 export function ExpiryAlerts() {
     const { t } = useLocale();
@@ -67,7 +118,7 @@ export function ExpiryAlerts() {
                     <CardTitle className="text-base">{t('dashboard.alerts.expired_residence')}</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
-                    <div className="flex h-48 items-center justify-center p-4 text-center text-muted-foreground">{t('coming_soon.description')}</div>
+                    <ExpiredResidenceList />
                 </CardContent>
             </Card>
             <Card>
@@ -83,7 +134,7 @@ export function ExpiryAlerts() {
                     <CardTitle className="text-base">{t('dashboard.alerts.expired_license')}</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
-                    <div className="flex h-48 items-center justify-center p-4 text-center text-muted-foreground">{t('coming_soon.description')}</div>
+                    <ExpiredLicenseList />
                 </CardContent>
             </Card>
         </div>

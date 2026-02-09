@@ -122,7 +122,8 @@
             "no_alerts": "لا توجد تنبيهات في الوقت الحالي.",
             "loading": "جاري تحميل التنبيهات...",
             "no_expired_passports": "لا توجد جوازات سفر منتهية.",
-            "no_expired_residences": "لا توجد إقامات منتهية."
+            "no_expired_residences": "لا توجد إقامات منتهية.",
+            "no_expired_licenses": "لا توجد رخص قيادة منتهية."
         },
         "stats": {
             "total_employees": "إجمالي الموظفين",

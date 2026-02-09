@@ -355,6 +355,8 @@
         "view_page": {
             "print": "طباعة",
             "permissions": "الصلاحيات",
+            "user_permissions": "صلاحيات المستخدم",
+            "manage_permissions": "ادارة صلاحياته",
             "loading": "جاري تحميل الملف الشخصي للموظف...",
             "not_found": "لم يتم العثور على الموظف.",
             "back_to_employees": "العودة إلى قائمة الموظفين",

@@ -43,7 +43,7 @@ import {
   GraduationCap,
   ChevronDown,
   Printer,
-  Lock,
+  Cog,
   ImageIcon,
   CalendarDays,
   Star,
@@ -229,12 +229,27 @@ const { data: leaves } = useCollection(leavesQuery);
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button asChild className="bg-yellow-500 text-white hover:bg-yellow-600">
-                <Link href={`/employees/permissions/${employeeId}`}>
-                    <Lock className="me-2 size-4"/>
-                    {t('employees_page.view_page.permissions')}
-                </Link>
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button className="bg-yellow-500 text-white hover:bg-yellow-600">
+                  <Cog className="me-2 size-4" />
+                  {t('employees_page.view_page.permissions')}
+                  <ChevronDown className="ms-2 size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem asChild>
+                  <Link href="#">
+                    {t('employees_page.view_page.user_permissions')}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href={`/employees/permissions/${employeeId}`}>
+                    {t('employees_page.view_page.manage_permissions')}
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
         </div>
       </header>
 

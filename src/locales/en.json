@@ -355,6 +355,8 @@
         "view_page": {
             "print": "Print",
             "permissions": "Permissions",
+            "user_permissions": "User Permissions",
+            "manage_permissions": "Manage Permissions",
             "loading": "Loading employee profile...",
             "not_found": "Employee not found.",
             "back_to_employees": "Back to Employees List",

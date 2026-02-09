@@ -81,6 +81,7 @@
         "view_all_notifications": "View all notifications",
         "change_password": "Change Password",
         "online_users": "Online Users",
+        "welcome": "Welcome, {name}",
         "change_password_page": {
             "current_password": "Current Password",
             "new_password": "New Password",

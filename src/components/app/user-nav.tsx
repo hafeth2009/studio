@@ -73,11 +73,13 @@ export function UserNav() {
       ? employeeProfile?.nameAr || user.displayName
       : employeeProfile?.nameEn || user.displayName;
 
+  const welcomeMessage = t('user_menu.welcome', { name: displayName || '...' });
+
   return (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-           <Button variant="ghost" className="relative h-14 gap-2 px-4 rounded-none">
-             <span className="font-medium">{displayName}</span>
+           <Button variant="ghost" className="relative h-14 gap-2 px-4 rounded-none hover:bg-black/10">
+             <span className="font-medium">{welcomeMessage}</span>
              <ChevronDown className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>

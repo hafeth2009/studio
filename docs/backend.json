@@ -1779,14 +1779,28 @@
           "type": "string",
           "description": "The name of the user who conducted the evaluation."
         },
+        "title": {
+          "type": "string",
+          "description": "The title of the evaluation instance."
+        },
+        "templateUsed": {
+          "type": "string",
+          "description": "The name or ID of the evaluation template used."
+        },
+        "periodFrom": {
+          "type": "string",
+          "format": "date",
+          "description": "The start date of the evaluation period."
+        },
+        "periodTo": {
+          "type": "string",
+          "format": "date",
+          "description": "The end date of the evaluation period."
+        },
         "evaluationDate": {
           "type": "string",
           "format": "date",
           "description": "The date the evaluation was conducted."
-        },
-        "period": {
-          "type": "string",
-          "description": "The evaluation period (e.g., Annual, Mid-year)."
         },
         "overallRating": {
           "type": "number",
@@ -1814,8 +1828,10 @@
         "employeeId",
         "evaluatorId",
         "evaluatorName",
-        "evaluationDate",
-        "overallRating",
+        "title",
+        "templateUsed",
+        "periodFrom",
+        "periodTo",
         "createdAt"
       ]
     }

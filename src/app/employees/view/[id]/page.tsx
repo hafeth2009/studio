@@ -203,7 +203,7 @@ const { data: leaves } = useCollection(leavesQuery);
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link href={`/employees/${employeeId}/evaluations`}>
-                    {t('evaluations_page.all_evaluations')}
+                    {t('evaluations_page.view_all_evaluations')}
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>

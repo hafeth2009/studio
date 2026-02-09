@@ -624,6 +624,26 @@
     },
     "evaluations_page": {
         "add_evaluation": "إضافة تقييم",
-        "all_evaluations": "عرض التقييم"
+        "all_evaluations": "عرض التقييمات",
+        "view_all_evaluations": "عرض كل التقييمات",
+        "add_page": {
+            "title": "إضافة تقييم",
+            "breadcrumb": "إضافة تقييم",
+            "form": {
+                "template": "النموذج المستخدم",
+                "template_placeholder": "اختر نموذج التقييم",
+                "period_from": "الفترة من",
+                "period_to": "إلى",
+                "title": "العنوان",
+                "save_button": "حفظ التغييرات"
+            },
+            "templates": {
+                "annual": "تقييم سنوي",
+                "probation": "فترة التجربة"
+            },
+            "toast": {
+                "success_title": "تم إنشاء التقييم"
+            }
+        }
     }
 }

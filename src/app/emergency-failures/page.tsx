@@ -49,10 +49,11 @@ import {
   useCollection,
   WithId,
   useMemoFirebase,
-  deleteDocumentNonBlocking,
+  deleteDocument,
 } from '@/firebase';
 import { collection, query, orderBy, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
+import { Label } from '@/components/ui/label';
 
 export type EmergencyFailure = {
   id: string;
@@ -85,7 +86,7 @@ export default function EmergencyFailuresPage() {
     if (!firestore) return;
     if (window.confirm(t('emergency_failures_page.delete_confirm'))) {
         try {
-            await deleteDocumentNonBlocking(doc(firestore, 'emergencyFailures', id));
+            await deleteDocument(doc(firestore, 'emergencyFailures', id));
             toast({
                 title: t('emergency_failures_page.delete_toast.success_title'),
             });
@@ -142,75 +143,77 @@ export default function EmergencyFailuresPage() {
 
       <Card>
         <CardHeader>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-            <Input
-              placeholder={t('emergency_failures_page.filters.failure_number')}
-            />
-            <Input
-              placeholder={t(
-                'emergency_failures_page.filters.work_order_number'
-              )}
-            />
-            <Input placeholder={t('emergency_failures_page.filters.item')} />
-            <Input
-              placeholder={t('emergency_failures_page.filters.categories')}
-            />
-            <Input
-              type="date"
-              placeholder={t('emergency_failures_page.filters.failure_date')}
-            />
-             <div className="flex items-center gap-2 rounded-md border border-input bg-background px-3 text-sm text-muted-foreground">
-                <span>{t('emergency_failures_page.filters.failures_count')}:</span>
-                <span className="font-bold text-foreground">{emergencyFailures?.length || 0}</span>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+            <div className="space-y-2 md:col-span-2">
+              <Label htmlFor="failure-number-filter">{t('emergency_failures_page.filters.failure_number')}</Label>
+              <Input id="failure-number-filter" />
             </div>
-            <Select>
-              <SelectTrigger>
-                <SelectValue
-                  placeholder={t('emergency_failures_page.filters.failure_type')}
-                />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">
-                  {t('emergency_failures_page.filters.all')}
-                </SelectItem>
-              </SelectContent>
-            </Select>
-            <Select defaultValue="work_finished">
-              <SelectTrigger>
-                <SelectValue
-                  placeholder={t('emergency_failures_page.filters.status')}
-                />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="work_finished">
-                  {t('emergency_failures_page.filters.work_finished')}
-                </SelectItem>
-              </SelectContent>
-            </Select>
-            <Select>
-              <SelectTrigger>
-                <SelectValue
-                  placeholder={t('emergency_failures_page.filters.contract')}
-                />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">
-                  {t('emergency_failures_page.filters.all')}
-                </SelectItem>
-              </SelectContent>
-            </Select>
-            <Select>
-              <SelectTrigger>
-                <SelectValue
-                  placeholder={t('emergency_failures_page.filters.warehouse')}
-                />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">
-                  {t('emergency_failures_page.filters.all')}
-                </SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="space-y-2 md:col-span-2">
+              <Label htmlFor="work-order-number-filter">{t('emergency_failures_page.filters.work_order_number')}</Label>
+              <Input id="work-order-number-filter" />
+            </div>
+            <div className="space-y-2 md:col-span-2">
+              <Label htmlFor="item-filter">{t('emergency_failures_page.filters.item_label')}</Label>
+              <Input id="item-filter" />
+            </div>
+            <div className="space-y-2 md:col-span-2">
+              <Label htmlFor="categories-filter">{t('emergency_failures_page.filters.categories_label')}</Label>
+              <Input id="categories-filter" />
+            </div>
+            <div className="space-y-2 md:col-span-2">
+              <Label htmlFor="failure-date-filter">{t('emergency_failures_page.filters.failure_date')}</Label>
+              <Input id="failure-date-filter" type="date" />
+            </div>
+            <div className="space-y-2 md:col-span-2">
+                <Label>{t('emergency_failures_page.filters.failures_count')}</Label>
+                <div className="flex h-10 items-center gap-2 rounded-md border border-input bg-background px-3 text-sm text-muted-foreground">
+                    <span className="font-bold text-foreground">{emergencyFailures?.length || 0}</span>
+                </div>
+            </div>
+            <div className="space-y-2 md:col-span-3">
+              <Label htmlFor="failure-type-filter">{t('emergency_failures_page.filters.failure_type')}</Label>
+              <Select>
+                <SelectTrigger id="failure-type-filter">
+                  <SelectValue placeholder={t('emergency_failures_page.filters.all')} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all"> {t('emergency_failures_page.filters.all')} </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2 md:col-span-3">
+              <Label htmlFor="status-filter">{t('emergency_failures_page.filters.status')}</Label>
+              <Select defaultValue="work_finished">
+                <SelectTrigger id="status-filter">
+                  <SelectValue placeholder={t('emergency_failures_page.filters.status')} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="work_finished"> {t('emergency_failures_page.filters.work_finished')} </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2 md:col-span-3">
+              <Label htmlFor="contract-filter">{t('emergency_failures_page.filters.contract')}</Label>
+              <Select>
+                <SelectTrigger id="contract-filter">
+                  <SelectValue placeholder={t('emergency_failures_page.filters.contract')} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all"> {t('emergency_failures_page.filters.all')} </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2 md:col-span-3">
+              <Label htmlFor="warehouse-filter">{t('emergency_failures_page.filters.warehouse')}</Label>
+              <Select>
+                <SelectTrigger id="warehouse-filter">
+                  <SelectValue placeholder={t('emergency_failures_page.filters.warehouse')} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all"> {t('emergency_failures_page.filters.all')} </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
         </CardHeader>
         <CardContent>

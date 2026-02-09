@@ -16,7 +16,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { PlusCircle, FilePen, Trash2, LoaderCircle } from 'lucide-react';
+import { PlusCircle, FilePen, Trash2, LoaderCircle, Home } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useLocale } from '@/hooks/use-locale';
 import {
@@ -31,6 +31,7 @@ import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import dayjs from 'dayjs';
 import React from 'react';
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 
 // Section-specific types
 export type QualityTeamMember = {
@@ -95,6 +96,28 @@ export default function QualityPage() {
   const isLoading = isLoadingProjects || isLoadingEmployees;
 
   return (
+    <div className="flex flex-col gap-6">
+       <header>
+        <h1 className="font-headline text-2xl font-semibold text-primary">
+          {t('nav.quality')}
+        </h1>
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href="/" className="flex items-center gap-2">
+                  <Home className="size-4" />
+                  {t('nav.main_screen')}
+                </Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{t('nav.quality')}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </header>
     <Tabs defaultValue="reports" className="flex flex-col gap-4">
       <div className="flex items-center">
         <TabsList>
@@ -121,6 +144,7 @@ export default function QualityPage() {
         <WorkSpecificationsTab />
       </TabsContent>
     </Tabs>
+    </div>
   );
 }
 

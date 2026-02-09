@@ -16,7 +16,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { PlusCircle, FilePen, Trash2, LoaderCircle } from 'lucide-react';
+import { PlusCircle, FilePen, Trash2, LoaderCircle, Home } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useLocale } from '@/hooks/use-locale';
 import Link from 'next/link';
@@ -28,6 +28,7 @@ import {
 } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
 import React from 'react';
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 
 // Types
 export type Accident = {
@@ -84,6 +85,28 @@ export default function HsePage() {
   const isLoading = isLoadingProjects || isLoadingEmployees;
 
   return (
+    <div className="flex flex-col gap-6">
+       <header>
+        <h1 className="font-headline text-2xl font-semibold text-primary">
+          {t('nav.hse')}
+        </h1>
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link href="/" className="flex items-center gap-2">
+                  <Home className="size-4" />
+                  {t('nav.main_screen')}
+                </Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{t('nav.hse')}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </header>
     <Tabs defaultValue="accidents" className="flex flex-col gap-4">
       <div className="flex items-center">
         <TabsList>
@@ -108,6 +131,7 @@ export default function HsePage() {
         <WorkPermitsTab projectMap={projectMap} isLoading={isLoading} />
       </TabsContent>
     </Tabs>
+    </div>
   );
 }
 

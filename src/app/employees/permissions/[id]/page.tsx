@@ -16,6 +16,7 @@ import { useLocale } from '@/hooks/use-locale';
 import { LoaderCircle } from 'lucide-react';
 import type { Employee } from '@/app/employees/view/[id]/page';
 import { EmployeeViewHeader } from '../../components/employee-view-header';
+import Link from 'next/link';
 
 
 const permissionsList = [

@@ -562,7 +562,12 @@
         "covenants_properties": "العهد والممتلكات",
         "measurements": "المقايسات",
         "settings": "الاعدادات",
-        "work_program": "برنامج العمل"
+        "work_program": "برنامج العمل",
+        "evaluations": "التقيمات",
+        "extracts": "المستخلصات",
+        "important_links": "روابط مهمة",
+        "agenda": "الاجندة",
+        "company_information": "معلومات الشركة"
     },
     "yes": "نعم",
     "no": "لا",

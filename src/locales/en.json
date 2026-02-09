@@ -562,7 +562,12 @@
         "covenants_properties": "Covenants and Properties",
         "measurements": "Measurements",
         "settings": "Settings",
-        "work_program": "Work Program"
+        "work_program": "Work Program",
+        "evaluations": "Evaluations",
+        "extracts": "Extracts",
+        "important_links": "Important Links",
+        "agenda": "Agenda",
+        "company_information": "Company Information"
     },
     "yes": "Yes",
     "no": "No",

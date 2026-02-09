@@ -65,7 +65,8 @@
         "daily_program_reports": "تقارير الفصل",
         "extracts_list": "قائمة المستخلصات",
         "extracts_add": "اضافة مستخلص",
-        "extracts_under_procedure": "تحت الإجراء"
+        "extracts_under_procedure": "تحت الإجراء",
+        "active_employees": "الموظفين الفاعلين"
     },
     "header": {
         "search_placeholder": "بحث...",
@@ -1064,5 +1065,24 @@
                 "success_description": "تم تحديث مواصفة العمل بنجاح."
             }
         }
+    },
+    "active_employees_page": {
+        "title": "الموظفين الفاعلين",
+        "search": "بحث",
+        "filters": {
+            "last_activity_since": "آخر نشاط منذ",
+            "last_5_minutes": "منذ 5 دقائق"
+        },
+        "tabs": {
+            "active": "الموظفين الفاعلين",
+            "inactive": "الموظفين غير الموجودين"
+        },
+        "table": {
+            "name": "الاسم",
+            "department_job_title": "اسم القسم/اسم الوظيفية",
+            "last_activity_time": "توقيت آخر نشاط",
+            "last_activity_since": "آخر نشاط منذ"
+        },
+        "loading": "جاري التحميل..."
     }
 }

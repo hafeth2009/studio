@@ -69,8 +69,8 @@ export default function ActiveEmployeesPage() {
                     </Select>
                 </div>
                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-medium">{t('active_employees_page.search')}:</span>
                     <Input className="w-auto" placeholder={t('active_employees_page.search')} />
-                    <span className="text-sm font-medium">{t('active_employees_page.filters.title')}:</span>
                 </div>
             </div>
 
@@ -85,65 +85,61 @@ export default function ActiveEmployeesPage() {
                          <Badge variant="secondary" className="ms-2 bg-red-100 text-red-800">{inactiveEmployeesCount}</Badge>
                     </TabsTrigger>
                 </TabsList>
-                <TabsContent value="active">
-                    <div className="border rounded-md">
-                         <Table>
-                            <TableHeader>
-                                <TableRow className="bg-muted/10">
-                                    <TableHead className="text-right rtl:text-left">{t('active_employees_page.table.name')}</TableHead>
-                                    <TableHead className="text-center">{t('active_employees_page.table.department_job_title')}</TableHead>
-                                    <TableHead className="text-center">{t('active_employees_page.table.last_activity_time')}</TableHead>
-                                    <TableHead className="text-center">{t('active_employees_page.table.last_activity_since')}</TableHead>
+                <TabsContent value="active" className="mt-4">
+                     <Table>
+                        <TableHeader>
+                            <TableRow className="bg-muted/10">
+                                <TableHead className="text-right rtl:text-left">{t('active_employees_page.table.name')}</TableHead>
+                                <TableHead className="text-center">{t('active_employees_page.table.department_job_title')}</TableHead>
+                                <TableHead className="text-center">{t('active_employees_page.table.last_activity_time')}</TableHead>
+                                <TableHead className="text-center">{t('active_employees_page.table.last_activity_since')}</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {isLoading ? (
+                                 <TableRow>
+                                    <TableCell colSpan={4} className="h-60 text-center text-muted-foreground">
+                                        <LoaderCircle className="mx-auto animate-spin" />
+                                    </TableCell>
                                 </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {isLoading ? (
-                                     <TableRow>
-                                        <TableCell colSpan={4} className="h-60 text-center text-muted-foreground">
-                                            <LoaderCircle className="mx-auto animate-spin" />
-                                        </TableCell>
-                                    </TableRow>
-                                ) : employeesWithActivity.length > 0 ? (
-                                    employeesWithActivity.map(employee => (
-                                        <TableRow key={employee.id}>
-                                            <TableCell>
-                                                <div className="flex items-center gap-4 rtl:flex-row-reverse rtl:justify-end">
-                                                    <Avatar className="h-12 w-12">
-                                                        <AvatarImage src={employee.photoUrl} alt={employee.nameEn} />
-                                                        <AvatarFallback>{employee.nameEn?.charAt(0)}</AvatarFallback>
-                                                    </Avatar>
-                                                    <div className="flex flex-col">
-                                                        <Link href={`/employees/view/${employee.id}`} className="font-medium text-primary hover:underline">{employee.nameAr}</Link>
-                                                        <span className="text-sm text-muted-foreground">{employee.nameEn}</span>
-                                                    </div>
+                            ) : employeesWithActivity.length > 0 ? (
+                                employeesWithActivity.map(employee => (
+                                    <TableRow key={employee.id}>
+                                        <TableCell>
+                                            <div className="flex items-center gap-4 rtl:flex-row-reverse rtl:justify-end">
+                                                <Avatar className="h-12 w-12">
+                                                    <AvatarImage src={employee.photoUrl} alt={employee.nameEn} />
+                                                    <AvatarFallback>{employee.nameEn?.charAt(0)}</AvatarFallback>
+                                                </Avatar>
+                                                <div className="flex flex-col">
+                                                    <Link href={`/employees/view/${employee.id}`} className="font-medium text-primary hover:underline">{employee.nameAr}</Link>
+                                                    <span className="text-sm text-muted-foreground">{employee.nameEn}</span>
                                                 </div>
-                                            </TableCell>
-                                            <TableCell className="text-center">
-                                                 <div className="flex flex-col">
-                                                    <span className="font-medium">{employee.department}</span>
-                                                    <span className="text-sm text-muted-foreground">{employee.jobTitle}</span>
-                                                </div>
-                                            </TableCell>
-                                            <TableCell className="text-center">{employee.lastActivityTime}</TableCell>
-                                            <TableCell className="text-center">{employee.lastActivitySince}</TableCell>
-                                        </TableRow>
-                                    ))
-                                ) : (
-                                     <TableRow>
-                                        <TableCell colSpan={4} className="h-60 text-center text-muted-foreground">
-                                            {t('employees_page.no_data')}
+                                            </div>
                                         </TableCell>
+                                        <TableCell className="text-center">
+                                             <div className="flex flex-col">
+                                                <span className="font-medium">{employee.department}</span>
+                                                <span className="text-sm text-muted-foreground">{employee.jobTitle}</span>
+                                            </div>
+                                        </TableCell>
+                                        <TableCell className="text-center">{employee.lastActivityTime}</TableCell>
+                                        <TableCell className="text-center">{employee.lastActivitySince}</TableCell>
                                     </TableRow>
-                                )}
-                            </TableBody>
-                        </Table>
-                    </div>
+                                ))
+                            ) : (
+                                 <TableRow>
+                                    <TableCell colSpan={4} className="h-60 text-center text-muted-foreground">
+                                        {t('employees_page.no_data')}
+                                    </TableCell>
+                                </TableRow>
+                            )}
+                        </TableBody>
+                    </Table>
                 </TabsContent>
-                 <TabsContent value="inactive">
-                     <div className="border rounded-md">
-                        <div className="p-12 text-center text-muted-foreground">
-                             {t('employees_page.no_data')}
-                        </div>
+                 <TabsContent value="inactive" className="mt-4">
+                    <div className="p-12 text-center text-muted-foreground">
+                         {t('employees_page.no_data')}
                     </div>
                  </TabsContent>
             </Tabs>

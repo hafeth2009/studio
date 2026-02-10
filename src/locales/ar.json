@@ -1071,19 +1071,19 @@
         "title": "الموظفين الفاعلين",
         "search": "بحث",
         "filters": {
-            "last_activity_since": "آخر نشاط منذ",
+            "title": "فلاتر",
+            "last_activity_since": "اخر نشاط منذ",
             "last_5_minutes": "منذ 5 دقائق"
         },
         "tabs": {
             "active": "الموظفين الفاعلين",
-            "inactive": "الموظفين غير الموجودين"
+            "inactive": "الموظفين غير الموجدين"
         },
         "table": {
             "name": "الاسم",
             "department_job_title": "اسم القسم/اسم الوظيفية",
-            "last_activity_time": "توقيت آخر نشاط",
+            "last_activity_time": "توقيت اخر نشاط",
             "last_activity_since": "آخر نشاط منذ"
-        },
-        "loading": "جاري التحميل..."
+        }
     }
 }

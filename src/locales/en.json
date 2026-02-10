@@ -1071,6 +1071,7 @@
         "title": "Active Employees",
         "search": "Search",
         "filters": {
+            "title": "Filters",
             "last_activity_since": "Last activity since",
             "last_5_minutes": "Last 5 minutes"
         },
@@ -1083,7 +1084,6 @@
             "department_job_title": "Department / Job Title",
             "last_activity_time": "Last Activity Time",
             "last_activity_since": "Last Activity Since"
-        },
-        "loading": "Loading..."
+        }
     }
 }

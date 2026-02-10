@@ -65,8 +65,7 @@
         "daily_program_reports": "تقارير الفصل",
         "extracts_list": "قائمة المستخلصات",
         "extracts_add": "اضافة مستخلص",
-        "extracts_under_procedure": "تحت الإجراء",
-        "active_employees": "الموظفين الفاعلين"
+        "extracts_under_procedure": "تحت الإجراء"
     },
     "header": {
         "search_placeholder": "بحث...",
@@ -82,7 +81,6 @@
         "change_password": "تغيير كلمة المرور",
         "online_users": "المستخدمون المتصلون",
         "welcome": "مرحباً، {name}",
-        "active_employees": "الموظفين الفاعلين",
         "change_password_page": {
             "current_password": "كلمة المرور الحالية",
             "new_password": "كلمة مرور جديدة",
@@ -1057,25 +1055,6 @@
                 "success_title": "تم تحديث المواصفة",
                 "success_description": "تم تحديث مواصفة العمل بنجاح."
             }
-        }
-    },
-    "active_employees_page": {
-        "title": "الموظفين الفاعلين",
-        "search": "بحث",
-        "filters": {
-            "title": "فلاتر",
-            "last_activity_since": "اخر نشاط منذ",
-            "last_5_minutes": "منذ 5 دقائق"
-        },
-        "tabs": {
-            "active": "الموظفين الفاعلين",
-            "inactive": "الموظفين غير الموجدين"
-        },
-        "table": {
-            "name": "الاسم",
-            "department_job_title": "اسم القسم/اسم الوظيفية",
-            "last_activity_time": "توقيت اخر نشاط",
-            "last_activity_since": "آخر نشاط منذ"
         }
     }
 }

@@ -17,7 +17,6 @@ import {
   LoaderCircle,
   Lock,
   ChevronDown,
-  Activity,
 } from 'lucide-react';
 import {
   useUser,
@@ -106,12 +105,6 @@ export function UserNav() {
             <Link href={`/employees/view/${user.uid}`}>
               <UserIcon className="me-2 h-4 w-4" />
               <span>{t('user_menu.profile')}</span>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link href="/employees/active">
-              <Activity className="me-2 h-4 w-4" />
-              <span>{t('user_menu.active_employees')}</span>
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>

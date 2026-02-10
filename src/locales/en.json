@@ -82,6 +82,7 @@
         "change_password": "Change Password",
         "online_users": "Online Users",
         "welcome": "Welcome, {name}",
+        "active_employees": "Active Employees",
         "change_password_page": {
             "current_password": "Current Password",
             "new_password": "New Password",

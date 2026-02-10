@@ -82,6 +82,7 @@
         "change_password": "تغيير كلمة المرور",
         "online_users": "المستخدمون المتصلون",
         "welcome": "مرحباً، {name}",
+        "active_employees": "الموظفين الفاعلين",
         "change_password_page": {
             "current_password": "كلمة المرور الحالية",
             "new_password": "كلمة مرور جديدة",

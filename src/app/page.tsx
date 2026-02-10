@@ -5,11 +5,12 @@ import {
   Camera,
   Video,
   LoaderCircle,
+  Users,
+  Briefcase,
+  Bell,
+  FileWarning,
 } from 'lucide-react';
-import {
-  Card,
-  CardContent,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLocale } from '@/hooks/use-locale';
 import {
   type CompanyProfile,
@@ -18,68 +19,70 @@ import {
   useDoc,
   useFirestore,
   useMemoFirebase,
+  useCollection,
 } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { collection, doc, query, where } from 'firebase/firestore';
 import { ExpiryAlerts } from '@/components/app/dashboard/expiry-alerts';
 import { Button } from '@/components/ui/button';
+import { StatsCard } from '@/components/app/dashboard/stats-card';
+import { OverviewChart } from '@/components/app/dashboard/overview-chart';
 
-function CompanyInfo() {
-  const { t } = useLocale();
-  const firestore = useFirestore();
+function DashboardStats() {
+    const { t } = useLocale();
+    const firestore = useFirestore();
 
-  const profileDocRef = useMemoFirebase(
-    () => (firestore ? doc(firestore, 'companyProfile', 'main') : null),
-    [firestore]
-  );
-  const { data: profile, isLoading: isLoadingProfile } = useDoc<CompanyProfile>(profileDocRef);
+    const { data: employees } = useCollection(useMemoFirebase(() => firestore ? collection(firestore, 'employees') : null, [firestore]));
+    const { data: projects } = useCollection(useMemoFirebase(() => firestore ? collection(firestore, 'projects') : null, [firestore]));
+    const { data: alerts } = useCollection(useMemoFirebase(() => firestore ? collection(firestore, 'alerts') : null, [firestore]));
+    const { data: ncr } = useCollection(useMemoFirebase(() => firestore ? query(collection(firestore, 'nonConformanceReports'), where('status', '==', 'Open')) : null, [firestore]));
 
-  if (isLoadingProfile) {
     return (
-      <Card>
-        <CardContent className="p-4">
-          <div className="flex h-10 items-center justify-center">
-            <LoaderCircle className="mx-auto animate-spin" />
-          </div>
-        </CardContent>
-      </Card>
-    )
-  }
-
-  return (
-    <Card>
-      <CardContent className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-        <div className="flex gap-2">
-            <span className="font-semibold">{t('dashboard.company_info.company_name')}:</span>
-            <span className="text-muted-foreground">{profile?.companyName}</span>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <StatsCard
+                title={t('dashboard.stats.total_employees')}
+                value={employees?.length ?? '...'}
+                description={t('dashboard.stats.employees_description')}
+                icon={<Users className="text-muted-foreground" />}
+            />
+            <StatsCard
+                title={t('dashboard.stats.total_projects')}
+                value={projects?.length ?? '...'}
+                description={t('dashboard.stats.projects_description')}
+                icon={<Briefcase className="text-muted-foreground" />}
+            />
+            <StatsCard
+                title={t('dashboard.stats.active_alerts')}
+                value={alerts?.length ?? '...'}
+                description={t('dashboard.stats.alerts_description')}
+                icon={<Bell className="text-muted-foreground" />}
+            />
+            <StatsCard
+                title={t('dashboard.stats.open_ncr')}
+                value={ncr?.length ?? '...'}
+                description={t('dashboard.stats.ncr_description')}
+                icon={<FileWarning className="text-muted-foreground" />}
+            />
         </div>
-        <div className="flex gap-2">
-            <span className="font-semibold">{t('dashboard.company_info.cr_number')}:</span>
-            <span className="text-muted-foreground">{profile?.crNumber}</span>
-        </div>
-        <div className="flex gap-2">
-            <span className="font-semibold">{t('dashboard.company_info.contractor_number')}:</span>
-            <span className="text-muted-foreground">{profile?.contractorNumber}</span>
-        </div>
-      </CardContent>
-    </Card>
-  )
+    );
 }
 
-function ProgramInfoBar() {
+function RecentActivity() {
     const { t } = useLocale();
     return (
         <Card>
-            <CardContent className="p-0">
-                <div className="grid grid-cols-4 text-center text-sm font-semibold text-muted-foreground">
-                    <div className="p-3 border-e rtl:border-e-0 rtl:border-s">{t('dashboard.program_info.program_date')}</div>
-                    <div className="p-3 border-e rtl:border-e-0 rtl:border-s">{t('dashboard.program_info.program_number')}</div>
-                    <div className="p-3 border-e rtl:border-e-0 rtl:border-s">{t('dashboard.program_info.planned_cost')}</div>
-                    <div className="p-3">{t('dashboard.program_info.completed_cost')}</div>
+            <CardHeader>
+                <CardTitle>{t('dashboard.recent_activity.title')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <div className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-muted bg-muted/20 p-8 text-center h-full">
+                    <h2 className="text-xl font-semibold">{t('coming_soon.title')}</h2>
+                    <p className="max-w-md text-muted-foreground">{t('coming_soon.description')}</p>
                 </div>
             </CardContent>
         </Card>
     );
 }
+
 
 export default function DashboardPage() {
   const { t } = useLocale();
@@ -97,8 +100,22 @@ export default function DashboardPage() {
         </div>
       </div>
       
-      <CompanyInfo />
-      <ProgramInfoBar />
+      <DashboardStats />
+      
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+        <Card className="lg:col-span-3">
+          <CardHeader>
+            <CardTitle>{t('dashboard.overview.title')}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <OverviewChart />
+          </CardContent>
+        </Card>
+        <div className="lg:col-span-2">
+            <RecentActivity />
+        </div>
+      </div>
+
       <ExpiryAlerts />
 
     </div>

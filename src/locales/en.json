@@ -136,11 +136,7 @@
             "active_alerts": "Active Alerts",
             "alerts_description": "System-wide announcements",
             "open_ncr": "Open NCRs",
-            "ncr_description": "Pending quality reports",
-            "low_stock_items": "Low Stock Items",
-            "open_safety_reports": "Open Safety Reports",
-            "pending_quality_checks": "Pending Quality Checks",
-            "total_departments": "Total Departments"
+            "ncr_description": "Pending quality reports"
         },
         "overview": {
             "title": "Overview",
@@ -148,12 +144,7 @@
             "reports": "Quality Reports"
         },
         "recent_activity": {
-            "title": "Recent Activity",
-            "new_alert": "New Alert",
-            "by": "by {author}",
-            "ncr_raised": "New NCR (#NCR-015) was raised for Project X.",
-            "employee_added": "Employee Ahmed Ali was added to the system.",
-            "low_stock": "Stock for \"Safety Helmets\" is below the minimum level."
+            "title": "Recent Activity"
         },
         "company_profile": {
             "edit_button_tooltip": "Edit company profile",

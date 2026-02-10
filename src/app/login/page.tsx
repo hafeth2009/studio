@@ -80,22 +80,22 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-900 p-4 text-slate-50">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
       <div className="mb-8 flex flex-col items-center text-center">
-        <div className="flex items-center gap-3 text-4xl font-bold md:text-5xl">
+        <div className="flex items-center gap-3 text-4xl font-bold text-foreground md:text-5xl">
           {logoUrl ? (
             <Image src={logoUrl} alt={brandName} width={48} height={48} className="h-10 w-10 object-contain md:h-12 md:w-12" />
           ) : (
-            <Leaf className="h-10 w-10 text-green-400 md:h-12 md:w-12" />
+            <Leaf className="h-10 w-10 text-primary md:h-12 md:w-12" />
           )}
           <h1>{brandName}</h1>
         </div>
-        <p className="mt-2 text-xl text-blue-400">{brandName}</p>
+        <p className="mt-2 text-xl text-primary">{brandName}</p>
       </div>
 
-      <Card className="w-full max-w-sm border-slate-700 bg-slate-100 text-slate-900 dark:bg-slate-800/80 dark:text-slate-50">
+      <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="flex items-center justify-center gap-2 text-center text-xl font-semibold text-green-400">
+          <CardTitle className="flex items-center justify-center gap-2 text-center text-xl font-semibold text-primary">
             <Coffee />
             {t('auth.login_form_title')}
           </CardTitle>
@@ -106,7 +106,7 @@ export default function LoginPage() {
               <div className="relative">
                 <User
                   className={cn(
-                    'pointer-events-none absolute top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400',
+                    'pointer-events-none absolute top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground',
                     dir === 'rtl' ? 'right-3' : 'left-3'
                   )}
                 />
@@ -115,7 +115,7 @@ export default function LoginPage() {
                   placeholder={t('auth.email_label') as string}
                   type="text"
                   className={cn(
-                    'border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white',
+                    'bg-background',
                     dir === 'rtl' ? 'pr-10 text-right' : 'pl-10'
                   )}
                   autoComplete="username"
@@ -129,7 +129,7 @@ export default function LoginPage() {
               <div className="relative">
                 <Lock
                   className={cn(
-                    'pointer-events-none absolute top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400',
+                    'pointer-events-none absolute top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground',
                     dir === 'rtl' ? 'right-3' : 'left-3'
                   )}
                 />
@@ -138,7 +138,7 @@ export default function LoginPage() {
                   type={showPassword ? 'text' : 'password'}
                   placeholder={t('auth.password_label') as string}
                   className={cn(
-                    'border-slate-300 bg-white text-slate-900 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-700 dark:text-white',
+                    'bg-background',
                     dir === 'rtl' ? 'px-10 text-right' : 'px-10'
                   )}
                   disabled={isLoading}
@@ -155,19 +155,16 @@ export default function LoginPage() {
                   aria-label="Toggle password visibility"
                 >
                   {showPassword ? (
-                    <EyeOff className="h-5 w-5 text-slate-400" />
+                    <EyeOff className="h-5 w-5 text-muted-foreground" />
                   ) : (
-                    <Eye className="h-5 w-5 text-slate-400" />
+                    <Eye className="h-5 w-5 text-muted-foreground" />
                   )}
                 </button>
               </div>
             </div>
 
             <div className="flex items-center">
-              <Checkbox
-                id="remember"
-                className="border-slate-400 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white dark:border-slate-500"
-              />
+              <Checkbox id="remember" />
               <Label htmlFor="remember" className="mx-2 font-normal">
                 {t('auth.remember_me')}
               </Label>
@@ -175,7 +172,7 @@ export default function LoginPage() {
 
             <Button
               disabled={isLoading}
-              className="w-full bg-blue-600 text-base font-bold text-white hover:bg-blue-700"
+              className="w-full bg-primary text-base font-bold text-primary-foreground hover:bg-primary/90"
             >
               {isLoading ? (
                 <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
@@ -186,21 +183,21 @@ export default function LoginPage() {
             </Button>
           </form>
         </CardContent>
-        <CardFooter className="mt-4 justify-center bg-blue-700/50 p-3">
+        <CardFooter className="mt-4 justify-center bg-muted/50 p-3">
           <Link
             href="#"
-            className="flex items-center gap-2 text-sm text-blue-300 hover:underline"
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary hover:underline"
           >
             <KeyRound className="h-4 w-4" />
             {t('auth.forgot_password')}
           </Link>
         </CardFooter>
       </Card>
-      <p className="mt-8 text-center text-sm text-slate-400">
+      <p className="mt-8 text-center text-sm text-muted-foreground">
         {t('auth.no_account')}{' '}
         <Link
           href="/signup"
-          className="font-semibold text-blue-400 underline-offset-4 hover:underline"
+          className="font-semibold text-primary underline-offset-4 hover:underline"
         >
           {t('auth.signup_link')}
         </Link>

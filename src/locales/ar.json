@@ -136,11 +136,7 @@
             "active_alerts": "التنبيهات النشطة",
             "alerts_description": "إعلانات على مستوى النظام",
             "open_ncr": "تقارير عدم المطابقة المفتوحة",
-            "ncr_description": "تقارير الجودة المعلقة",
-            "low_stock_items": "أصناف قليلة المخزون",
-            "open_safety_reports": "تقارير السلامة المفتوحة",
-            "pending_quality_checks": "فحوصات الجودة المعلقة",
-            "total_departments": "إجمالي الأقسام"
+            "ncr_description": "تقارير الجودة المعلقة"
         },
         "overview": {
             "title": "نظرة عامة",
@@ -148,12 +144,7 @@
             "reports": "تقارير الجودة"
         },
         "recent_activity": {
-            "title": "النشاط الأخير",
-            "new_alert": "تنبيه جديد",
-            "by": "بواسطة {author}",
-            "ncr_raised": "تم رفع تقرير عدم مطابقة جديد (#NCR-015) للمشروع X.",
-            "employee_added": "تمت إضافة الموظف أحمد علي إلى النظام.",
-            "low_stock": "مخزون \"خوذات السلامة\" أقل من الحد الأدنى."
+            "title": "النشاط الأخير"
         },
         "company_profile": {
             "edit_button_tooltip": "تعديل الملف التعريفي للشركة",

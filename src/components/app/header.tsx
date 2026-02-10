@@ -48,8 +48,8 @@ export function AppHeader() {
 
       <div className="flex h-full items-center">
         <UserNav />
-        <Notifications />
         <OnlineUsers />
+        <Notifications />
       </div>
     </header>
   );

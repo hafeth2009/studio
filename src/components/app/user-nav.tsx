@@ -73,13 +73,21 @@ export function UserNav() {
     locale === 'ar'
       ? employeeProfile?.nameAr || user.displayName
       : employeeProfile?.nameEn || user.displayName;
+  
+  const userInitials = (displayName?.split(' ').map(n => n[0]).join('') || user.email?.charAt(0))?.toUpperCase();
 
   return (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-           <Button variant="ghost" className="group relative flex items-center gap-2 px-4 h-14 rounded-none hover:bg-muted/50">
-             <span>{user.email}</span>
-             <ChevronDown className="h-4 w-4 opacity-50 transition-transform group-data-[state=open]:rotate-180" />
+           <Button variant="ghost" className="group relative flex items-center gap-2 h-14 rounded-none px-2 md:px-4 hover:bg-muted/50">
+            <Avatar className="h-9 w-9">
+              <AvatarImage src={employeeProfile?.photoUrl || user.photoURL || undefined} alt={displayName || 'User'}/>
+              <AvatarFallback>{userInitials}</AvatarFallback>
+            </Avatar>
+             <div className="hidden flex-col items-start md:flex">
+                <span className="text-sm font-medium">{displayName}</span>
+                <span className="text-xs text-muted-foreground">{user.email}</span>
+            </div>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-56" align="end" forceMount>

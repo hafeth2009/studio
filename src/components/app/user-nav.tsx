@@ -77,22 +77,9 @@ export function UserNav() {
   return (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-           <Button variant="ghost" className="group relative h-14 flex items-center gap-3 px-4 rounded-none hover:bg-black/10">
-             <Avatar className="h-9 w-9">
-                <AvatarImage src={employeeProfile?.photoUrl || ''} alt={displayName || ''} />
-                <AvatarFallback>
-                {isLoadingProfile ? (
-                    <LoaderCircle className="animate-spin" />
-                ) : (
-                    displayName?.charAt(0)?.toUpperCase()
-                )}
-                </AvatarFallback>
-             </Avatar>
-             <div className="hidden sm:flex flex-col items-start text-left">
-                <span className="font-semibold text-sm">{displayName || '...'}</span>
-                <span className="text-xs text-muted-foreground">{user.email}</span>
-             </div>
-             <ChevronDown className="h-4 w-4 opacity-50 hidden sm:block transition-transform group-data-[state=open]:rotate-180" />
+           <Button variant="ghost" className="group relative flex items-center gap-2 px-4 h-14 rounded-none hover:bg-muted/50">
+             <span>{user.email}</span>
+             <ChevronDown className="h-4 w-4 opacity-50 transition-transform group-data-[state=open]:rotate-180" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-56" align="end" forceMount>

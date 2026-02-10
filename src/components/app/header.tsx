@@ -21,7 +21,7 @@ export function AppHeader() {
   const { data: profile } = useDoc<CompanyProfile>(profileDocRef);
 
   return (
-    <header className="sticky top-0 z-40 flex h-14 w-full items-center justify-between bg-header text-header-foreground shadow-sm">
+    <header className="sticky top-0 z-40 flex h-14 w-full items-center justify-between border-b bg-background text-foreground shadow-sm">
       <div className="flex items-center gap-4 px-4">
         <SidebarTrigger />
         <div className="hidden items-center gap-2 font-headline text-lg font-bold group sm:flex">
@@ -48,8 +48,8 @@ export function AppHeader() {
 
       <div className="flex h-full items-center">
         <UserNav />
-        <OnlineUsers />
         <Notifications />
+        <OnlineUsers />
       </div>
     </header>
   );

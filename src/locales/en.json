@@ -90,7 +90,8 @@
                 "success_description": "Your password has been updated successfully.",
                 "error_title": "Error Changing Password"
             }
-        }
+        },
+        "view_all_online_users": "View all online users"
     },
     "sidebar": {
         "collapse": "Collapse",
@@ -201,6 +202,27 @@
     "coming_soon": {
         "title": "Coming Soon",
         "description": "This section is under construction and will be available soon."
+    },
+    "active_employees_page": {
+        "title": "Active Employees",
+        "no_employees_in_category": "No employees found in this category.",
+        "dummy_last_active": "5 minutes ago",
+        "table": {
+            "last_activity": "Last Activity",
+            "department_job_title": "Department / Job Title",
+            "name": "Name"
+        },
+        "filters": {
+            "search_placeholder": "Search by name or employee number...",
+            "last_activity_placeholder": "Last activity since",
+            "minutes": "minutes",
+            "hour": "hour"
+        },
+        "total_count": "Total",
+        "tabs": {
+            "active": "Active Employees",
+            "inactive": "Not Present"
+        }
     },
     "employees_page": {
         "title": "Employees",

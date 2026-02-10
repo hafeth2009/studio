@@ -90,7 +90,8 @@
                 "success_description": "تم تحديث كلمة المرور الخاصة بك بنجاح.",
                 "error_title": "خطأ في تغيير كلمة المرور"
             }
-        }
+        },
+        "view_all_online_users": "عرض كل المستخدمين المتصلين"
     },
     "sidebar": {
         "collapse": "طي",
@@ -201,6 +202,27 @@
     "coming_soon": {
         "title": "قريباً",
         "description": "هذا القسم قيد الإنشاء وسيكون متاحاً قريباً."
+    },
+    "active_employees_page": {
+        "title": "الموظفين الفاعلين",
+        "no_employees_in_category": "لا يوجد موظفين في هذه الفئة.",
+        "dummy_last_active": "قبل 5 دقائق",
+        "table": {
+            "last_activity": "آخر نشاط",
+            "department_job_title": "القسم / المسمى الوظيفي",
+            "name": "الاسم"
+        },
+        "filters": {
+            "search_placeholder": "ابحث بالاسم او الرقم الوظيفي...",
+            "last_activity_placeholder": "آخر نشاط منذ",
+            "minutes": "دقائق",
+            "hour": "ساعة"
+        },
+        "total_count": "الإجمالي",
+        "tabs": {
+            "active": "الموظفين الفاعلين",
+            "inactive": "غير الموجودين"
+        }
     },
     "employees_page": {
         "title": "الموظفين",

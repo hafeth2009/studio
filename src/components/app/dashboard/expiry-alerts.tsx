@@ -1,13 +1,12 @@
 'use client';
 
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query, where } from 'firebase/firestore';
+import { collection, query, where, orderBy } from 'firebase/firestore';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLocale } from '@/hooks/use-locale';
 import Link from 'next/link';
 import dayjs from 'dayjs';
 import { LoaderCircle } from 'lucide-react';
-import { ScrollArea } from '@/components/ui/scroll-area';
 
 type Employee = {
     id: string;
@@ -25,7 +24,7 @@ function ExpiredItemsList({ title, employees, isLoading, noItemsMessage, dateFie
 
     if (isLoading) {
         return (
-            <div className="flex h-48 items-center justify-center">
+            <div className="flex h-full items-center justify-center p-4">
                 <LoaderCircle className="animate-spin" />
             </div>
         );
@@ -36,17 +35,15 @@ function ExpiredItemsList({ title, employees, isLoading, noItemsMessage, dateFie
     }
 
     return (
-        <ScrollArea className="h-48">
-            <ul className="space-y-2 p-2">
-                {employees.map(employee => (
-                    <li key={employee.id} className="text-sm">
-                        <Link href={`/employees/view/${employee.id}`} className="hover:underline">
-                            [{employee[dateField]}] {employee.nameAr}
-                        </Link>
-                    </li>
-                ))}
-            </ul>
-        </ScrollArea>
+        <ul className="space-y-1 p-2 text-sm">
+            {employees.map(employee => (
+                <li key={employee.id}>
+                    <Link href={`/employees/view/${employee.id}`} className="block p-1 rounded-md hover:bg-muted/50 hover:underline text-primary">
+                        [{employee[dateField]}] {employee.nameAr}
+                    </Link>
+                </li>
+            ))}
+        </ul>
     );
 }
 
@@ -55,7 +52,7 @@ function ExpiredPassportList() {
     const firestore = useFirestore();
     const today = dayjs().format('YYYY-MM-DD');
     const employeesQuery = useMemoFirebase(
-        () => firestore ? query(collection(firestore, 'employees'), where('passportExpiryDate', '<', today)) : null,
+        () => firestore ? query(collection(firestore, 'employees'), where('passportExpiryDate', '<', today), orderBy('passportExpiryDate', 'asc')) : null,
         [firestore, today]
     );
     const { data: employees, isLoading } = useCollection<Employee>(employeesQuery);
@@ -74,7 +71,7 @@ function ExpiredResidenceList() {
     const firestore = useFirestore();
     const today = dayjs().format('YYYY-MM-DD');
     const employeesQuery = useMemoFirebase(
-        () => firestore ? query(collection(firestore, 'employees'), where('identityExpiryDate', '<', today)) : null,
+        () => firestore ? query(collection(firestore, 'employees'), where('identityExpiryDate', '<', today), orderBy('identityExpiryDate', 'asc')) : null,
         [firestore, today]
     );
     const { data: employees, isLoading } = useCollection<Employee>(employeesQuery);
@@ -93,7 +90,7 @@ function ExpiredLicenseList() {
     const firestore = useFirestore();
     const today = dayjs().format('YYYY-MM-DD');
     const employeesQuery = useMemoFirebase(
-        () => firestore ? query(collection(firestore, 'employees'), where('licenseExpiryDate', '<', today)) : null,
+        () => firestore ? query(collection(firestore, 'employees'), where('licenseExpiryDate', '<', today), orderBy('licenseExpiryDate', 'asc')) : null,
         [firestore, today]
     );
     const { data: employees, isLoading } = useCollection<Employee>(employeesQuery);
@@ -112,31 +109,32 @@ export function ExpiryAlerts() {
     const { t } = useLocale();
 
     return (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <Card>
-                <CardHeader className="bg-muted/50 p-3">
-                    <CardTitle className="text-base">{t('dashboard.alerts.expired_residence')}</CardTitle>
-                </CardHeader>
-                <CardContent className="p-0">
-                    <ExpiredResidenceList />
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader className="bg-muted/50 p-3">
-                    <CardTitle className="text-base">{t('dashboard.alerts.expired_passport')}</CardTitle>
-                </CardHeader>
-                <CardContent className="p-0">
-                    <ExpiredPassportList />
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader className="bg-muted/50 p-3">
-                    <CardTitle className="text-base">{t('dashboard.alerts.expired_license')}</CardTitle>
-                </CardHeader>
-                <CardContent className="p-0">
-                    <ExpiredLicenseList />
-                </CardContent>
-            </Card>
-        </div>
+        <Card>
+            <CardHeader className="bg-muted/20">
+                <CardTitle className="font-headline text-lg">{t('dashboard.alerts.title')}</CardTitle>
+            </CardHeader>
+            <CardContent className="p-0">
+                <div className="grid grid-cols-1 md:grid-cols-3">
+                    <div className="border-e rtl:border-e-0 rtl:border-s">
+                        <h3 className="border-b bg-muted/50 p-2 text-center font-semibold">{t('dashboard.alerts.expired_residence')}</h3>
+                        <div className="h-[400px] overflow-y-auto">
+                            <ExpiredResidenceList />
+                        </div>
+                    </div>
+                     <div className="border-e rtl:border-e-0 rtl:border-s">
+                        <h3 className="border-b bg-muted/50 p-2 text-center font-semibold">{t('dashboard.alerts.expired_passport')}</h3>
+                        <div className="h-[400px] overflow-y-auto">
+                           <ExpiredPassportList />
+                        </div>
+                    </div>
+                    <div>
+                        <h3 className="border-b bg-muted/50 p-2 text-center font-semibold">{t('dashboard.alerts.expired_license')}</h3>
+                        <div className="h-[400px] overflow-y-auto">
+                            <ExpiredLicenseList />
+                        </div>
+                    </div>
+                </div>
+            </CardContent>
+        </Card>
     );
 }
